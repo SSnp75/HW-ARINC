@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary | ARINC Bus Study</title>
+<link rel="stylesheet" href="../css/style.css">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("arinc-theme");
+    var theme = (saved === "dark" || saved === "light") ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (err) {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-title" href="../index.html">ARINC Bus Study</a>
+  <div class="header-actions">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <button type="button" class="theme-toggle" id="theme-toggle">Dark theme</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidebar" id="site-nav" aria-label="Site sections">
+  <ul class="nav-list">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="arinc-429.html">ARINC 429</a></li>
+    <li><a href="arinc-629.html">ARINC 629</a></li>
+    <li><a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a></li>
+    <li><a href="arinc-825-818.html">ARINC 825 and 818</a></li>
+    <li><a href="arinc-653-659.html">ARINC 653 and 659</a></li>
+    <li><a href="comparison.html">Comparison</a></li>
+    <li><a href="certification.html">Certification and standards</a></li>
+    <li><a href="glossary.html" class="active" aria-current="page">Glossary</a></li>
+    <li><a href="faq-quiz.html">FAQ and quiz</a></li>
+    <li><a href="references.html">References</a></li>
+  </ul>
+</nav>
+
+<main class="content" id="main">
+<h1>Glossary</h1>
+
+<div class="note status-note">
+<p><strong>Status and sources.</strong> ARINC specifications are paid documents. This page paraphrases public secondary and manufacturer sources and does not copy specification text. Values marked <span class="badge badge-verify">verify against the ARINC specification</span> are open. Sources are listed at the end of the page.</p>
+</div>
+
+<p>Terms are in alphabetical order. A fact ID in a definition points to the source row on the topic page that gives the value.</p>
+
+<dl>
+<dt id="term-advb">ADVB (Avionics Digital Video Bus)</dt>
+<dd>The name of ARINC 818, the video bus standard (F818-01).</dd>
+
+<dt id="term-aeec">AEEC</dt>
+<dd>Airlines Electronic Engineering Committee. It develops the ARINC standards, and SAE ITC publishes them (FSTD-09).</dd>
+
+<dt id="term-afdx">AFDX</dt>
+<dd>The network that ARINC 664 Part 7 defines. It is a profiled IEEE 802.3 Ethernet network (F664-01).</dd>
+
+<dt id="term-ac-20-115d">AC 20-115D</dt>
+<dd>FAA advisory circular that references DO-178C, dated 13 December 2011 (FSTD-03).</dd>
+
+<dt id="term-apex">APEX</dt>
+<dd>The application interface that ARINC 653 defines between the operating system and application software (F653-01).</dd>
+
+<dt id="term-arinc">ARINC</dt>
+<dd>A family of numbered standards for aircraft equipment and interfaces. The AEEC develops them, and SAE ITC publishes them (FSTD-09).</dd>
+
+<dt id="term-bag">BAG (bandwidth allocation gap)</dt>
+<dd>A VL timing value that is a power of two from 1 to 128 (F664-06). Its unit is milliseconds. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-07).</dd>
+
+<dt id="term-bc">BC (bus controller)</dt>
+<dd>The MIL-STD-1553 device that schedules all traffic on the bus. <span class="badge badge-verify">verify against the ARINC specification</span> (F1553-04).</dd>
+
+<dt id="term-bcd">BCD (binary coded decimal)</dt>
+<dd>A data encoding for five decimal digits in bits 29 to 11 of a 429 word (F429-13). BCD is a numeric subset of ISO #5 (F429-46).</dd>
+
+<dt id="term-bipolar-rz">BPRZ (bipolar return-to-zero)</dt>
+<dd>The 429 signalling method. Each bit goes to HI or LO, then returns to NULL, and the clock is embedded in the data (F429-23).</dd>
+
+<dt id="term-bnr">BNR (binary number representation)</dt>
+<dd>A 429 data encoding with a sign bit in bit 29 and a two's complement value in the rest of the data field (F429-12).</dd>
+
+<dt id="term-can">CAN</dt>
+<dd>Controller Area Network. ARINC 825 uses its layers 1 and 2 from ISO 11898 (F825-01).</dd>
+
+<dt id="term-can-fd">CAN FD</dt>
+<dd>The flexible-data-rate version of CAN. ARINC 825 uses a payload of up to 64 bytes with it (F825-05).</dd>
+
+<dt id="term-csma-ca">CSMA/CA</dt>
+<dd>Carrier sense multiple access with collision avoidance. The ARINC 629 access method (F629-02).</dd>
+
+<dt id="term-dal">DAL (design assurance level)</dt>
+<dd>The level of assurance that a function needs. ARINC 825 and ARINC 818 are both described as usable up to DAL A. <span class="badge badge-verify">verify against the ARINC specification</span> (F825-13, F818-13).</dd>
+
+<dt id="term-discrete">Discrete data</dt>
+<dd>A 429 data type made of bit fields. It can mix BNR, BCD, or ISO #5 bits (F429-48).</dd>
+
+<dt id="term-dits">DITS (Digital Information Transfer System)</dt>
+<dd>Another name for ARINC 429, written as Mark 33 DITS on this site.</dd>
+
+<dt id="term-do-160">DO-160</dt>
+<dd>Environmental test categories for avionics equipment. <span class="badge badge-verify">verify against the ARINC specification</span> (FSTD-15).</dd>
+
+<dt id="term-do-178c">DO-178C</dt>
+<dd>The software guidance for airborne systems and equipment. Version C was published in 2011 (FSTD-01, FSTD-02).</dd>
+
+<dt id="term-do-254">DO-254</dt>
+<dd>The design assurance guidance for airborne electronic hardware. The FAA recognises it under AC 20-152A (FSTD-05).</dd>
+
+<dt id="term-do-297">DO-297</dt>
+<dd>The development guidance for integrated modular avionics. The FAA recognises it under AC 20-170 (FSTD-08).</dd>
+
+<dt id="term-end-system">End system</dt>
+<dd>A unit on an AFDX network that sends or receives AFDX traffic (F664-04).</dd>
+
+<dt id="term-ea-ed-12c">ED-12C</dt>
+<dd>The European counterpart to DO-178C, published by EUROCAE (FSTD-04).</dd>
+
+<dt id="term-fc-av">FC-AV (Fibre Channel Audio Video)</dt>
+<dd>The protocol family that ARINC 818 is based on. It comes from ANSI INCITS 356-2002 (F818-03).</dd>
+
+<dt id="term-ft">FT (functional test)</dt>
+<dd>An SSM code, 10 in both BCD and BNR data (F429-09, F429-10).</dd>
+
+<dt id="term-fw">FW (failure warning)</dt>
+<dd>The BNR SSM code 00 (F429-10).</dd>
+
+<dt id="term-gap">Word gap</dt>
+<dd>The time between 429 words. It is at least 4 bit times of NULL (F429-31). At 100 kbit/s that is 40 µs (F429-18, F429-33).</dd>
+
+<dt id="term-hi">HI</dt>
+<dd>The +10 V differential level of a 429 bus, which carries a logic one (F429-24).</dd>
+
+<dt id="term-icd">ICD (interface control document)</dt>
+<dd>The project document that sets the labels, scaling, and electrical rules for one interface. Two units interoperate only when they follow the same ICD (F429-35).</dd>
+
+<dt id="term-ima">IMA (integrated modular avionics)</dt>
+<dd>Avionics functions hosted on shared cabinets and processors. SAFEbus is the backplane for these cabinets (F659-01).</dd>
+
+<dt id="term-iso-5">ISO #5 (ISO Alphabet No. 5)</dt>
+<dd>A character code. In 429 it is used for maintenance and acknowledge data, and its words carry no SDI (F429-47).</dd>
+
+<dt id="term-jitter">Jitter</dt>
+<dd>Variation in the arrival time of AFDX frames. The maximum admissible value is 500 microseconds. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-13).</dd>
+
+<dt id="term-label">Label</dt>
+<dd>The 8-bit field in bits 1 to 8 of a 429 word. Labels are written in octal (F429-01, F429-03).</dd>
+
+<dt id="term-lmax">Lmax</dt>
+<dd>The largest frame a virtual link may send. One source gives 64 to 1518 bytes. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-08).</dd>
+
+<dt id="term-lo">LO</dt>
+<dd>The −10 V differential level of a 429 bus, which carries a logic zero (F429-24).</dd>
+
+<dt id="term-lsb">LSB (least significant bit value)</dt>
+<dd>In a BNR label, the value of the lowest data bit. It comes from the label definition. <span class="badge badge-verify">verify against the ARINC specification</span> (F429-37).</dd>
+
+<dt id="term-manchester">Manchester coding</dt>
+<dd>The bi-phase coding that MIL-STD-1553 uses. <span class="badge badge-verify">verify against the ARINC specification</span> (F1553-03).</dd>
+
+<dt id="term-mil-std-1553">MIL-STD-1553</dt>
+<dd>A military serial bus at 1 Mbit/s with a bus controller and remote terminals (F1553-01, F1553-02). It is used here as a reference point.</dd>
+
+<dt id="term-ncd">NCD (no computed data)</dt>
+<dd>The SSM code 01 in both BCD and BNR data (F429-09, F429-10).</dd>
+
+<dt id="term-no">NO (normal operation)</dt>
+<dd>The BNR SSM code 11 (F429-10).</dd>
+
+<dt id="term-null">NULL</dt>
+<dd>The zero-volt state of a 429 bus between bits and between words (F429-24, F429-31).</dd>
+
+<dt id="term-octal">Octal</dt>
+<dd>A base-8 notation. The 429 label is written in octal (F429-03).</dd>
+
+<dt id="term-parity">Parity</dt>
+<dd>A check bit. ARINC 429 uses odd parity in bit 32 (F429-15). A receiver discards a word that fails the check (F429-45).</dd>
+
+<dt id="term-partition">Partition</dt>
+<dd>An APEX unit with its own memory and a dedicated time slice (F653-02).</dd>
+
+<dt id="term-queuing-port">Queuing port</dt>
+<dd>An APEX port that holds messages first in, first out. <span class="badge badge-verify">verify against the ARINC specification</span> (F653-04).</dd>
+
+<dt id="term-rt">RT (remote terminal)</dt>
+<dd>A MIL-STD-1553 device that answers the bus controller. <span class="badge badge-verify">verify against the ARINC specification</span> (F1553-04).</dd>
+
+<dt id="term-safebus">SAFEbus</dt>
+<dd>The name of ARINC 659, a backplane bus with fail-operational and fail-safe fault tolerance (F659-01).</dd>
+
+<dt id="term-sae-itc">SAE ITC</dt>
+<dd>The SAE body that publishes the AEEC-developed ARINC standards (FSTD-09).</dd>
+
+<dt id="term-sampling-port">Sampling port</dt>
+<dd>An APEX port that holds the most recent value. <span class="badge badge-verify">verify against the ARINC specification</span> (F653-04).</dd>
+
+<dt id="term-sdi">SDI (source/destination identifier)</dt>
+<dd>Bits 9 and 10 of a 429 word. They name the source or the destination. Their use is optional (F429-07).</dd>
+
+<dt id="term-sequence-number">Sequence number (AFDX)</dt>
+<dd>An 8-bit counter per virtual link, from 0 to 255. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-12).</dd>
+
+<dt id="term-simplex">Simplex</dt>
+<dd>A link that carries data in one direction only. A 429 bus is simplex (F429-21).</dd>
+
+<dt id="term-ssm">SSM (sign/status matrix)</dt>
+<dd>A two-bit code in bits 30 and 31 of a 429 word. Its meaning depends on the data type (F429-08).</dd>
+
+<dt id="term-sub-vl">Sub-VL (sub-virtual link)</dt>
+<dd>A part of a virtual link. A VL can have up to four, served round-robin. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-14).</dd>
+
+<dt id="term-tri-state">Tri-state output</dt>
+<dd>A driver output that can release the line. Several 429 transmitters on one wire need tri-state outputs (F429-22).</dd>
+
+<dt id="term-virtual-link">Virtual link (VL)</dt>
+<dd>A logical, one-way path from one AFDX source end system to one or more destinations (F664-04).</dd>
+
+<dt id="term-vl-id">VL identifier</dt>
+<dd>The field that names a virtual link. It sits where Ethernet carries the MAC destination. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-05).</dd>
+
+<dt id="term-word">Word (429)</dt>
+<dd>The 32-bit unit of ARINC 429 (F429-01).</dd>
+
+<dt id="term-word-string">Word string (629)</dt>
+<dd>One 20-bit label word followed by 0 to 256 16-bit data words (F629-07).</dd>
+</dl>
+
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <p>Each definition cites the fact ID for its value. The source URLs for each ID are on the topic pages and on the <a href="references.html">References</a> page.</p>
+</section>
+</main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

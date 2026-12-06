@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARINC 664 Part 7 (AFDX) | ARINC Bus Study</title>
+<link rel="stylesheet" href="../css/style.css">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("arinc-theme");
+    var theme = (saved === "dark" || saved === "light") ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (err) {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-title" href="../index.html">ARINC Bus Study</a>
+  <div class="header-actions">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <button type="button" class="theme-toggle" id="theme-toggle">Dark theme</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidebar" id="site-nav" aria-label="Site sections">
+  <ul class="nav-list">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="arinc-429.html">ARINC 429</a></li>
+    <li><a href="arinc-629.html">ARINC 629</a></li>
+    <li><a href="arinc-664-afdx.html" class="active" aria-current="page">ARINC 664 Part 7 (AFDX)</a></li>
+    <li><a href="arinc-825-818.html">ARINC 825 and 818</a></li>
+    <li><a href="arinc-653-659.html">ARINC 653 and 659</a></li>
+    <li><a href="comparison.html">Comparison</a></li>
+    <li><a href="certification.html">Certification and standards</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li><a href="faq-quiz.html">FAQ and quiz</a></li>
+    <li><a href="references.html">References</a></li>
+  </ul>
+</nav>
+
+<main class="content" id="main">
+<h1>ARINC 664 Part 7 (AFDX)</h1>
+
+<div class="note status-note">
+<p><strong>Status and sources.</strong> ARINC specifications are paid documents. This page paraphrases public secondary and manufacturer sources and does not copy specification text. Values marked <span class="badge badge-verify">verify against the ARINC specification</span> are open. Sources are listed at the end of the page.</p>
+</div>
+
+<p>AFDX is the network that ARINC 664 Part 7 defines. It is a profiled IEEE 802.3 Ethernet network (F664-01). Its deterministic behaviour comes from fixed virtual links, bandwidth allocation gaps, traffic shaping, and redundancy (F664-21).</p>
+
+<section>
+<h2>Physical layer and speed</h2>
+<p>The network is a star of full-duplex switched Ethernet links, using 100BASE-TX or 100BASE-FX (F664-02). The link speed is 100 Mbit/s. Other sources note 10 Mbit/s and the first 1 Gbit/s implementations (F664-03).</p>
+</section>
+
+<section>
+<h2>End systems, switches, and configuration</h2>
+<p>An end system is a computer or unit that sends and receives AFDX traffic. A switch forwards frames by following a table that the designer fixes before the aircraft flies (F664-16). Adding a unit usually means reconfiguring the switch tables (F664-16).</p>
+<p>A switch must handle at least 4096 virtual links. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-15). Kvaser says each unit connects to three parallel switches. That conflicts with the two-network model in the redundancy section. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-17).</p>
+</section>
+
+<section>
+<h2>Virtual links</h2>
+<p>A virtual link (VL) is a logical, one-way path from one source end system to one or more destination end systems (F664-04). Frames carry the VL identifier in the field where Ethernet carries the MAC destination address. The VL identifier is 16 bits wide. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-05).</p>
+</section>
+
+<section>
+<h2>Bandwidth allocation gap (BAG) and maximum frame size (Lmax)</h2>
+<p>The BAG is a power of two from 1 to 128 (F664-06). Its unit is milliseconds. One source gives an 8 ms example, and no second source confirms the unit. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-07).</p>
+<p>Lmax is the largest frame a VL may send. One source gives a range of 64 to 1518 bytes, and it uses 1518 bytes in its example. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-08).</p>
+<p>The maximum bandwidth of one VL equals Lmax divided by the BAG. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-09).</p>
+<div class="table-wrap">
+<table>
+<caption>Worked bandwidth example for one VL</caption>
+<thead><tr><th scope="col">Quantity</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><td>Lmax</td><td>1518 bytes</td><td>F664-08</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>BAG</td><td>8 ms (0.008 s)</td><td>F664-07</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>Maximum bandwidth, Lmax divided by BAG</td><td>1518 / 0.008 = 189 750 bytes per second, or 189.75 kB/s</td><td>F664-09</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>Sub-virtual links</h2>
+<p>A VL can have up to four sub-virtual links. They are served in round-robin order. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-14).</p>
+</section>
+
+<section>
+<h2>Redundancy</h2>
+<p>AFDX uses two redundant networks, A and B. Each end system has two ports and sends identical frames on both networks. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-10). The figure below shows one virtual link running over both networks.</p>
+<figure>
+<img src="../assets/diagrams/afdx-dual-network.svg" alt="AFDX dual redundant network with one virtual link. Two end systems each connect to switches on network A and on network B. Switches are linked within each network. One virtual link, drawn in orange, runs from end system 1 to end system 2 over both networks.">
+<figcaption>Dual redundant networks A and B with one virtual link. Sources: F664-04 and F664-10 (<span class="badge badge-verify">verify against the ARINC specification</span>).</figcaption>
+</figure>
+<p>A receiver accepts the first valid copy of each frame and drops the later copies with the same sequence number. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-11). Each VL has an 8-bit sequence number, from 0 to 255. The receiver window accepts the next one or two numbers. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-12).</p>
+</section>
+
+<section>
+<h2>Jitter and determinism</h2>
+<p>The maximum admissible jitter is 500 microseconds. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-13). AFDX gets its deterministic behaviour from fixed virtual links, the BAG, traffic shaping, and redundancy (F664-21).</p>
+</section>
+
+<section>
+<h2>Frame structure and overhead</h2>
+<p>The frame stack is Ethernet, then IPv4, then UDP, then the AFDX payload. Sampling ports and queuing ports sit above UDP. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-18).</p>
+<p>Each Ethernet frame adds 20 bytes of overhead on the wire: a 12-byte inter-frame gap, a 7-byte preamble, and a 1-byte start frame delimiter. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-20).</p>
+</section>
+
+<section>
+<h2>Aircraft that use AFDX</h2>
+<p>Aircraft that use AFDX include the A380, the A350, and the B787. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-19).</p>
+</section>
+
+<section>
+<h2>Failure modes to check</h2>
+<p>These checks come from engineering practice, not from a cited value.</p>
+<ul>
+<li>A frame arrives on one network and not the other. Check the network that carried the missing copy, and the switch table for that VL.</li>
+<li>Frames arrive late or out of order. Check the BAG, the sub-VL schedule, and the jitter budget.</li>
+<li>A VL sends more than its BAG allows. Check the Lmax and BAG values in the configuration tables.</li>
+<li>Duplicate frames reach the application. Check the redundancy policy and the sequence number window.</li>
+<li>A new unit does not receive traffic. Check that the switch tables were reconfigured for the new end system.</li>
+</ul>
+</section>
+
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <ul>
+    <li><a href="https://en.wikipedia.org/wiki/AFDX">Wikipedia, AFDX (lead only)</a>: F664-01, and F664-05, F664-10, F664-14, F664-15, F664-18, F664-19 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+    <li><a href="https://docs.amd.com/api/khub/documents/wnNwXuguJhbeWhCBnpF7pQ/content">AMD product documentation on AFDX physical layer</a>: F664-02.</li>
+    <li><a href="https://www.aim-online.com/wp-content/uploads/2019/06/aim-afdx-training-10-10-01-u.pdf">AIM, AFDX training slides (PDF)</a>: F664-03.</li>
+    <li><a href="https://www.ieee802.org/1/files/public/docs2021/dp-Nelson-A664p7-Traffic-Shaping-0721-v01.pdf">IEEE 802.1, ARINC 664 Part 7 traffic shaping presentation (PDF)</a>: F664-01, F664-04.</li>
+    <li><a href="http://www.artist-embedded.org/docs/Events/2011/Models_for_SA/08-AFDX-Javier_Gutierrez.pdf">ARTIST 2011, AFDX presentation (PDF)</a>: F664-06.</li>
+    <li><a href="https://www.kad8.com/network/afdx-arinc-664-part-7-deep-dive-determinism-redundancy-and-frame-architecture/">kad8, AFDX deep dive</a>: F664-09 (formula), F664-07, F664-08, F664-11, F664-12, F664-13, F664-20 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+    <li><a href="https://kvaser.com/arinc/">Kvaser, ARINC overview</a>: F664-16, F664-17 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+  </ul>
+</section>
+</main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

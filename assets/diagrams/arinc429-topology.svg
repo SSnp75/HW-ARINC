@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 480" role="img" aria-labelledby="t3 d3">
+  <title id="t3">ARINC 429 bus topology</title>
+  <desc id="d3">One transmitter drives a shielded twisted pair with lines A and B. Three receivers tap the pair, and a termination sits at the far end.</desc>
+  <rect width="1100" height="480" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#111827">
+    <text x="20" y="24" font-size="16" font-weight="bold">ARINC 429 topology: one transmitter, receivers on one twisted pair</text>
+    <rect x="40" y="140" width="150" height="110" rx="6" fill="#dbeafe" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="115" y="182" text-anchor="middle" font-weight="bold">Transmitter</text>
+    <text x="115" y="204" text-anchor="middle">one per bus</text>
+    <text x="115" y="228" text-anchor="middle">75 Ω source</text>
+    <rect x="180" y="158" width="830" height="74" rx="8" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="595" y="152" text-anchor="middle">Shielded twisted pair, about 78 Ω (F429-30)</text>
+    <path d="M190 180 H930 M190 210 H930" stroke="#1e3a5f" stroke-width="3" fill="none"/>
+    <text x="196" y="172">A</text>
+    <text x="196" y="228">B</text>
+    <path d="M300 210 V300 M520 210 V300 M740 210 V300" stroke="#1e3a5f" stroke-width="2" fill="none"/>
+    <circle cx="300" cy="210" r="4" fill="#1e3a5f"/>
+    <circle cx="520" cy="210" r="4" fill="#1e3a5f"/>
+    <circle cx="740" cy="210" r="4" fill="#1e3a5f"/>
+    <rect x="225" y="300" width="150" height="60" rx="4" fill="#f0fdf4" stroke="#166534" stroke-width="2"/>
+    <text x="300" y="326" text-anchor="middle" font-weight="bold">Receiver 1</text>
+    <text x="300" y="346" text-anchor="middle">input 8 kΩ min</text>
+    <rect x="445" y="300" width="150" height="60" rx="4" fill="#f0fdf4" stroke="#166534" stroke-width="2"/>
+    <text x="520" y="326" text-anchor="middle" font-weight="bold">Receiver 2</text>
+    <text x="520" y="346" text-anchor="middle">input 8 kΩ min</text>
+    <rect x="665" y="300" width="150" height="60" rx="4" fill="#f0fdf4" stroke="#166534" stroke-width="2"/>
+    <text x="740" y="326" text-anchor="middle" font-weight="bold">Receiver 3</text>
+    <text x="740" y="346" text-anchor="middle">input 8 kΩ min</text>
+    <rect x="930" y="166" width="70" height="58" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+    <text x="965" y="200" text-anchor="middle">Term.</text>
+    <text x="965" y="250" text-anchor="middle">termination</text>
+    <text x="40" y="400">One transmitter per bus. Several transmitters on one wire need tri-state outputs (F429-22).</text>
+    <text x="40" y="422">Simplex: a receiver cannot reply on the same pair, so two-way traffic needs a second bus (F429-21).</text>
+    <text x="40" y="444">Up to 20 receivers per transmitter (F429-20). Source 75 Ω (F429-28). Receiver input 8 kΩ minimum (F429-29).</text>
+    <text x="40" y="466">Termination value and placement: verify against the ARINC specification.</text>
+  </g>
+</svg>

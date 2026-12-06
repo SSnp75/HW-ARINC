@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certification and standards | ARINC Bus Study</title>
+<link rel="stylesheet" href="../css/style.css">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("arinc-theme");
+    var theme = (saved === "dark" || saved === "light") ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (err) {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-title" href="../index.html">ARINC Bus Study</a>
+  <div class="header-actions">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <button type="button" class="theme-toggle" id="theme-toggle">Dark theme</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidebar" id="site-nav" aria-label="Site sections">
+  <ul class="nav-list">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="arinc-429.html">ARINC 429</a></li>
+    <li><a href="arinc-629.html">ARINC 629</a></li>
+    <li><a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a></li>
+    <li><a href="arinc-825-818.html">ARINC 825 and 818</a></li>
+    <li><a href="arinc-653-659.html">ARINC 653 and 659</a></li>
+    <li><a href="comparison.html">Comparison</a></li>
+    <li><a href="certification.html" class="active" aria-current="page">Certification and standards</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li><a href="faq-quiz.html">FAQ and quiz</a></li>
+    <li><a href="references.html">References</a></li>
+  </ul>
+</nav>
+
+<main class="content" id="main">
+<h1>Certification and standards</h1>
+
+<div class="note status-note">
+<p><strong>Status and sources.</strong> ARINC specifications are paid documents. This page paraphrases public secondary and manufacturer sources and does not copy specification text. Values marked <span class="badge badge-verify">verify against the ARINC specification</span> are open. Sources are listed at the end of the page.</p>
+</div>
+
+<p>An avionics bus does not get certified alone. The bus sits inside an equipment item, and the equipment is certified against software and hardware guidance. The bus standard tells you how the data moves. The guidance below tells you how the equipment is assured.</p>
+
+<section>
+<h2>DO-178C: airborne software</h2>
+<p>DO-178 was first published in 1981 (FSTD-01). The current version is DO-178C, published in 2011 (FSTD-01). Its title is Software Considerations in Airborne Systems and Equipment Certification (FSTD-02). The FAA advisory circular AC 20-115D references DO-178C, dated 13 December 2011 (FSTD-03). The European counterpart is EUROCAE ED-12C (FSTD-04).</p>
+<p>DO-178C has supplements for tool qualification (DO-330), model-based development (DO-331), object-oriented methods (DO-332), and formal methods (DO-333). DO-278A covers CNS/ATM (FSTD-07).</p>
+</section>
+
+<section>
+<h2>DO-254: airborne electronic hardware</h2>
+<p>DO-254 is the design assurance guidance for airborne electronic hardware. The FAA recognises it under AC 20-152A (FSTD-05). The year of publication is not confirmed by any source read. <span class="badge badge-verify">verify against the ARINC specification</span> (FSTD-06).</p>
+<p>A bus transceiver is a hardware item, so the design assurance for its line driver, receiver, and interface logic is normally handled under the hardware guidance.</p>
+</section>
+
+<section>
+<h2>Related guidance</h2>
+<ul>
+<li>DO-297 covers integrated modular avionics development. The FAA recognises it under AC 20-170 (FSTD-08).</li>
+<li>DO-160 covers environmental test categories for avionics equipment. <span class="badge badge-verify">verify against the ARINC specification</span> (FSTD-15).</li>
+<li>FAA AC 20-193 covers multicore processors. It was published on 8 January 2024 (F653-11).</li>
+<li>ARINC 653 governance: the APEX work is run by the AEEC subcommittee, and the SAE ITC errata white paper version 2.0 was published in November 2023 (F653-06, F653-07).</li>
+</ul>
+</section>
+
+<section>
+<h2>Where the ARINC standards come from</h2>
+<p>SAE ITC publishes the AEEC-developed ARINC standards (FSTD-09). Individual standards can be bought as PDF or hardcopy from Intertek Inform, and from ARINC's own store (FSTD-10).</p>
+<p>The ownership history between 2013 and 2014 is not settled by the sources. <span class="badge badge-verify">verify against the ARINC specification</span> (FSTD-11).</p>
+<p>The series classes are: 400 for design foundation and installation, 500 for analog, 600 for references for the 700 series, 700 for digital form, fit, and function, 800 for networked aircraft technologies, and 900 for integrated modular avionics (FSTD-12).</p>
+</section>
+
+<section>
+<h2>Document numbers</h2>
+<p>Use the number on the current document, because revisions change. The table lists the numbers the sources gave. Where a number was not found, the cell says so.</p>
+<div class="table-wrap">
+<table>
+<caption>ARINC document numbers from the sources</caption>
+<thead><tr><th scope="col">Standard</th><th scope="col">Document number or revision</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><td>ARINC 429 Part 1</td><td>429P1-17 (May 2004). 429P1-18 also appears on a sample page.</td><td>FSTD-13</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>ARINC 429 Part 2</td><td>429P2-17 Change 1, dated 3 February 2023</td><td>F429-40</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>ARINC 629</td><td>Not confirmed by the sources read</td><td>None</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>ARINC 664 Part 7</td><td>Not confirmed by the sources read</td><td>None</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>ARINC 825</td><td>Not confirmed by the sources read</td><td>None</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>ARINC 818</td><td>Not confirmed by the sources read</td><td>None</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>ARINC 653</td><td>Part 0 to Part 5 structure. Series is disputed (FSTD-14)</td><td>F653-08, FSTD-14</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>ARINC 659</td><td>Not confirmed by the sources read</td><td>None</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>ARINC 653 is part of the 600 series according to one encyclopedia source. Kvaser's series table does not place it there. <span class="badge badge-verify">verify against the ARINC specification</span> (FSTD-14).</p>
+</section>
+
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <ul>
+    <li><a href="https://www.rtca.org/do-178/">RTCA, DO-178 page</a>: FSTD-01, FSTD-02, FSTD-05, FSTD-07, FSTD-08.</li>
+    <li><a href="https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_20-115D.pdf">FAA, AC 20-115D (PDF)</a>: FSTD-03, FSTD-04.</li>
+    <li><a href="https://kvaser.com/arinc/">Kvaser, ARINC overview</a>: FSTD-09, FSTD-11 (<span class="badge badge-verify">verify against the ARINC specification</span>), FSTD-12.</li>
+    <li><a href="https://www.intertekinform.com/en-us/publishers/arinc/">Intertek Inform, ARINC publisher page</a>: FSTD-10.</li>
+    <li><a href="https://toddheffley.com/wordpress/wp-content/uploads/2014/07/Arinc429WordList-copy.pdf">ARINC 429 Part 1 word list (PDF)</a>: FSTD-13 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+    <li><a href="https://en.wikipedia.org/wiki/ARINC_653">Wikipedia, ARINC 653 (lead only)</a>: FSTD-14 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+    <li><a href="https://en.wikipedia.org/wiki/ARINC_429">Wikipedia, ARINC 429 (lead only)</a>: FSTD-15 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+    <li><a href="https://www.rtca.org/wp-content/uploads/2024/03/FAA_RTCA-Report_March-2024.pdf">RTCA, FAA report, March 2024 (PDF)</a>: F653-11.</li>
+    <li><a href="https://wcm14.sae.org/site/binaries/content/assets/itc/content/working-papers/arinc653erratawhitepaperversion2.0.pdf">SAE ITC, ARINC 653 errata white paper version 2.0 (PDF)</a>: F653-07.</li>
+    <li><a href="https://wcm14.sae.org/site/binaries/content/assets/itc/content/apim/apim-21-007.pdf">SAE ITC, APIM form for APEX work (PDF)</a>: F653-06.</li>
+    <li><a href="https://wcm14.sae.org/site/binaries/content/assets/itc/content/working-papers/summarychangenoticearinc429_3feb23.pdf">SAE ITC, ARINC 429 Part 2 summary change notice (PDF)</a>: F429-40.</li>
+  </ul>
+</section>
+</main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

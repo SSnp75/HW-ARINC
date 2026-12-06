@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 500" role="img" aria-labelledby="t4 d4">
+  <title id="t4">AFDX dual redundant network with one virtual link</title>
+  <desc id="d4">Two end systems each connect to switches on network A and on network B. Switches are linked within each network. One virtual link, drawn in orange, runs from end system 1 to end system 2 over both networks.</desc>
+  <rect width="1100" height="500" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#111827">
+    <text x="20" y="24" font-size="16" font-weight="bold">AFDX dual network (A and B) with one virtual link</text>
+    <rect x="220" y="60" width="660" height="130" rx="8" fill="#eef6ff" stroke="#1f5fa8" stroke-width="1.5"/>
+    <text x="232" y="80" font-weight="bold">Network A</text>
+    <rect x="220" y="300" width="660" height="130" rx="8" fill="#fdf4e7" stroke="#b45309" stroke-width="1.5"/>
+    <text x="232" y="320" font-weight="bold">Network B</text>
+    <path d="M180 170 L300 125 M420 125 L660 125 M780 125 L920 170 M180 320 L300 365 M420 365 L660 365 M780 365 L920 320" stroke="#6b7280" stroke-width="2" fill="none"/>
+    <path d="M180 170 L300 125 M420 125 L660 125 M780 125 L920 170" stroke="#ea580c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <path d="M180 320 L300 365 M420 365 L660 365 M780 365 L920 320" stroke="#ea580c" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <text x="440" y="112">VL 1 on network A</text>
+    <text x="440" y="352">VL 1 on network B</text>
+    <rect x="300" y="100" width="120" height="50" rx="4" fill="#ffffff" stroke="#1f5fa8" stroke-width="2"/>
+    <text x="360" y="130" text-anchor="middle">Switch A1</text>
+    <rect x="660" y="100" width="120" height="50" rx="4" fill="#ffffff" stroke="#1f5fa8" stroke-width="2"/>
+    <text x="720" y="130" text-anchor="middle">Switch A2</text>
+    <rect x="300" y="340" width="120" height="50" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+    <text x="360" y="370" text-anchor="middle">Switch B1</text>
+    <rect x="660" y="340" width="120" height="50" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+    <text x="720" y="370" text-anchor="middle">Switch B2</text>
+    <rect x="30" y="120" width="150" height="250" rx="6" fill="#e5e7eb" stroke="#374151" stroke-width="2"/>
+    <text x="105" y="248" text-anchor="middle">End system 1</text>
+    <rect x="920" y="120" width="150" height="250" rx="6" fill="#e5e7eb" stroke="#374151" stroke-width="2"/>
+    <text x="995" y="248" text-anchor="middle">End system 2</text>
+    <text x="40" y="455">Virtual link (orange): a logical, unidirectional path from one source end system to one or more destinations (F664-04).</text>
+    <text x="40" y="478">Identical frames sent on networks A and B (F664-10). A and B detail: verify against the ARINC specification.</text>
+  </g>
+</svg>

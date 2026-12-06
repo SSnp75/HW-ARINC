@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARINC 825 and 818 | ARINC Bus Study</title>
+<link rel="stylesheet" href="../css/style.css">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("arinc-theme");
+    var theme = (saved === "dark" || saved === "light") ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (err) {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-title" href="../index.html">ARINC Bus Study</a>
+  <div class="header-actions">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <button type="button" class="theme-toggle" id="theme-toggle">Dark theme</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidebar" id="site-nav" aria-label="Site sections">
+  <ul class="nav-list">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="arinc-429.html">ARINC 429</a></li>
+    <li><a href="arinc-629.html">ARINC 629</a></li>
+    <li><a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a></li>
+    <li><a href="arinc-825-818.html" class="active" aria-current="page">ARINC 825 and 818</a></li>
+    <li><a href="arinc-653-659.html">ARINC 653 and 659</a></li>
+    <li><a href="comparison.html">Comparison</a></li>
+    <li><a href="certification.html">Certification and standards</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li><a href="faq-quiz.html">FAQ and quiz</a></li>
+    <li><a href="references.html">References</a></li>
+  </ul>
+</nav>
+
+<main class="content" id="main">
+<h1>ARINC 825 and 818</h1>
+
+<div class="note status-note">
+<p><strong>Status and sources.</strong> ARINC specifications are paid documents. This page paraphrases public secondary and manufacturer sources and does not copy specification text. Values marked <span class="badge badge-verify">verify against the ARINC specification</span> are open. Sources are listed at the end of the page.</p>
+</div>
+
+<p>ARINC 825 and ARINC 818 cover two different jobs. ARINC 825 is a network for sensors, actuators, and control data, built on CAN. ARINC 818 carries uncompressed digital video for cockpit displays. The two standards do not share a frame format or a physical layer.</p>
+
+<section>
+<h2>ARINC 825: CAN-based aircraft network</h2>
+<h3>Purpose and history</h3>
+<p>ARINC 825 is a higher-layer protocol on top of CAN. It reuses CAN layers 1 and 2 from ISO 11898, then adds layers 3, 4, and 6. It also gives design guidance for CAN on aircraft (F825-01). The first version was published in 2007 (F825-02).</p>
+<p>Supplement 4, published in September 2018, added CAN FD support (F825-03). One encyclopedia source lists Supplement 2 as the current version. The current supplement must be confirmed against the ARINC specification. <span class="badge badge-verify">verify against the ARINC specification</span> (F825-03).</p>
+
+<h3>Frames and identifiers</h3>
+<p>ARINC 825 uses only 29-bit extended identifiers (F825-04). The payload holds up to 8 bytes in classical CAN and up to 64 bytes with CAN FD (F825-05).</p>
+<p>Classical CAN runs up to 1 Mbit/s. A CAN FD data phase runs up to 8 Mbit/s on one vendor's product, and Kvaser quotes 4 Mbit/s. The data-phase rate in the standard is not confirmed. <span class="badge badge-verify">verify against the ARINC specification</span> (F825-06).</p>
+<p>The bit rates listed in one encyclopedia source are 1000, 500, 250, 125, and 83.333 kbit/s. <span class="badge badge-verify">verify against the ARINC specification</span> (F825-07).</p>
+<p>The identifier holds a function code, an RSD/SMT bit, an LCL bit, a PVT bit, a DOC field, an RCI field for the redundancy channel, and an SID field. <span class="badge badge-verify">verify against the ARINC specification</span> (F825-11).</p>
+
+<div class="table-wrap">
+<table>
+<caption>ARINC 825 key points</caption>
+<thead><tr><th scope="col">Item</th><th scope="col">Value or statement</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><td>Base technology</td><td>CAN, ISO 11898 layers 1 and 2</td><td>F825-01</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>Identifier length</td><td>29-bit extended only</td><td>F825-04</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>Payload</td><td>Up to 8 bytes (classical), up to 64 bytes (CAN FD)</td><td>F825-05</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>Communication modes</td><td>One-to-many (broadcast) and peer-to-peer, separated by logical channels</td><td>F825-09</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>Scheduling</td><td>Time-triggered. Keep bus utilisation at or below 50%.</td><td>F825-08</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>Redundancy</td><td>Up to degree four, selected through the RCI field</td><td>F825-12</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>Certification</td><td>Usable up to DAL A when losing one network has no effect above major</td><td>F825-13</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>Byte order</td><td>Big-endian in the ARINC 825 profile</td><td>F825-15</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Role in the aircraft network</h3>
+<p>ARINC 825 is a complementary network to AFDX. It suits sensors and actuators and low to medium data volumes. It does not replace MIL-STD-1553 for flight control buses (F825-10). Aircraft carry many CAN networks. One source gives 80 to 250 networks on the A380 and B787. <span class="badge badge-verify">verify against the ARINC specification</span> (F825-14).</p>
+<p>Communication runs in two modes: one-to-many broadcast, and peer-to-peer (F825-09). Scheduling is time-triggered, and the guidance is to keep bus utilisation at or below 50% (F825-08).</p>
+</section>
+
+<section>
+<h2>ARINC 818: Avionics Digital Video Bus (ADVB)</h2>
+<h3>Purpose and history</h3>
+<p>ARINC 818 is an interface and protocol standard for high-bandwidth, low-latency, uncompressed digital video (F818-01). ARINC 818-1 was released in January 2007 (F818-02). It is based on Fibre Channel Audio Video, FC-AV, from ANSI INCITS 356-2002 (F818-03).</p>
+<p>ARINC 818-2 was ratified in December 2013. It added more link rates, channel bonding, switching, data-only links, and bi-directional control. <span class="badge badge-verify">verify against the ARINC specification</span> (F818-07). ARINC 818-3 was released in 2018. It clarified the encoding rates and added 64b/66b encoding. <span class="badge badge-verify">verify against the ARINC specification</span> (F818-08).</p>
+
+<h3>Link rates and encoding</h3>
+<p>Lower rates use 8b/10b line coding. From ARINC 818-3, rates of 12 Gbit/s and up use 64b/66b. <span class="badge badge-verify">verify against the ARINC specification</span> (F818-04). The highest link rate is 28.05 Gbit/s, which is FC-32X (F818-05). The lowest link rate is 1.0625 Gbit/s, and one source counts 15 defined speeds. <span class="badge badge-verify">verify against the ARINC specification</span> (F818-06).</p>
+
+<h3>Frame structure and physical links</h3>
+<p>A frame starts with a start-of-frame and ends with an end-of-frame ordered set. It holds a 6-word (32-bit) Fibre Channel header, a payload of up to 2112 bytes, and a 32-bit CRC. <span class="badge badge-verify">verify against the ARINC specification</span> (F818-10).</p>
+<p>Fibre links use 850 nm multimode fibre for runs up to about 500 m, and 1310 nm singlemode fibre for runs up to about 10 km. The wavelengths come from one encyclopedia source only. <span class="badge badge-verify">verify against the ARINC specification</span> (F818-09).</p>
+
+<h3>Use and certification</h3>
+<p>ARINC 818 is unidirectional and needs no handshaking. <span class="badge badge-verify">verify against the ARINC specification</span> (F818-12). Each project sets its video format, timing, and encoding in an interface control document (ICD). Two units interoperate only when they follow the same ICD. <span class="badge badge-verify">verify against the ARINC specification</span> (F818-11).</p>
+<p>The standard is suitable for mission-critical use up to DAL A. <span class="badge badge-verify">verify against the ARINC specification</span> (F818-13). Programs that use it include the A400M, A350, B787, KC-46A, and C919. <span class="badge badge-verify">verify against the ARINC specification</span> (F818-14).</p>
+<p>Great River Technology published an ARINC 818 introduction, updated in July 2018, that covers the 2013 update (F818-15).</p>
+</section>
+
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <ul>
+    <li><a href="https://kvaser.com/arinc/">Kvaser, ARINC overview</a>: F825-01, F825-02, F825-03 (<span class="badge badge-verify">verify against the ARINC specification</span>), F825-04, F825-05, F825-08, F825-09, F825-10.</li>
+    <li><a href="https://www.aim-online.com/wp-content/uploads/2025/05/aim-ds-apu825-03-250428.pdf">AIM, APU825 datasheet (PDF)</a>: F825-06 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+    <li><a href="https://www.wikiwand.com/de/ARINC_825">German Wikipedia, ARINC 825 (lead only, via Wikiwand)</a>: F825-07, F825-11, F825-12, F825-13, F825-14, F825-15 (all <span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+    <li><a href="https://www.arinc818.com/">ARINC 818 official site</a>: F818-01.</li>
+    <li><a href="http://www.arinc-818.eu/wp-content/uploads/2017/04/what-is-arinc-818.pdf">ARINC 818 introduction (PDF)</a>: F818-02.</li>
+    <li><a href="https://www.arinc-818.de/entdecke-das-protokoll/">arinc-818.de, protocol information page</a>: F818-03.</li>
+    <li><a href="https://newwavedesign.com/blog/arinc-818-3-for-high-def-cockpit-displays/">New Wave Design, ARINC 818-3 article</a>: F818-05, F818-08 (<span class="badge badge-verify">verify against the ARINC specification</span> for F818-08).</li>
+    <li><a href="https://en.wikipedia.org/wiki/ARINC_818">Wikipedia, ARINC 818 (lead only)</a>: F818-04, F818-06, F818-07, F818-10, F818-11, F818-12, F818-13, F818-14 (all <span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+    <li><a href="https://www.arinc-818.fr/decouvrir-le-protocole-arinc-818/">arinc-818.fr, protocol page</a>: F818-09 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+    <li><a href="https://docs.wixstatic.com/ugd/aefb08_37d298772ed9485f97af8f2954270e38.pdf">Great River Technology, ARINC 818 introduction (PDF)</a>: F818-15.</li>
+  </ul>
+</section>
+</main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 350" role="img" aria-labelledby="t1 d1">
+  <title id="t1">ARINC 429 32-bit word layout</title>
+  <desc id="d1">A 32-bit word with bit numbers 32 to 1 drawn left to right. Label is bits 1 to 8, SDI is bits 9 and 10, data is bits 11 to 29, SSM is bits 30 and 31, and parity is bit 32.</desc>
+  <rect width="1200" height="350" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#111827">
+    <text x="20" y="24" font-size="16" font-weight="bold">ARINC 429 word: 32 bits, bit 32 on the left</text>
+    <text x="73" y="46" text-anchor="middle">32</text>
+    <text x="107" y="46" text-anchor="middle">31</text>
+    <text x="141" y="46" text-anchor="middle">30</text>
+    <text x="175" y="46" text-anchor="middle">29</text>
+    <text x="209" y="46" text-anchor="middle">28</text>
+    <text x="243" y="46" text-anchor="middle">27</text>
+    <text x="277" y="46" text-anchor="middle">26</text>
+    <text x="311" y="46" text-anchor="middle">25</text>
+    <text x="345" y="46" text-anchor="middle">24</text>
+    <text x="379" y="46" text-anchor="middle">23</text>
+    <text x="413" y="46" text-anchor="middle">22</text>
+    <text x="447" y="46" text-anchor="middle">21</text>
+    <text x="481" y="46" text-anchor="middle">20</text>
+    <text x="515" y="46" text-anchor="middle">19</text>
+    <text x="549" y="46" text-anchor="middle">18</text>
+    <text x="583" y="46" text-anchor="middle">17</text>
+    <text x="617" y="46" text-anchor="middle">16</text>
+    <text x="651" y="46" text-anchor="middle">15</text>
+    <text x="685" y="46" text-anchor="middle">14</text>
+    <text x="719" y="46" text-anchor="middle">13</text>
+    <text x="753" y="46" text-anchor="middle">12</text>
+    <text x="787" y="46" text-anchor="middle">11</text>
+    <text x="821" y="46" text-anchor="middle">10</text>
+    <text x="855" y="46" text-anchor="middle">9</text>
+    <text x="889" y="46" text-anchor="middle">8</text>
+    <text x="923" y="46" text-anchor="middle">7</text>
+    <text x="957" y="46" text-anchor="middle">6</text>
+    <text x="991" y="46" text-anchor="middle">5</text>
+    <text x="1025" y="46" text-anchor="middle">4</text>
+    <text x="1059" y="46" text-anchor="middle">3</text>
+    <text x="1093" y="46" text-anchor="middle">2</text>
+    <text x="1127" y="46" text-anchor="middle">1</text>
+    <rect x="56" y="54" width="1088" height="36" fill="#ffffff" stroke="#111827" stroke-width="1.5"/>
+    <path d="M90 54 V90 M124 54 V90 M158 54 V90 M192 54 V90 M226 54 V90 M260 54 V90 M294 54 V90 M328 54 V90 M362 54 V90 M396 54 V90 M430 54 V90 M464 54 V90 M498 54 V90 M532 54 V90 M566 54 V90 M600 54 V90 M634 54 V90 M668 54 V90 M702 54 V90 M736 54 V90 M770 54 V90 M804 54 V90 M838 54 V90 M872 54 V90 M906 54 V90 M940 54 V90 M974 54 V90 M1008 54 V90 M1042 54 V90 M1076 54 V90 M1110 54 V90" stroke="#111827" stroke-width="1"/>
+    <rect x="56" y="104" width="34" height="56" fill="#e5e7eb" stroke="#111827" stroke-width="1.5"/>
+    <rect x="90" y="104" width="68" height="56" fill="#fbcfe8" stroke="#111827" stroke-width="1.5"/>
+    <rect x="158" y="104" width="646" height="56" fill="#dcfce7" stroke="#111827" stroke-width="1.5"/>
+    <rect x="804" y="104" width="68" height="56" fill="#fde68a" stroke="#111827" stroke-width="1.5"/>
+    <rect x="872" y="104" width="272" height="56" fill="#dbeafe" stroke="#111827" stroke-width="1.5"/>
+    <text x="73" y="128" text-anchor="middle" font-weight="bold">P</text>
+    <text x="73" y="148" text-anchor="middle">32</text>
+    <text x="124" y="128" text-anchor="middle" font-weight="bold">SSM</text>
+    <text x="124" y="148" text-anchor="middle">31–30</text>
+    <text x="481" y="128" text-anchor="middle" font-weight="bold">Data</text>
+    <text x="481" y="148" text-anchor="middle">29–11</text>
+    <text x="838" y="128" text-anchor="middle" font-weight="bold">SDI</text>
+    <text x="838" y="148" text-anchor="middle">10–9</text>
+    <text x="1008" y="128" text-anchor="middle" font-weight="bold">Label</text>
+    <text x="1008" y="148" text-anchor="middle">8–1</text>
+    <text x="56" y="200">Label (bits 1–8): octal label, bit numbers as shown. Transmit order: see the 429 page.</text>
+    <text x="56" y="224">SDI (bits 9–10): source or destination identifier. Use is optional.</text>
+    <text x="56" y="248">Data (bits 11–29): BCD, BNR, discrete, or ISO #5, depending on the label.</text>
+    <text x="56" y="272">SSM (bits 30–31): sign or status. Its meaning depends on the data type.</text>
+    <text x="56" y="296">Parity (bit 32): odd parity over bits 1 to 31.</text>
+    <text x="56" y="330">Supplier transmit-order view (label bits 8 to 1 first): verify against the ARINC specification.</text>
+  </g>
+</svg>

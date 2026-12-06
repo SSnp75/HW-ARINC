@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>References | ARINC Bus Study</title>
+<link rel="stylesheet" href="../css/style.css">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("arinc-theme");
+    var theme = (saved === "dark" || saved === "light") ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (err) {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-title" href="../index.html">ARINC Bus Study</a>
+  <div class="header-actions">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <button type="button" class="theme-toggle" id="theme-toggle">Dark theme</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidebar" id="site-nav" aria-label="Site sections">
+  <ul class="nav-list">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="arinc-429.html">ARINC 429</a></li>
+    <li><a href="arinc-629.html">ARINC 629</a></li>
+    <li><a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a></li>
+    <li><a href="arinc-825-818.html">ARINC 825 and 818</a></li>
+    <li><a href="arinc-653-659.html">ARINC 653 and 659</a></li>
+    <li><a href="comparison.html">Comparison</a></li>
+    <li><a href="certification.html">Certification and standards</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li><a href="faq-quiz.html">FAQ and quiz</a></li>
+    <li><a href="references.html" class="active" aria-current="page">References</a></li>
+  </ul>
+</nav>
+
+<main class="content" id="main">
+<h1>References</h1>
+
+<div class="note status-note">
+<p><strong>Paywall note.</strong> ARINC specifications are paid documents, and this site does not reproduce their text. The values on each page come from the public sources below. Where a value is marked <span class="badge badge-verify">verify against the ARINC specification</span>, check the current ARINC document before you rely on it. Several public sources are Wikipedia or other encyclopedia leads. Those entries are labelled lead only.</p>
+</div>
+
+<p>Each source is grouped by bus. The type tells you how much weight it carries. A standards body is the most authoritative public source. A manufacturer datasheet or application note is next. A vendor page, academic paper, or encyclopedia lead is secondary.</p>
+
+<section>
+<h2>General and certification</h2>
+<div class="table-wrap">
+<table>
+<caption>General and certification sources</caption>
+<thead><tr><th scope="col">Source</th><th scope="col">Type</th><th scope="col">Fact IDs</th></tr></thead>
+<tbody>
+<tr><td><a href="https://kvaser.com/arinc/">https://kvaser.com/arinc/</a></td><td>Vendor overview (Kvaser)</td><td>F1553-01, F1553-02, F664-16, F825-01, F825-02, F825-04, F825-05, F825-08, F825-09, F825-10, FSTD-09, FSTD-12; open items: F664-17, F825-03, F825-06, F825-13, FSTD-11 (<span class="badge badge-verify">verify against the ARINC specification</span>)</td></tr>
+<tr><td><a href="https://www.intertekinform.com/en-us/publishers/arinc/">https://www.intertekinform.com/en-us/publishers/arinc/</a></td><td>Publisher page (Intertek Inform)</td><td>FSTD-10</td></tr>
+<tr><td><a href="https://www.rtca.org/do-178/">https://www.rtca.org/do-178/</a></td><td>Standards body (RTCA)</td><td>FSTD-01, FSTD-02, FSTD-05, FSTD-07, FSTD-08</td></tr>
+<tr><td><a href="https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_20-115D.pdf">https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_20-115D.pdf</a></td><td>Regulator (FAA advisory circular, PDF)</td><td>FSTD-03, FSTD-04</td></tr>
+<tr><td><a href="https://www.rtca.org/wp-content/uploads/2024/03/FAA_RTCA-Report_March-2024.pdf">https://www.rtca.org/wp-content/uploads/2024/03/FAA_RTCA-Report_March-2024.pdf</a></td><td>Standards body (RTCA, FAA report, PDF)</td><td>F653-11</td></tr>
+<tr><td><a href="https://wcm14.sae.org/site/binaries/content/assets/itc/content/apim/apim-21-007.pdf">https://wcm14.sae.org/site/binaries/content/assets/itc/content/apim/apim-21-007.pdf</a></td><td>Standards body (SAE ITC, APIM form, PDF)</td><td>F653-06</td></tr>
+<tr><td><a href="https://wcm14.sae.org/site/binaries/content/assets/itc/content/working-papers/arinc653erratawhitepaperversion2.0.pdf">https://wcm14.sae.org/site/binaries/content/assets/itc/content/working-papers/arinc653erratawhitepaperversion2.0.pdf</a></td><td>Standards body (SAE ITC, errata white paper, PDF)</td><td>F653-07</td></tr>
+<tr><td><a href="https://en.wikipedia.org/wiki/ARINC_653">https://en.wikipedia.org/wiki/ARINC_653</a></td><td>Encyclopedia (lead only)</td><td>F653-03, F653-04, F653-05, F653-08, F653-09, F653-10, FSTD-14 (<span class="badge badge-verify">verify against the ARINC specification</span>)</td></tr>
+<tr><td><a href="https://www.helitavia.com/avionics/TheAvionicsHandbook_Cap_2.pdf">https://www.helitavia.com/avionics/TheAvionicsHandbook_Cap_2.pdf</a></td><td>Handbook (Helitavia, PDF)</td><td>F429-41</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>ARINC 429</h2>
+<div class="table-wrap">
+<table>
+<caption>ARINC 429 sources</caption>
+<thead><tr><th scope="col">Source</th><th scope="col">Type</th><th scope="col">Fact IDs</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.maxt.com/mxf/arinc_429_spec.html">https://www.maxt.com/mxf/arinc_429_spec.html</a></td><td>Vendor technical page (MX Foundation)</td><td>F429-01, F429-02, F429-03, F429-05, F429-07 to F429-10, F429-12 to F429-14, F429-16, F429-23, F429-46 to F429-49; open item: F429-37 (<span class="badge badge-verify">verify against the ARINC specification</span>)</td></tr>
+<tr><td><a href="https://www.altadt.com/knowledgebase/how-is-an-arinc-429-label-handled-in-the-alta-api-with-regards-to-lsbmsb/">https://www.altadt.com/knowledgebase/how-is-an-arinc-429-label-handled-in-the-alta-api-with-regards-to-lsbmsb/</a></td><td>Vendor knowledge base (Alta)</td><td>F429-04</td></tr>
+<tr><td><a href="https://www.altadt.com/new/">https://www.altadt.com/new/</a></td><td>Vendor technical summary (Alta)</td><td>F429-17, F429-18, F429-33</td></tr>
+<tr><td><a href="https://holtic.com/arinc-429-faqs">https://holtic.com/arinc-429-faqs</a></td><td>Manufacturer FAQ (Holt)</td><td>F429-19, F429-20, F429-22, F429-28, F429-29, F429-30, F429-44</td></tr>
+<tr><td><a href="https://holtic.com/arinc-429-serial-transmitter-and-dual-receiver">https://holtic.com/arinc-429-serial-transmitter-and-dual-receiver</a></td><td>Manufacturer product page (Holt)</td><td>F429-38</td></tr>
+<tr><td><a href="https://things-embedded.com/uk/faq/what-is-arinc-429/">https://things-embedded.com/uk/faq/what-is-arinc-429/</a></td><td>Technical FAQ (Things Embedded)</td><td>F429-15, F429-21, F429-35, F429-36, F429-45; open items: F429-34, F429-43 (<span class="badge badge-verify">verify against the ARINC specification</span>)</td></tr>
+<tr><td><a href="https://static6.arrow.com/aropdfconversion/785d93c02d7065b0c70b0e4fa097b965ae0de056/4384-hi-8570_v-rev-dpdf.do.pdf">https://static6.arrow.com/aropdfconversion/785d93c02d7065b0c70b0e4fa097b965ae0de056/4384-hi-8570_v-rev-dpdf.do.pdf</a></td><td>Manufacturer datasheet (Holt HI-8570 and HI-8571, PDF)</td><td>F429-24</td></tr>
+<tr><td><a href="https://www.tonex.com/arinc-429-training-course-systems-engineering/">https://www.tonex.com/arinc-429-training-course-systems-engineering/</a></td><td>Training vendor (Tonex)</td><td>F429-25</td></tr>
+<tr><td><a href="https://www.alldatasheet.com/html-pdf/64546/HOLTIC/HI-8590/367/2/HI-8590.html">https://www.alldatasheet.com/html-pdf/64546/HOLTIC/HI-8590/367/2/HI-8590.html</a></td><td>Datasheet mirror (Holt HI-8590). The page returned HTTP 403 on fetch, so the value comes from a search snippet.</td><td>F429-26</td></tr>
+<tr><td><a href="https://sitaltech.com/wp-content/uploads/2020/09/ARINC-429-IP-v11.pdf">https://sitaltech.com/wp-content/uploads/2020/09/ARINC-429-IP-v11.pdf</a></td><td>Vendor datasheet (SITAL IP core, PDF)</td><td>F429-31; open item: F429-32 (<span class="badge badge-verify">verify against the ARINC specification</span>)</td></tr>
+<tr><td><a href="https://wcm14.sae.org/site/binaries/content/assets/itc/content/working-papers/summarychangenoticearinc429_3feb23.pdf">https://wcm14.sae.org/site/binaries/content/assets/itc/content/working-papers/summarychangenoticearinc429_3feb23.pdf</a></td><td>Standards body (SAE ITC, change notice, PDF)</td><td>F429-40</td></tr>
+<tr><td><a href="https://toddheffley.com/wordpress/wp-content/uploads/2014/07/Arinc429WordList-copy.pdf">https://toddheffley.com/wordpress/wp-content/uploads/2014/07/Arinc429WordList-copy.pdf</a></td><td>Document copy (ARINC 429 Part 1 word list, PDF)</td><td>FSTD-13 (<span class="badge badge-verify">verify against the ARINC specification</span>)</td></tr>
+<tr><td><a href="https://en.wikipedia.org/wiki/ARINC_429">https://en.wikipedia.org/wiki/ARINC_429</a></td><td>Encyclopedia (lead only)</td><td>F429-25 (conflict noted); open items: F429-06, F429-11, F429-27 (<span class="badge badge-verify">verify against the ARINC specification</span>)</td></tr>
+<tr><td><a href="http://www.maxim4u.com/view_online.php?file=0561\hi-8596psi_8604352.pdf&id=2119430">http://www.maxim4u.com/view_online.php?file=0561\hi-8596psi_8604352.pdf&amp;id=2119430</a></td><td>Datasheet mirror (Holt HI-8596, PDF)</td><td>F429-39</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>ARINC 629</h2>
+<div class="table-wrap">
+<table>
+<caption>ARINC 629 sources</caption>
+<thead><tr><th scope="col">Source</th><th scope="col">Type</th><th scope="col">Fact IDs</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.maxt.com/mxf/arinc_629_spec.html">https://www.maxt.com/mxf/arinc_629_spec.html</a></td><td>Vendor technical page (MX Foundation)</td><td>F629-01, F629-06, F629-07, F629-09, F629-13; open items: F629-08, F629-10 (<span class="badge badge-verify">verify against the ARINC specification</span>)</td></tr>
+<tr><td><a href="https://www.maxt.com/mxf/a629_intro.html">https://www.maxt.com/mxf/a629_intro.html</a></td><td>Vendor introduction (MX Foundation)</td><td>F629-04</td></tr>
+<tr><td><a href="https://assets.sourcengine.com/datasheets/af4e0264-df7b-4333-9e29-f5fcba9f5e86.pdf">https://assets.sourcengine.com/datasheets/af4e0264-df7b-4333-9e29-f5fcba9f5e86.pdf</a></td><td>Manufacturer datasheet (National Semiconductor ARINC 629, PDF)</td><td>F629-02, F629-03</td></tr>
+<tr><td><a href="https://static6.arrow.com/aropdfconversion/890295f4c655968c8f5140afc7de185f4527fdb9/mnar629a-x.pdf">https://static6.arrow.com/aropdfconversion/890295f4c655968c8f5140afc7de185f4527fdb9/mnar629a-x.pdf</a></td><td>Manufacturer datasheet (Texas Instruments MNAR629A, PDF)</td><td>F629-03</td></tr>
+<tr><td><a href="https://en.wikipedia.org/wiki/ARINC_629">https://en.wikipedia.org/wiki/ARINC_629</a></td><td>Encyclopedia (lead only)</td><td>F629-05, F629-11, F629-12, F629-14, F629-15 (<span class="badge badge-verify">verify against the ARINC specification</span>)</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>ARINC 664 Part 7 (AFDX)</h2>
+<div class="table-wrap">
+<table>
+<caption>ARINC 664 Part 7 sources</caption>
+<thead><tr><th scope="col">Source</th><th scope="col">Type</th><th scope="col">Fact IDs</th></tr></thead>
+<tbody>
+<tr><td><a href="https://en.wikipedia.org/wiki/AFDX">https://en.wikipedia.org/wiki/AFDX</a></td><td>Encyclopedia (lead only)</td><td>F664-01; open items: F664-05, F664-10, F664-14, F664-15, F664-18, F664-19 (<span class="badge badge-verify">verify against the ARINC specification</span>)</td></tr>
+<tr><td><a href="https://docs.amd.com/api/khub/documents/wnNwXuguJhbeWhCBnpF7pQ/content">https://docs.amd.com/api/khub/documents/wnNwXuguJhbeWhCBnpF7pQ/content</a></td><td>Vendor product documentation (AMD)</td><td>F664-02</td></tr>
+<tr><td><a href="https://www.aim-online.com/wp-content/uploads/2019/06/aim-afdx-training-10-10-01-u.pdf">https://www.aim-online.com/wp-content/uploads/2019/06/aim-afdx-training-10-10-01-u.pdf</a></td><td>Vendor training slides (AIM, PDF)</td><td>F664-03</td></tr>
+<tr><td><a href="https://www.ieee802.org/1/files/public/docs2021/dp-Nelson-A664p7-Traffic-Shaping-0721-v01.pdf">https://www.ieee802.org/1/files/public/docs2021/dp-Nelson-A664p7-Traffic-Shaping-0721-v01.pdf</a></td><td>Standards body presentation (IEEE 802.1, PDF)</td><td>F664-01, F664-04</td></tr>
+<tr><td><a href="http://www.artist-embedded.org/docs/Events/2011/Models_for_SA/08-AFDX-Javier_Gutierrez.pdf">http://www.artist-embedded.org/docs/Events/2011/Models_for_SA/08-AFDX-Javier_Gutierrez.pdf</a></td><td>Academic presentation (ARTIST 2011, PDF)</td><td>F664-06</td></tr>
+<tr><td><a href="https://www.kad8.com/network/afdx-arinc-664-part-7-deep-dive-determinism-redundancy-and-frame-architecture/">https://www.kad8.com/network/afdx-arinc-664-part-7-deep-dive-determinism-redundancy-and-frame-architecture/</a></td><td>Vendor technical article (kad8)</td><td>F664-09 (formula); open items: F664-07, F664-08, F664-11, F664-12, F664-13, F664-20 (<span class="badge badge-verify">verify against the ARINC specification</span>)</td></tr>
+<tr><td><a href="https://kvaser.com/arinc/">https://kvaser.com/arinc/</a></td><td>Vendor overview (Kvaser)</td><td>F664-16; open item: F664-17 (<span class="badge badge-verify">verify against the ARINC specification</span>)</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>ARINC 825 and ARINC 818</h2>
+<div class="table-wrap">
+<table>
+<caption>ARINC 825 and ARINC 818 sources</caption>
+<thead><tr><th scope="col">Source</th><th scope="col">Type</th><th scope="col">Fact IDs</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.aim-online.com/wp-content/uploads/2025/05/aim-ds-apu825-03-250428.pdf">https://www.aim-online.com/wp-content/uploads/2025/05/aim-ds-apu825-03-250428.pdf</a></td><td>Vendor datasheet (AIM APU825, PDF)</td><td>F825-06 (<span class="badge badge-verify">verify against the ARINC specification</span> for the data-phase rate)</td></tr>
+<tr><td><a href="https://www.wikiwand.com/de/ARINC_825">https://www.wikiwand.com/de/ARINC_825</a></td><td>Encyclopedia, German (lead only, via Wikiwand)</td><td>F825-07, F825-11, F825-12, F825-13, F825-14, F825-15 (<span class="badge badge-verify">verify against the ARINC specification</span>)</td></tr>
+<tr><td><a href="https://www.arinc818.com/">https://www.arinc818.com/</a></td><td>Standards community site (ARINC 818 official site)</td><td>F818-01</td></tr>
+<tr><td><a href="http://www.arinc-818.eu/wp-content/uploads/2017/04/what-is-arinc-818.pdf">http://www.arinc-818.eu/wp-content/uploads/2017/04/what-is-arinc-818.pdf</a></td><td>Vendor introduction (PDF)</td><td>F818-02</td></tr>
+<tr><td><a href="https://www.arinc-818.de/entdecke-das-protokoll/">https://www.arinc-818.de/entdecke-das-protokoll/</a></td><td>Vendor information page</td><td>F818-03</td></tr>
+<tr><td><a href="https://newwavedesign.com/blog/arinc-818-3-for-high-def-cockpit-displays/">https://newwavedesign.com/blog/arinc-818-3-for-high-def-cockpit-displays/</a></td><td>Vendor blog (New Wave Design)</td><td>F818-05; open item: F818-08 (<span class="badge badge-verify">verify against the ARINC specification</span>)</td></tr>
+<tr><td><a href="https://en.wikipedia.org/wiki/ARINC_818">https://en.wikipedia.org/wiki/ARINC_818</a></td><td>Encyclopedia (lead only)</td><td>F818-04, F818-06, F818-07, F818-10, F818-11, F818-12, F818-13, F818-14 (<span class="badge badge-verify">verify against the ARINC specification</span>)</td></tr>
+<tr><td><a href="https://www.arinc-818.fr/decouvrir-le-protocole-arinc-818/">https://www.arinc-818.fr/decouvrir-le-protocole-arinc-818/</a></td><td>Vendor protocol page</td><td>F818-09 (<span class="badge badge-verify">verify against the ARINC specification</span>)</td></tr>
+<tr><td><a href="https://docs.wixstatic.com/ugd/aefb08_37d298772ed9485f97af8f2954270e38.pdf">https://docs.wixstatic.com/ugd/aefb08_37d298772ed9485f97af8f2954270e38.pdf</a></td><td>Vendor implementer's guide (Great River Technology, PDF)</td><td>F818-15</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>ARINC 653 and ARINC 659</h2>
+<div class="table-wrap">
+<table>
+<caption>ARINC 653 and ARINC 659 sources</caption>
+<thead><tr><th scope="col">Source</th><th scope="col">Type</th><th scope="col">Fact IDs</th></tr></thead>
+<tbody>
+<tr><td><a href="https://c3.nasa.gov/dashlink/static/media/dataset/SAFEbus_Description.pdf">https://c3.nasa.gov/dashlink/static/media/dataset/SAFEbus_Description.pdf</a></td><td>Government agency description (NASA, PDF)</td><td>F659-01, F659-02; open item: F659-07 (<span class="badge badge-verify">verify against the ARINC specification</span>)</td></tr>
+<tr><td><a href="https://store.accuristech.com/standards/arinc-659?product_id=2736384">https://store.accuristech.com/standards/arinc-659?product_id=2736384</a></td><td>Standards store entry (Accuris)</td><td>F659-03; open item: F659-06 (<span class="badge badge-verify">verify against the ARINC specification</span>)</td></tr>
+<tr><td><a href="https://www.mdpi.com/2079-9292/8/4/435">https://www.mdpi.com/2079-9292/8/4/435</a></td><td>Academic paper (MDPI)</td><td>F659-04</td></tr>
+<tr><td><a href="http://ieeexplore.ieee.org/document/6013870/">http://ieeexplore.ieee.org/document/6013870/</a></td><td>Academic paper (IEEE Xplore)</td><td>F659-05</td></tr>
+<tr><td><a href="https://arxiv.org/pdf/2206.14189">https://arxiv.org/pdf/2206.14189</a></td><td>Academic paper (arXiv, PDF)</td><td>F653-01</td></tr>
+<tr><td><a href="https://www.researchgate.net/publication/228418337_Space_Time_Partitioning_with_ARINC_653_and_pragma_profile">https://www.researchgate.net/publication/228418337_Space_Time_Partitioning_with_ARINC_653_and_pragma_profile</a></td><td>Academic paper (ResearchGate)</td><td>F653-02</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>MIL-STD-1553 (reference)</h2>
+<div class="table-wrap">
+<table>
+<caption>MIL-STD-1553 sources</caption>
+<thead><tr><th scope="col">Source</th><th scope="col">Type</th><th scope="col">Fact IDs</th></tr></thead>
+<tbody>
+<tr><td><a href="https://en.wikipedia.org/wiki/MIL-STD-1553">https://en.wikipedia.org/wiki/MIL-STD-1553</a></td><td>Encyclopedia (lead only)</td><td>F1553-04, F1553-06 (<span class="badge badge-verify">verify against the ARINC specification</span>)</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>Using these sources</h2>
+<p>Cite the source URL and the fact ID when you reuse a value. Check the value against the current ARINC document before you use it in a design, a test plan, or a certification artefact. Each open value on the topic pages carries the phrase <span class="badge badge-verify">verify against the ARINC specification</span>.</p>
+</section>
+</main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

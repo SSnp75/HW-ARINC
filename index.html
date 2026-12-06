@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | ARINC Bus Study</title>
+<link rel="stylesheet" href="css/style.css">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("arinc-theme");
+    var theme = (saved === "dark" || saved === "light") ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (err) {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-title" href="index.html">ARINC Bus Study</a>
+  <div class="header-actions">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <button type="button" class="theme-toggle" id="theme-toggle">Dark theme</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidebar" id="site-nav" aria-label="Site sections">
+  <ul class="nav-list">
+    <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+    <li><a href="pages/overview.html">Overview</a></li>
+    <li><a href="pages/arinc-429.html">ARINC 429</a></li>
+    <li><a href="pages/arinc-629.html">ARINC 629</a></li>
+    <li><a href="pages/arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a></li>
+    <li><a href="pages/arinc-825-818.html">ARINC 825 and 818</a></li>
+    <li><a href="pages/arinc-653-659.html">ARINC 653 and 659</a></li>
+    <li><a href="pages/comparison.html">Comparison</a></li>
+    <li><a href="pages/certification.html">Certification and standards</a></li>
+    <li><a href="pages/glossary.html">Glossary</a></li>
+    <li><a href="pages/faq-quiz.html">FAQ and quiz</a></li>
+    <li><a href="pages/references.html">References</a></li>
+  </ul>
+</nav>
+
+<main class="content" id="main">
+<h1>ARINC Bus Study</h1>
+
+<p>This is a study reference for the ARINC avionics data buses. It covers ARINC 429, ARINC 629, ARINC 664 Part 7 (AFDX), ARINC 825, ARINC 818, ARINC 653, and ARINC 659, with MIL-STD-1553 as a reference point. It is written for readers with avionics or embedded background who need to design, debug, or certify against these buses.</p>
+
+<div class="note">
+<p><strong>Status and sources.</strong> ARINC specifications are paid documents. This site paraphrases public secondary and manufacturer sources and does not copy specification text. Values that could not be confirmed are marked <span class="badge badge-verify">verify against the ARINC specification</span>. Sources are listed at the end of each page.</p>
+</div>
+
+<h2>Find a topic</h2>
+
+<div class="search-box">
+  <label for="search">Search topics</label>
+  <input type="search" id="search" placeholder="Try: label, AFDX, CSMA, parity" autocomplete="off">
+</div>
+
+<p class="no-results" id="no-results" hidden>No topics match that search.</p>
+
+<ul class="card-list">
+  <li class="card" data-keywords="overview introduction history avionics bus families comparison arinc aeec sae characteristics 1553 aircraft network">
+    <a href="pages/overview.html">
+      <h3>Overview</h3>
+      <p>What ARINC is, the main avionics bus families, and how this site is organised.</p>
+    </a>
+  </li>
+  <li class="card" data-keywords="429 word label ssm sdi bcd bnr discrete parity bipolar rz return-to-zero low speed high speed 12.5 kbit 100 kbit tri-state topology receiver transmitter gap">
+    <a href="pages/arinc-429.html">
+      <h3>ARINC 429</h3>
+      <p>Single-transmitter serial bus: 32-bit words, data encodings, electrical layer, timing, and design checks.</p>
+    </a>
+  </li>
+  <li class="card" data-keywords="629 csma ca csma/ca twisted pair 2 mbit terminal bus controller word string boeing 777 coupler">
+    <a href="pages/arinc-629.html">
+      <h3>ARINC 629</h3>
+      <p>Multi-terminal bus at 2 Mbit/s with CSMA/CA access and no central bus controller.</p>
+    </a>
+  </li>
+  <li class="card" data-keywords="664 afdx ethernet virtual link vl bag lmax sub-vl redundancy network a network b switch end system jitter determinism">
+    <a href="pages/arinc-664-afdx.html">
+      <h3>ARINC 664 Part 7 (AFDX)</h3>
+      <p>Ethernet-based avionics network: virtual links, bandwidth allocation gap, dual networks A and B, and failure modes.</p>
+    </a>
+  </li>
+  <li class="card" data-keywords="825 818 can can fd canbus video fibre channel fc-av advb digital video dal uncompressed">
+    <a href="pages/arinc-825-818.html">
+      <h3>ARINC 825 and 818</h3>
+      <p>ARINC 825, a CAN-based aircraft network, and ARINC 818, the high-bandwidth avionics digital video bus.</p>
+    </a>
+  </li>
+  <li class="card" data-keywords="653 659 apex partition partitioning safebus backplane ima sampling port queuing port integrated modular avionics">
+    <a href="pages/arinc-653-659.html">
+      <h3>ARINC 653 and 659</h3>
+      <p>SAFEbus backplane (659) and APEX partitioning (653): the bus and software context around avionics I/O.</p>
+    </a>
+  </li>
+  <li class="card" data-keywords="comparison matrix speed topology medium determinism redundancy 1553 table bus families">
+    <a href="pages/comparison.html">
+      <h3>Comparison</h3>
+      <p>One table comparing the buses by speed, medium, topology, access method, redundancy, and typical use.</p>
+    </a>
+  </li>
+  <li class="card" data-keywords="certification do-178c do-254 do-297 do-160 ac 20-193 standards sae aeec obtain purchase dal">
+    <a href="pages/certification.html">
+      <h3>Certification and standards</h3>
+      <p>DO-178C, DO-254, related guidance, and where to get ARINC documents.</p>
+    </a>
+  </li>
+  <li class="card" data-keywords="glossary terms definitions acronyms abbreviations">
+    <a href="pages/glossary.html">
+      <h3>Glossary</h3>
+      <p>Terms and acronyms from A to Z, each with its source reference.</p>
+    </a>
+  </li>
+  <li class="card" data-keywords="faq questions answers quiz test review practice">
+    <a href="pages/faq-quiz.html">
+      <h3>FAQ and quiz</h3>
+      <p>Common questions with answers, and a multiple-choice quiz with scoring.</p>
+    </a>
+  </li>
+  <li class="card" data-keywords="references sources urls citations links bibliography">
+    <a href="pages/references.html">
+      <h3>References</h3>
+      <p>Every source URL used on the site, grouped by bus, with the type of each source.</p>
+    </a>
+  </li>
+</ul>
+
+<h2>Badge legend</h2>
+<ul class="legend">
+  <li><span class="badge badge-verified">Verified</span> A public source confirmed the value. The source is listed on the page.</li>
+  <li><span class="badge badge-verify">verify against the ARINC specification</span> No public source confirmed the value, or sources disagree. Check the ARINC document before relying on it.</li>
+</ul>
+
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <p>The primary documents are the ARINC characteristics and standards named on each topic page. They are paid documents from ARINC and SAE ITC. Public source links are on the <a href="pages/references.html">References</a> page.</p>
+</section>
+</main>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

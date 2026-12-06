@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" role="img" aria-labelledby="t5 d5">
+  <title id="t5">ARINC 629 CSMA/CA concept</title>
+  <desc id="d5">Timeline lanes for the bus and three terminals. Terminal 1 sends first. Terminal 2 senses the busy bus and defers, then sends after the gap. Terminal 3 defers while the carrier is sensed, then sends last. Conceptual only.</desc>
+  <rect width="1100" height="470" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#111827">
+    <text x="20" y="24" font-size="16" font-weight="bold">ARINC 629 CSMA/CA concept: carrier sense, gap, and deferral</text>
+    <rect x="200" y="68" width="860" height="44" fill="#f3f4f6"/>
+    <rect x="200" y="138" width="860" height="44" fill="#f3f4f6"/>
+    <rect x="200" y="208" width="860" height="44" fill="#f3f4f6"/>
+    <rect x="200" y="278" width="860" height="44" fill="#f3f4f6"/>
+    <text x="30" y="95">Bus</text>
+    <text x="30" y="165">Terminal 1</text>
+    <text x="30" y="235">Terminal 2</text>
+    <text x="30" y="305">Terminal 3</text>
+    <rect x="220" y="75" width="200" height="30" fill="#2563eb"/>
+    <text x="320" y="95" text-anchor="middle" fill="#ffffff">word string T1</text>
+    <rect x="420" y="75" width="50" height="30" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
+    <text x="445" y="95" text-anchor="middle">gap</text>
+    <rect x="470" y="75" width="150" height="30" fill="#ea580c"/>
+    <text x="545" y="95" text-anchor="middle" fill="#ffffff">word string T2</text>
+    <rect x="620" y="75" width="50" height="30" fill="#e5e7eb" stroke="#6b7280" stroke-width="1"/>
+    <text x="645" y="95" text-anchor="middle">gap</text>
+    <rect x="670" y="75" width="150" height="30" fill="#16a34a"/>
+    <text x="745" y="95" text-anchor="middle" fill="#ffffff">word string T3</text>
+    <rect x="220" y="145" width="200" height="30" fill="#2563eb"/>
+    <text x="320" y="165" text-anchor="middle" fill="#ffffff">transmit</text>
+    <rect x="220" y="215" width="250" height="30" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="345" y="235" text-anchor="middle">sense busy: wait</text>
+    <rect x="470" y="215" width="150" height="30" fill="#ea580c"/>
+    <text x="545" y="235" text-anchor="middle" fill="#ffffff">transmit</text>
+    <rect x="220" y="285" width="450" height="30" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="445" y="305" text-anchor="middle">defer while carrier is sensed</text>
+    <rect x="670" y="285" width="150" height="30" fill="#16a34a"/>
+    <text x="745" y="305" text-anchor="middle" fill="#ffffff">transmit</text>
+    <text x="40" y="350">Carrier sense: a terminal listens to the bus before it sends. A busy bus means wait (F629-02).</text>
+    <text x="40" y="374">Interframe gap: 4 bit times between word strings (F629-09). Drawn not to scale.</text>
+    <text x="40" y="398">Collision avoidance: a terminal that senses traffic defers, then sends after the bus is free.</text>
+    <text x="40" y="422">Equal terminal access with no bus controller (F629-02). Conceptual diagram only.</text>
+    <text x="40" y="446">Slot, priority, and gap-type timing: verify against the ARINC specification (F629-10).</text>
+  </g>
+</svg>

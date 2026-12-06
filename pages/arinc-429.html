@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARINC 429 | ARINC Bus Study</title>
+<link rel="stylesheet" href="../css/style.css">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("arinc-theme");
+    var theme = (saved === "dark" || saved === "light") ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (err) {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-title" href="../index.html">ARINC Bus Study</a>
+  <div class="header-actions">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <button type="button" class="theme-toggle" id="theme-toggle">Dark theme</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidebar" id="site-nav" aria-label="Site sections">
+  <ul class="nav-list">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="arinc-429.html" class="active" aria-current="page">ARINC 429</a></li>
+    <li><a href="arinc-629.html">ARINC 629</a></li>
+    <li><a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a></li>
+    <li><a href="arinc-825-818.html">ARINC 825 and 818</a></li>
+    <li><a href="arinc-653-659.html">ARINC 653 and 659</a></li>
+    <li><a href="comparison.html">Comparison</a></li>
+    <li><a href="certification.html">Certification and standards</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li><a href="faq-quiz.html">FAQ and quiz</a></li>
+    <li><a href="references.html">References</a></li>
+  </ul>
+</nav>
+
+<main class="content" id="main">
+<h1>ARINC 429</h1>
+
+<div class="note status-note">
+<p><strong>Status and sources.</strong> ARINC specifications are paid documents. This page paraphrases public secondary and manufacturer sources and does not copy specification text. Values marked <span class="badge badge-verify">verify against the ARINC specification</span> are open. Sources are listed at the end of the page.</p>
+</div>
+
+<p>ARINC 429 is a one-way serial bus. One transmitter drives a pair of wires, and up to 20 receivers listen to it. The standard is also known as Mark 33 DITS. Each message is a 32-bit word. This page covers the word format, the data encodings, the sign and status codes, the electrical layer, timing, and a design and troubleshooting checklist. Three worked words show the bit arithmetic.</p>
+
+<section>
+<h2>Overview and history</h2>
+<p>The first publication of ARINC 429 dates from 1977 (F429-41). The standard has two parts. Part 1 covers the functional description, the electrical interface, the labels, and the word formats. Part 2 is a separate document (F429-40). A change notice for Part 2, listed as 429P2-17 Change 1, is dated 3 February 2023 (F429-40).</p>
+<p>Public sources cite Part 1 revisions 429P1-17 (2004) and 429P1-18. The current Part 1 revision must be confirmed against the ARINC specification. <span class="badge badge-verify">verify against the ARINC specification</span> (FSTD-13).</p>
+</section>
+
+<section>
+<h2>Topology and simplex operation</h2>
+<p>A bus has one transmitter per wire pair and up to 20 receivers (F429-20). The bus is simplex. A receiver cannot reply on the same pair, so a two-way link needs a second bus that runs the other way (F429-21). If more than one transmitter shares a wire, each transmitter needs a tri-state output. Without tri-state outputs, the transmitters collide (F429-22).</p>
+<figure>
+<img src="../assets/diagrams/arinc429-topology.svg" alt="ARINC 429 bus topology. One transmitter drives a shielded twisted pair with lines A and B. Three receivers tap the pair, and a termination sits at the far end.">
+<figcaption>One transmitter, three receivers, and a termination at the far end. Sources: F429-20, F429-21, F429-22, F429-28, F429-29, F429-30.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>Word format</h2>
+<p>The basic unit is a 32-bit word (F429-01). The fields sit at fixed bit positions (F429-02). Bit 1 is the first numbered bit in the word and bit 32 is the last. The diagram draws bit 32 on the left and bit 1 on the right.</p>
+<figure>
+<img src="../assets/diagrams/arinc429-word.svg" alt="ARINC 429 32-bit word layout. Bits 32 to 1 are drawn left to right. Label is bits 1 to 8, SDI is bits 9 and 10, data is bits 11 to 29, SSM is bits 30 and 31, and parity is bit 32.">
+<figcaption>Field layout of a 32-bit word. Sources: F429-02, F429-07, F429-08, F429-15.</figcaption>
+</figure>
+<div class="table-wrap">
+<table>
+<caption>Word fields</caption>
+<thead><tr><th scope="col">Field</th><th scope="col">Bits</th><th scope="col">Width</th><th scope="col">Purpose</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><td>Label</td><td>1 to 8</td><td>8</td><td>Octal code that identifies the message (F429-03).</td><td>F429-01, F429-02, F429-03</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>SDI</td><td>9 to 10</td><td>2</td><td>Source or destination identifier. Use is optional, and it is not used with ISO #5 data (F429-07).</td><td>F429-07</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>Data</td><td>11 to 29</td><td>19</td><td>Encoded value: BCD, BNR, discrete bits, or ISO #5 characters (F429-02, F429-48).</td><td>F429-02, F429-48</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>SSM</td><td>30 to 31</td><td>2</td><td>Sign or status code. Its meaning depends on the data type (F429-08).</td><td>F429-08</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>Parity</td><td>32</td><td>1</td><td>Odd parity over the word (F429-15).</td><td>F429-15</td><td><span class="badge badge-verified">Verified</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>A 25-bit variant exists on some equipment. It has an 8-bit label, 16 data bits in bits 24 to 10, and parity in bit 25 (F429-16).</p>
+</section>
+
+<section>
+<h2>Label</h2>
+<p>Labels are written in octal (F429-03). The bit table below shows label 203 octal, which is binary 10000011. Label 203 is pressure altitude in many systems (F429-36). The bits are numbered here with bit 1 as the most significant label bit. Whether the standard numbers the label bits this way is open. <span class="badge badge-verify">verify against the ARINC specification</span> (F429-06).</p>
+<div class="table-wrap">
+<table class="bitgrid">
+<caption>Label 203 octal, bit values in this page's numbering</caption>
+<thead><tr><th scope="row">Bit</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead>
+<tbody><tr><th scope="row">Value</th><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr></tbody>
+</table>
+</div>
+<p>Software that stores the label as a byte usually reverses the bits. In the Alta API example, label byte 0x02 becomes 0x40 (F429-04). One public source lists the wire order as label bits 8 to 1 first, then bits 9 to 32 (F429-05). Check the transmit order against your interface control document before you write a driver.</p>
+</section>
+
+<section>
+<h2>SDI</h2>
+<p>The SDI bits can name the source or the intended destination. Use of SDI is optional. SDI is not used with ISO #5 data. Some labels place SDI or SSM information in the data bits instead (F429-07). A receiver must therefore read the label first, then decide how to read bits 9 and 10 and the data field.</p>
+</section>
+
+<section>
+<h2>Data encodings</h2>
+<h3>BCD</h3>
+<p>BCD data holds five decimal digits in bits 29 to 11 (F429-13). The most significant digit uses bits 29 to 27 and holds values 0 to 7. Each of the other four digits uses four bits and holds values 0 to 9 (F429-13). BCD is a numeric subset of ISO Alphabet No. 5 (F429-46).</p>
+<p>Worked example: the decimal value 75839 encodes as 111 0101 1000 0011 1001 (F429-14).</p>
+
+<h3>BNR</h3>
+<p>BNR data uses bit 29 as the sign bit. A value of 1 means negative. The remaining bits hold a two's complement value (F429-12). The real value equals the signed data multiplied by the least significant bit (LSB) of that label. The LSB and the number of significant bits come from the label definition, so ranges differ by label. <span class="badge badge-verify">verify against the ARINC specification</span> (F429-37).</p>
+
+<h3>Discrete</h3>
+<p>Discrete data is a set of bit fields. It can mix BNR, BCD, or ISO #5 bits (F429-48). A discrete word does not hold a signed value.</p>
+<p>Discrete data has its own SSM encoding. One encyclopedia source lists 00 as verified normal, 01 as NCD, 10 as FT, and 11 as failure warning. <span class="badge badge-verify">verify against the ARINC specification</span> (F429-11).</p>
+
+<h3>ISO #5 and maintenance data</h3>
+<p>ISO #5 is used for maintenance and acknowledge data. It is also used by the bit-oriented file transfer protocol associated with the Williamsburg and Buckhorn designs (F429-47). ISO #5 words carry no SDI (F429-47).</p>
+</section>
+
+<section>
+<h2>Sign and status matrix (SSM)</h2>
+<p>The SSM is a two-bit code. Its meaning depends on the data type.</p>
+<div class="table-wrap">
+<table>
+<caption>SSM meanings for BCD and BNR data</caption>
+<thead><tr><th scope="col">SSM code</th><th scope="col">BCD meaning</th><th scope="col">BNR meaning</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><td>00</td><td>Plus, North, East, Right, To, Above</td><td>Failure warning</td><td>F429-09, F429-10</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>01</td><td>No computed data (NCD)</td><td>No computed data (NCD)</td><td>F429-09, F429-10</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>10</td><td>Functional test (FT)</td><td>Functional test (FT)</td><td>F429-09, F429-10</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>11</td><td>Minus, South, West, Left, From, Below</td><td>Normal operation</td><td>F429-09, F429-10</td><td><span class="badge badge-verified">Verified</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>Discrete data uses a separate SSM table, and the table in this section does not apply to it. <span class="badge badge-verify">verify against the ARINC specification</span> (F429-11).</p>
+</section>
+
+<section>
+<h2>Parity</h2>
+<p>Parity is odd and sits in bit 32 (F429-15). The parity bit is set so the total number of ones in the 32-bit word is odd. Odd parity detects a single-bit error but does not correct it. A receiver discards a word that fails the check (F429-45).</p>
+</section>
+
+<section>
+<h2>Labels and interface control documents</h2>
+<p>Label assignments and their scaling come from the standard and from each equipment's interface control document (ICD). Two boxes interoperate only when they use the same label definitions (F429-35). The label tables are not public in the sources used for this site, so a label's meaning must come from the ARINC specification or the ICD.</p>
+<p>Refresh rates are set per label. No public source gave a numeric refresh rate for any label. <span class="badge badge-verify">verify against the ARINC specification</span> (F429-34).</p>
+</section>
+
+<section>
+<h2>Speeds and timing</h2>
+<p>A bus runs at one of two speeds. The low speed range is 12.0 to 14.5 kbit/s, and the high speed rate is 100 kbit/s. Both carry a tolerance of plus or minus 1% (F429-17, F429-18). Holt and the HI-8590 datasheet use 12.5 kbit/s as the nominal low speed (F429-19).</p>
+<div class="table-wrap">
+<table>
+<caption>Bit time and word time by speed</caption>
+<thead><tr><th scope="col">Speed</th><th scope="col">Bit time</th><th scope="col">Word time (32 bits)</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><td>Low speed, 12.0 to 14.5 kbit/s</td><td>69 to 83 µs</td><td>2.21 to 2.67 ms</td><td>F429-17, F429-33</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>Low speed, nominal 12.5 kbit/s</td><td>80 µs</td><td>2.56 ms</td><td>F429-19, F429-33</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>High speed, 100 kbit/s</td><td>10 µs</td><td>320 µs</td><td>F429-18, F429-33</td><td><span class="badge badge-verified">Verified</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>The word gap is at least 4 bit times of NULL (F429-31). At 100 kbit/s, that is 40 µs. The low speed word gap is not confirmed by any public source. <span class="badge badge-verify">verify against the ARINC specification</span> (F429-32).</p>
+<p>The transmitter always sends either a word or the NULL state. It never goes idle with the line floating (F429-49).</p>
+</section>
+
+<section>
+<h2>Electrical layer</h2>
+<p>Signalling is bipolar return-to-zero (BPRZ). The clock is embedded in the data, so the receiver recovers timing from the signal transitions (F429-23). A logic one is sent as HI then NULL. A logic zero is sent as LO then NULL.</p>
+<figure>
+<img src="../assets/diagrams/arinc429-rz-waveform.svg" alt="ARINC 429 bipolar return-to-zero waveform. Three bits at high speed: a logic 1 as HI then NULL, a logic 0 as LO then NULL, and a logic 1 as HI then NULL. A word gap of at least four bit times of NULL follows.">
+<figcaption>Bipolar return-to-zero waveform for three bits at high speed, followed by the word gap. Sources: F429-23, F429-24, F429-31, F429-33.</figcaption>
+</figure>
+<div class="table-wrap">
+<table>
+<caption>Differential levels (line A relative to line B)</caption>
+<thead><tr><th scope="col">Level</th><th scope="col">Voltage</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><td>HI (logic one)</td><td>+10 V</td><td>F429-24</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>NULL</td><td>0 V</td><td>F429-24</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>LO (logic zero)</td><td>−10 V</td><td>F429-24</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>Swing</td><td>20 V peak to peak (±10 V)</td><td>F429-25</td><td><span class="badge badge-verified">Verified</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>Some secondary sources, including Wikipedia, give a 10 V peak-to-peak differential with 5 V and −5 V legs. That wording conflicts with the ±10 V figure in F429-25. This site uses ±10 V.</p>
+<div class="table-wrap">
+<table>
+<caption>Electrical parameters</caption>
+<thead><tr><th scope="col">Parameter</th><th scope="col">Value</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><td>Source impedance</td><td>75 Ω, split between line A and line B</td><td>F429-28</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>Receiver input impedance (minimum)</td><td>8 kΩ</td><td>F429-29</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>Cable</td><td>Shielded twisted pair, about 78 Ω characteristic impedance</td><td>F429-30</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>HI-8590 rise and fall time (10% to 90%), rate-select pin high</td><td>1.5 µs</td><td>F429-26</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>HI-8590 rise and fall time (10% to 90%), rate-select pin low</td><td>10 µs</td><td>F429-26</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>Permitted rise and fall windows defined by the ARINC specification</td><td>Not confirmed by any public source. The HI-8590 values are device nominal values, not the ARINC window.</td><td>F429-27</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>A mismatch between cable and terminations causes reflections, ringing, and bit errors (F429-44). Shield grounding practice is not confirmed against the specification text. <span class="badge badge-verify">verify against the ARINC specification</span> (F429-43).</p>
+</section>
+
+<section>
+<h2>Transceiver chips</h2>
+<p>Holt makes a transmitter and dual receiver, the HI-3584, which supports programmable label recognition for 16 labels and 32-word FIFOs (F429-38). Holt line drivers include the HI-8570 and HI-8571, which give ±10 V outputs in an 8-pin package, the HI-8590 line driver with a dual receiver, and the HI-8596, a 3.3 V line driver with a voltage doubler (F429-39). Check the current datasheet before you select a part, because the devices and their packages change.</p>
+</section>
+
+<section>
+<h2>Worked examples</h2>
+<p>The three words below are illustrative. They show bit placement and encoding arithmetic. They do not assign a real definition to label 203. Each word uses label 203 octal, SDI 00, and an LSB of 1 unit at bit 11 for the BNR examples. The LSB is an assumption for this exercise, so it is not a label definition (F429-37, <span class="badge badge-verify">verify against the ARINC specification</span>).</p>
+<p>The bit tables list bit 32 on the left, through to bit 1 on the right. Each word is also written as a 32-character string and as hex. Odd parity means the total count of ones in the word, including bit 32, is odd (F429-15).</p>
+
+<h3>Word A: BCD value 75839, SSM 00 (plus)</h3>
+<ul>
+<li>Bits 29 to 27 hold digit 7 (binary 111). Bits 26 to 23 hold digit 5 (0101). Bits 22 to 19 hold digit 8 (1000). Bits 18 to 15 hold digit 3 (0011). Bits 14 to 11 hold digit 9 (1001) (F429-13, F429-14).</li>
+<li>Bits 10 and 9 are SDI 00. Bits 8 and 7 are 1. Bits 6 to 2 are 0. Bit 1 is 1, which gives label 203 octal in this numbering.</li>
+<li>Ones in the word: 13, which is odd, so bit 32 is 0 (F429-15).</li>
+</ul>
+<div class="table-wrap">
+<table class="bitgrid">
+<caption>Word A, bit values</caption>
+<thead><tr><th scope="row">Bit</th><th scope="col">32</th><th scope="col">31</th><th scope="col">30</th><th scope="col">29</th><th scope="col">28</th><th scope="col">27</th><th scope="col">26</th><th scope="col">25</th><th scope="col">24</th><th scope="col">23</th><th scope="col">22</th><th scope="col">21</th><th scope="col">20</th><th scope="col">19</th><th scope="col">18</th><th scope="col">17</th><th scope="col">16</th><th scope="col">15</th><th scope="col">14</th><th scope="col">13</th><th scope="col">12</th><th scope="col">11</th><th scope="col">10</th><th scope="col">9</th><th scope="col">8</th><th scope="col">7</th><th scope="col">6</th><th scope="col">5</th><th scope="col">4</th><th scope="col">3</th><th scope="col">2</th><th scope="col">1</th></tr></thead>
+<tbody><tr><th scope="row">Value</th><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody>
+</table>
+</div>
+<p>Word string: <code>00011101011000001110010011000001</code>. Hex: <code>1D60E4C1</code>. Decode: 75839.</p>
+
+<h3>Word B: BNR value +1000, SSM 11 (normal operation)</h3>
+<ul>
+<li>Bit 29 (sign) is 0. Bits 20 to 16 are 1 1 1 1 1 (512 + 256 + 128 + 64 + 32). Bit 14 is 1 (8). All other data bits are 0 (F429-12).</li>
+<li>Bits 8 and 7 are 1. Bit 1 is 1. Bits 10 and 9 are SDI 00.</li>
+<li>Ones in the word: 11, which is odd, so bit 32 is 0.</li>
+</ul>
+<div class="table-wrap">
+<table class="bitgrid">
+<caption>Word B, bit values</caption>
+<thead><tr><th scope="row">Bit</th><th scope="col">32</th><th scope="col">31</th><th scope="col">30</th><th scope="col">29</th><th scope="col">28</th><th scope="col">27</th><th scope="col">26</th><th scope="col">25</th><th scope="col">24</th><th scope="col">23</th><th scope="col">22</th><th scope="col">21</th><th scope="col">20</th><th scope="col">19</th><th scope="col">18</th><th scope="col">17</th><th scope="col">16</th><th scope="col">15</th><th scope="col">14</th><th scope="col">13</th><th scope="col">12</th><th scope="col">11</th><th scope="col">10</th><th scope="col">9</th><th scope="col">8</th><th scope="col">7</th><th scope="col">6</th><th scope="col">5</th><th scope="col">4</th><th scope="col">3</th><th scope="col">2</th><th scope="col">1</th></tr></thead>
+<tbody><tr><th scope="row">Value</th><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody>
+</table>
+</div>
+<p>Word string: <code>01100000000011111010000011000001</code>. Hex: <code>600FA0C1</code>. Decode: 512 + 256 + 128 + 64 + 32 + 8 = 1000.</p>
+
+<h3>Word C: BNR value −1000, SSM 11 (normal operation)</h3>
+<ul>
+<li>The 19-bit data field holds the two's complement of −1000: 2^19 − 1000 = 523288. Bits 29 to 21 are all 1, and bits 15 and 14 are 1. The other data bits (20 to 16 and 13 to 11) are 0.</li>
+<li>Outside the data field, the SSM bits 31 and 30 are 1 1 (normal operation), bits 8 and 7 are 1, and bit 1 is 1. The label and SDI pattern is the same as Word B.</li>
+<li>Bit 29 is the sign bit (1 means negative) (F429-12).</li>
+<li>Ones in the word, bits 1 to 31: 16. Bit 32 is therefore 1 to keep the total count odd (F429-15).</li>
+</ul>
+<div class="table-wrap">
+<table class="bitgrid">
+<caption>Word C, bit values</caption>
+<thead><tr><th scope="row">Bit</th><th scope="col">32</th><th scope="col">31</th><th scope="col">30</th><th scope="col">29</th><th scope="col">28</th><th scope="col">27</th><th scope="col">26</th><th scope="col">25</th><th scope="col">24</th><th scope="col">23</th><th scope="col">22</th><th scope="col">21</th><th scope="col">20</th><th scope="col">19</th><th scope="col">18</th><th scope="col">17</th><th scope="col">16</th><th scope="col">15</th><th scope="col">14</th><th scope="col">13</th><th scope="col">12</th><th scope="col">11</th><th scope="col">10</th><th scope="col">9</th><th scope="col">8</th><th scope="col">7</th><th scope="col">6</th><th scope="col">5</th><th scope="col">4</th><th scope="col">3</th><th scope="col">2</th><th scope="col">1</th></tr></thead>
+<tbody><tr><th scope="row">Value</th><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody>
+</table>
+</div>
+<p>Word string: <code>11111111111100000110000011000001</code>. Hex: <code>FFF060C1</code>. Decode: bit 29 is 1, so the value is negative. The raw field 523288 minus 2^19 gives −1000.</p>
+
+<h3>Building a word by hand</h3>
+<ol>
+<li>Pick the label and write it in octal. Convert it to 8 bits and place them in bits 1 to 8 using the numbering the ICD defines (F429-03). <span class="badge badge-verify">verify against the ARINC specification</span> (F429-06).</li>
+<li>Set the SDI bits (9 and 10) if the label uses them (F429-07).</li>
+<li>Encode the data for the label type: BCD digits in bits 29 to 11 (F429-13), or a BNR two's complement value with the sign in bit 29 (F429-12).</li>
+<li>Set the SSM bits 30 and 31 from the table for that data type (F429-09, F429-10).</li>
+<li>Count the ones in bits 1 to 31. Set bit 32 so the total count of ones is odd (F429-15).</li>
+</ol>
+</section>
+
+<section>
+<h2>Design checklist</h2>
+<ul>
+<li>Confirm the speed range and the nominal value. Low speed is 12.0 to 14.5 kbit/s, with 12.5 kbit/s as the common nominal value. High speed is 100 kbit/s (F429-17, F429-18, F429-19).</li>
+<li>Connect one transmitter per wire pair, or use tri-state drivers for shared wires (F429-20, F429-22).</li>
+<li>Use a separate pair for each direction of a two-way link (F429-21).</li>
+<li>Match the cable and terminations. Use shielded twisted pair near 78 Ω, a 75 Ω source, and a receiver input of at least 8 kΩ (F429-28, F429-29, F429-30).</li>
+<li>Keep the word gap at least 4 bit times (F429-31).</li>
+<li>Check rise and fall times against the ARINC window. <span class="badge badge-verify">verify against the ARINC specification</span> (F429-27).</li>
+<li>Use odd parity and discard words that fail the check (F429-15, F429-45).</li>
+<li>Define each label in the ICD, including the data type, LSB, and SSM use (F429-35, F429-37). <span class="badge badge-verify">verify against the ARINC specification</span> (F429-37).</li>
+<li>Set the refresh rate for each label from the ICD. <span class="badge badge-verify">verify against the ARINC specification</span> (F429-34).</li>
+</ul>
+</section>
+
+<section>
+<h2>Troubleshooting checklist</h2>
+<ul>
+<li>Words look distorted or show ringing: check the cable impedance, the terminations, and the shield (F429-44). <span class="badge badge-verify">verify against the ARINC specification</span> (F429-43).</li>
+<li>Two transmitters on one pair produce garbled words: check that the outputs are tri-state (F429-22).</li>
+<li>Values are wrong by a scale factor: check the LSB and the data type for that label (F429-12, F429-37). <span class="badge badge-verify">verify against the ARINC specification</span> (F429-37).</li>
+<li>Label is decoded as the wrong value: check the label bit order in your tool, because the label is reversed in some software (F429-04, F429-05). <span class="badge badge-verify">verify against the ARINC specification</span> (F429-06).</li>
+<li>BCD digits look wrong: check that the most significant digit uses only bits 29 to 27 (F429-13).</li>
+<li>Words are rejected: check the parity and the data bits for an odd number of ones (F429-15, F429-45).</li>
+<li>Receiver misses words at high speed: check the word gap, which must be at least 4 bit times (F429-31).</li>
+<li>Differential level is too small: the swing should be about ±10 V (F429-24, F429-25).</li>
+<li>Bit timing is out of range: check the speed against ±1% of the nominal rate (F429-17, F429-18).</li>
+</ul>
+</section>
+
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <ul>
+    <li><a href="https://www.maxt.com/mxf/arinc_429_spec.html">MX Foundation, ARINC 429 page</a>: F429-01, F429-02, F429-03, F429-05, F429-07, F429-08, F429-09, F429-10, F429-12, F429-13, F429-14, F429-16, F429-23, F429-46, F429-47, F429-48, F429-49, and F429-37 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+    <li><a href="https://www.altadt.com/knowledgebase/how-is-an-arinc-429-label-handled-in-the-alta-api-with-regards-to-lsbmsb/">Alta knowledge base, label handling in the Alta API</a>: F429-04.</li>
+    <li><a href="https://www.altadt.com/new/">Alta technical summary</a>: F429-17, F429-18, F429-33.</li>
+    <li><a href="https://holtic.com/arinc-429-faqs">Holt, ARINC 429 FAQs</a>: F429-19, F429-20, F429-22, F429-28, F429-29, F429-30, F429-44.</li>
+    <li><a href="https://things-embedded.com/uk/faq/what-is-arinc-429/">Things Embedded, what is ARINC 429</a>: F429-15, F429-21, F429-35, F429-36, F429-45, and F429-34 and F429-43 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+    <li><a href="https://static6.arrow.com/aropdfconversion/785d93c02d7065b0c70b0e4fa097b965ae0de056/4384-hi-8570_v-rev-dpdf.do.pdf">Holt HI-8570 and HI-8571 datasheet (PDF)</a>: F429-24.</li>
+    <li><a href="https://www.tonex.com/arinc-429-training-course-systems-engineering/">Tonex, ARINC 429 training course</a>: F429-25.</li>
+    <li><a href="https://www.alldatasheet.com/html-pdf/64546/HOLTIC/HI-8590/367/2/HI-8590.html">Holt HI-8590 datasheet (AllDatasheet)</a>: F429-26. The source page returned HTTP 403 on fetch, so this value comes from the search snippet.</li>
+    <li><a href="https://sitaltech.com/wp-content/uploads/2020/09/ARINC-429-IP-v11.pdf">SITAL ARINC 429 IP core datasheet (PDF)</a>: F429-31, and F429-32 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+    <li><a href="https://en.wikipedia.org/wiki/ARINC_429">Wikipedia, ARINC 429 (lead only)</a>: F429-25 (conflict noted), and F429-06, F429-11, F429-27 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+    <li><a href="https://www.helitavia.com/avionics/TheAvionicsHandbook_Cap_2.pdf">Helitavia, The Avionics Handbook, chapter 2 (PDF)</a>: F429-41.</li>
+    <li><a href="https://wcm14.sae.org/site/binaries/content/assets/itc/content/working-papers/summarychangenoticearinc429_3feb23.pdf">SAE ITC, ARINC 429 Part 2 summary change notice (PDF)</a>: F429-40.</li>
+    <li><a href="https://toddheffley.com/wordpress/wp-content/uploads/2014/07/Arinc429WordList-copy.pdf">ARINC 429 Part 1 word list (PDF)</a>: FSTD-13. <span class="badge badge-verify">verify against the ARINC specification</span></li>
+    <li><a href="https://holtic.com/arinc-429-serial-transmitter-and-dual-receiver">Holt, ARINC 429 serial transmitter and dual receiver product page</a>: F429-38.</li>
+    <li><a href="http://www.maxim4u.com/view_online.php?file=0561\hi-8596psi_8604352.pdf&id=2119430">Holt HI-8596 datasheet mirror (PDF)</a>: F429-39.</li>
+  </ul>
+  <p>ARINC 429 is a paid standard. The values above come from the secondary sources listed, not from the specification text.</p>
+</section>
+</main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

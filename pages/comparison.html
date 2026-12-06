@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparison | ARINC Bus Study</title>
+<link rel="stylesheet" href="../css/style.css">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("arinc-theme");
+    var theme = (saved === "dark" || saved === "light") ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (err) {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-title" href="../index.html">ARINC Bus Study</a>
+  <div class="header-actions">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <button type="button" class="theme-toggle" id="theme-toggle">Dark theme</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidebar" id="site-nav" aria-label="Site sections">
+  <ul class="nav-list">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="arinc-429.html">ARINC 429</a></li>
+    <li><a href="arinc-629.html">ARINC 629</a></li>
+    <li><a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a></li>
+    <li><a href="arinc-825-818.html">ARINC 825 and 818</a></li>
+    <li><a href="arinc-653-659.html">ARINC 653 and 659</a></li>
+    <li><a href="comparison.html" class="active" aria-current="page">Comparison</a></li>
+    <li><a href="certification.html">Certification and standards</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li><a href="faq-quiz.html">FAQ and quiz</a></li>
+    <li><a href="references.html">References</a></li>
+  </ul>
+</nav>
+
+<main class="content" id="main">
+<h1>Comparison</h1>
+
+<div class="note status-note">
+<p><strong>Status and sources.</strong> ARINC specifications are paid documents. This page paraphrases public secondary and manufacturer sources and does not copy specification text. Values marked <span class="badge badge-verify">verify against the ARINC specification</span> are open. Sources are listed at the end of the page.</p>
+</div>
+
+<p>The matrix compares the buses on the properties a designer usually needs first. Each cell cites its fact ID. A cell that no public source confirmed reads "verify against the ARINC specification".</p>
+
+<div class="table-wrap">
+<table>
+<caption>Bus comparison matrix</caption>
+<thead>
+<tr><th scope="col">Bus</th><th scope="col">First published</th><th scope="col">Speed</th><th scope="col">Medium</th><th scope="col">Topology</th><th scope="col">Access and scheduling</th><th scope="col">Redundancy</th><th scope="col">Determinism</th><th scope="col">Typical use</th><th scope="col">Certification notes</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">ARINC 429</th><td>1977 (F429-41)</td><td>12.0 to 14.5 kbit/s low, 100 kbit/s high (F429-17, F429-18)</td><td>Shielded twisted pair (F429-30)</td><td>One transmitter per pair, up to 20 receivers (F429-20)</td><td>Simplex, one transmitter per pair (F429-21)</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td><td>Word timing set per label in the ICD. <span class="badge badge-verify">verify against the ARINC specification</span> (F429-34)</td><td>Label-based data such as air data (F429-36)</td><td>FSTD-13 lists Part 1 revisions. <span class="badge badge-verify">verify against the ARINC specification</span> (FSTD-13)</td></tr>
+<tr><th scope="row">ARINC 629</th><td><span class="badge badge-verify">verify against the ARINC specification</span></td><td>2 Mbit/s (F629-01)</td><td>Unshielded twisted pair. <span class="badge badge-verify">verify against the ARINC specification</span> (F629-11)</td><td>Many terminals, up to 120 (F629-04). <span class="badge badge-verify">verify against the ARINC specification</span> (F629-05)</td><td>CSMA/CA with no bus controller (F629-02)</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td><td>Gap of 4 bit times between word strings (F629-09). <span class="badge badge-verify">verify against the ARINC specification</span> (F629-10)</td><td>Used on the Boeing 777 and A320 family. <span class="badge badge-verify">verify against the ARINC specification</span> (F629-14)</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><th scope="row">ARINC 664 Part 7 (AFDX)</th><td><span class="badge badge-verify">verify against the ARINC specification</span></td><td>100 Mbit/s (F664-03)</td><td>100BASE-TX or 100BASE-FX (F664-02)</td><td>Star of full-duplex switches (F664-02)</td><td>Fixed virtual links with BAG (F664-04, F664-06)</td><td>Two networks, A and B. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-10)</td><td>Fixed VLs, traffic shaping, and redundancy (F664-21)</td><td>A380, A350, and B787 (F664-19). <span class="badge badge-verify">verify against the ARINC specification</span></td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><th scope="row">ARINC 825</th><td>2007 (F825-02)</td><td>Classical CAN up to 1 Mbit/s. <span class="badge badge-verify">verify against the ARINC specification</span> (F825-06)</td><td>CAN, ISO 11898 layers 1 and 2 (F825-01)</td><td>Broadcast and peer-to-peer modes (F825-09)</td><td>Time-triggered, at or below 50% utilisation (F825-08)</td><td>Up to degree four. <span class="badge badge-verify">verify against the ARINC specification</span> (F825-12)</td><td>Time-triggered scheduling (F825-08)</td><td>Sensors and actuators, a complement to AFDX (F825-10)</td><td>Usable up to DAL A. <span class="badge badge-verify">verify against the ARINC specification</span> (F825-13)</td></tr>
+<tr><th scope="row">ARINC 818</th><td>January 2007 (F818-02)</td><td>1.0625 to 28.05 Gbit/s (F818-05). <span class="badge badge-verify">verify against the ARINC specification</span> (F818-06)</td><td>Fibre, multimode or singlemode. <span class="badge badge-verify">verify against the ARINC specification</span> (F818-09)</td><td>Unidirectional link (F818-12). <span class="badge badge-verify">verify against the ARINC specification</span></td><td>No handshaking (F818-12). <span class="badge badge-verify">verify against the ARINC specification</span></td><td><span class="badge badge-verify">verify against the ARINC specification</span></td><td><span class="badge badge-verify">verify against the ARINC specification</span></td><td>Uncompressed digital video (F818-01)</td><td>Mission-critical use up to DAL A. <span class="badge badge-verify">verify against the ARINC specification</span> (F818-13)</td></tr>
+<tr><th scope="row">ARINC 659 (SAFEbus)</th><td><span class="badge badge-verify">verify against the ARINC specification</span></td><td><span class="badge badge-verify">verify against the ARINC specification</span> (F659-06)</td><td>Backplane (F659-03)</td><td>Backplane in an integrated cabinet (F659-01)</td><td>Time-driven, time-division control (F659-05)</td><td>Fail-operational and fail-safe (F659-01)</td><td>Time-driven (F659-05)</td><td>Integrated modular avionics cabinets (F659-01)</td><td><span class="badge badge-verify">verify against the ARINC specification</span> (F659-07)</td></tr>
+<tr><th scope="row">MIL-STD-1553 (reference)</th><td>1973 (F1553-01)</td><td>1 Mbit/s (F1553-02)</td><td>Twinax. <span class="badge badge-verify">verify against the ARINC specification</span> (F1553-06)</td><td>Bus controller with remote terminals. <span class="badge badge-verify">verify against the ARINC specification</span> (F1553-04)</td><td>Scheduled by the bus controller (F1553-02). <span class="badge badge-verify">verify against the ARINC specification</span> (F1553-04)</td><td>Redundant channel (F1553-02)</td><td>Controller-scheduled. <span class="badge badge-verify">verify against the ARINC specification</span> (F1553-04)</td><td>Military and avionics use. <span class="badge badge-verify">verify against the ARINC specification</span></td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<section>
+<h2>Reading the matrix</h2>
+<p>The most useful split is between the serial buses and the networks. ARINC 429 and ARINC 629 carry short labelled messages on twisted-pair buses. ARINC 664 Part 7 and ARINC 818 move larger data over switched or point-to-point links. ARINC 825 sits in between, as a CAN network for sensors and actuators.</p>
+<p>Speed does not decide the bus choice alone. Access method, redundancy, the certification path, and the interface control document decide most of the design.</p>
+</section>
+
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <ul>
+    <li><a href="https://holtic.com/arinc-429-faqs">Holt, ARINC 429 FAQs</a>: F429-20, F429-30 (see the 429 page for full sources).</li>
+    <li><a href="https://www.maxt.com/mxf/arinc_629_spec.html">MX Foundation, ARINC 629 specification summary</a>: F629-01.</li>
+    <li><a href="https://kvaser.com/arinc/">Kvaser, ARINC overview</a>: F825-01, F825-02, F825-08, F825-09, F825-10, F825-12, F825-13 (<span class="badge badge-verify">verify against the ARINC specification</span> for F825-12 and F825-13), F1553-01, F1553-02.</li>
+    <li><a href="https://www.aim-online.com/wp-content/uploads/2019/06/aim-afdx-training-10-10-01-u.pdf">AIM, AFDX training slides (PDF)</a>: F664-03.</li>
+    <li><a href="https://www.altadt.com/new/">Alta technical summary</a>: F429-17, F429-18.</li>
+    <li><a href="https://en.wikipedia.org/wiki/MIL-STD-1553">Wikipedia, MIL-STD-1553 (lead only)</a>: F1553-04, F1553-06 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+    <li><a href="https://www.arinc818.com/">ARINC 818 official site</a>: F818-01.</li>
+  </ul>
+</section>
+</main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

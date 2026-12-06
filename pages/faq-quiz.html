@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ and quiz | ARINC Bus Study</title>
+<link rel="stylesheet" href="../css/style.css">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("arinc-theme");
+    var theme = (saved === "dark" || saved === "light") ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (err) {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-title" href="../index.html">ARINC Bus Study</a>
+  <div class="header-actions">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <button type="button" class="theme-toggle" id="theme-toggle">Dark theme</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidebar" id="site-nav" aria-label="Site sections">
+  <ul class="nav-list">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="arinc-429.html">ARINC 429</a></li>
+    <li><a href="arinc-629.html">ARINC 629</a></li>
+    <li><a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a></li>
+    <li><a href="arinc-825-818.html">ARINC 825 and 818</a></li>
+    <li><a href="arinc-653-659.html">ARINC 653 and 659</a></li>
+    <li><a href="comparison.html">Comparison</a></li>
+    <li><a href="certification.html">Certification and standards</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li><a href="faq-quiz.html" class="active" aria-current="page">FAQ and quiz</a></li>
+    <li><a href="references.html">References</a></li>
+  </ul>
+</nav>
+
+<main class="content" id="main">
+<h1>FAQ and quiz</h1>
+
+<div class="note status-note">
+<p><strong>Status and sources.</strong> ARINC specifications are paid documents. This page paraphrases public secondary and manufacturer sources and does not copy specification text. Values marked <span class="badge badge-verify">verify against the ARINC specification</span> are open. Sources are listed at the end of the page.</p>
+</div>
+
+<section>
+<h2>Frequently asked questions</h2>
+
+<details>
+<summary>What is ARINC 429?</summary>
+<p>It is a one-way serial bus with one transmitter per wire pair and up to 20 receivers (F429-20, F429-21). Each message is a 32-bit word (F429-01).</p>
+</details>
+
+<details>
+<summary>How long does one 429 word take on the wire?</summary>
+<p>At 100 kbit/s, a bit takes 10 µs and a word takes 320 µs (F429-33). At the low speed range of 12.0 to 14.5 kbit/s, a word takes about 2.21 to 2.67 ms (F429-17, F429-33).</p>
+</details>
+
+<details>
+<summary>What parity does ARINC 429 use?</summary>
+<p>It uses odd parity, carried in bit 32 (F429-15). A receiver that finds a parity error discards the word (F429-45).</p>
+</details>
+
+<details>
+<summary>Why does the label look reversed in my software?</summary>
+<p>Software often stores the label as a byte with its bits reversed. The Alta API example turns label byte 0x02 into 0x40 (F429-04). Check the label bit order against the ARINC specification before you decode labels by bit position (F429-06). <span class="badge badge-verify">verify against the ARINC specification</span></p>
+</details>
+
+<details>
+<summary>Can two devices talk both ways on one 429 pair?</summary>
+<p>No. The bus is simplex, so a receiver cannot reply on the same pair (F429-21). A two-way link needs a second bus running the other way.</p>
+</details>
+
+<details>
+<summary>What voltage does a 429 bit use?</summary>
+<p>A logic one is HI at +10 V, a logic zero is LO at −10 V, and NULL is 0 V (F429-24). The differential swing is 20 volts peak to peak (F429-25).</p>
+</details>
+
+<details>
+<summary>What are the 429 speeds?</summary>
+<p>The low speed range is 12.0 to 14.5 kbit/s, and 12.5 kbit/s is the common nominal value (F429-17, F429-19). The high speed rate is 100 kbit/s (F429-18). Both carry a tolerance of ±1% (F429-17, F429-18).</p>
+</details>
+
+<details>
+<summary>Why do several transmitters on one 429 wire fail?</summary>
+<p>Without tri-state outputs, the transmitters collide on the shared wire (F429-22).</p>
+</details>
+
+<details>
+<summary>What does BNR SSM code 11 mean?</summary>
+<p>For BNR data, code 11 means normal operation (F429-10). For BCD data, the same code means minus, south, west, left, from, or below (F429-09).</p>
+</details>
+
+<details>
+<summary>How is a BCD value stored in a 429 word?</summary>
+<p>Five decimal digits sit in bits 29 to 11. The most significant digit uses bits 29 to 27, and the other four digits use four bits each (F429-13). The decimal value 75839 encodes as 111 0101 1000 0011 1001 (F429-14).</p>
+</details>
+
+<details>
+<summary>What is the speed of ARINC 629?</summary>
+<p>ARINC 629 runs at 2 Mbit/s (F629-01). That is 20 times the 100 kbit/s high speed rate of ARINC 429 (F629-13, F429-18).</p>
+</details>
+
+<details>
+<summary>How does ARINC 629 decide who sends next?</summary>
+<p>It uses CSMA/CA. Terminals listen to the bus, defer when it is busy, and send after the gap (F629-02). The gap between word strings is 4 bit times (F629-09). The detailed timing of each gap type is open. <span class="badge badge-verify">verify against the ARINC specification</span> (F629-10).</p>
+</details>
+
+<details>
+<summary>What physical medium does AFDX use?</summary>
+<p>AFDX uses a star of full-duplex switched Ethernet links, with 100BASE-TX or 100BASE-FX physical layers (F664-02). The link speed is 100 Mbit/s (F664-03).</p>
+</details>
+
+<details>
+<summary>What is an AFDX virtual link?</summary>
+<p>It is a logical, one-way path from one source end system to one or more destinations (F664-04). The BAG is a power of two from 1 to 128 (F664-06).</p>
+</details>
+
+<details>
+<summary>How do you work out the bandwidth of one virtual link?</summary>
+<p>Divide the largest frame, Lmax, by the BAG. The worked example uses 1518 bytes and 8 ms, which gives 189.75 kB/s (F664-09). <span class="badge badge-verify">verify against the ARINC specification</span> (F664-07, F664-08, F664-09).</p>
+</details>
+
+<details>
+<summary>How does AFDX handle its two networks?</summary>
+<p>Each end system sends identical frames on network A and network B (F664-10). The receiver accepts the first valid copy and drops later copies with the same sequence number. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-10, F664-11).</p>
+</details>
+
+<details>
+<summary>What is the payload size on ARINC 825?</summary>
+<p>Classical CAN carries up to 8 bytes. CAN FD carries up to 64 bytes (F825-05). ARINC 825 uses only 29-bit identifiers (F825-04).</p>
+</details>
+
+<details>
+<summary>Is ARINC 818 compressed video?</summary>
+<p>No. ARINC 818 carries uncompressed digital video (F818-01). It is based on Fibre Channel Audio Video (F818-03).</p>
+</details>
+
+<details>
+<summary>What is the highest ARINC 818 link rate?</summary>
+<p>The highest link rate is 28.05 Gbit/s, which is FC-32X (F818-05).</p>
+</details>
+
+<details>
+<summary>What is SAFEbus?</summary>
+<p>SAFEbus is ARINC 659, a backplane bus for integrated modular avionics cabinets. It gives fail-operational and fail-safe fault tolerance (F659-01).</p>
+</details>
+
+<details>
+<summary>What is APEX?</summary>
+<p>APEX is the ARINC 653 interface between the operating system and application software. It supports space and time partitioning (F653-01).</p>
+</details>
+
+<details>
+<summary>Can I download the ARINC standards for free?</summary>
+<p>No. The standards are paid documents. Intertek Inform and the ARINC store sell them (FSTD-10). This site paraphrases public secondary sources and does not copy the specifications.</p>
+</details>
+
+<details>
+<summary>Which guidance covers airborne software?</summary>
+<p>DO-178C covers software for airborne systems and equipment. It was published in 2011 (FSTD-01, FSTD-02).</p>
+</details>
+
+<details>
+<summary>Which guidance covers airborne electronic hardware?</summary>
+<p>DO-254 covers design assurance for airborne electronic hardware. The FAA recognises it under AC 20-152A (FSTD-05).</p>
+</details>
+
+<details>
+<summary>Who publishes the ARINC standards today?</summary>
+<p>SAE ITC publishes the standards that the AEEC develops (FSTD-09).</p>
+</details>
+</section>
+
+<section>
+<h2>Quiz</h2>
+<p>Choose one answer for each question, then press Score quiz. The explanation gives the fact ID for each answer.</p>
+
+<script type="application/json" id="quiz-data">
+[
+  {"q": "Which bit positions hold the ARINC 429 label?", "options": ["Bits 1 to 8", "Bits 9 to 10", "Bits 11 to 29", "Bits 30 to 31"], "answer": 0, "explain": "The label occupies bits 1 to 8 (F429-02)."},
+  {"q": "What is the bit time of an ARINC 429 bus at 100 kbit/s?", "options": ["10 µs", "80 µs", "320 µs", "1 ms"], "answer": 0, "explain": "One bit lasts 10 µs at 100 kbit/s (F429-33)."},
+  {"q": "Which bits hold the most significant BCD digit in a 429 word?", "options": ["Bits 29 to 27", "Bits 29 to 26", "Bits 26 to 23", "Bit 32"], "answer": 0, "explain": "The most significant digit uses bits 29 to 27 (F429-13)."},
+  {"q": "What kind of parity does ARINC 429 use?", "options": ["Even parity in bit 32", "Odd parity in bit 32", "No parity", "A CRC in bits 30 and 31"], "answer": 1, "explain": "The parity is odd and sits in bit 32 (F429-15)."},
+  {"q": "How many receivers can share one ARINC 429 bus?", "options": ["1", "4", "20", "120"], "answer": 2, "explain": "One bus has one transmitter and up to 20 receivers (F429-20)."},
+  {"q": "What is the bit rate of ARINC 629?", "options": ["100 kbit/s", "1 Mbit/s", "2 Mbit/s", "100 Mbit/s"], "answer": 2, "explain": "ARINC 629 runs at 2 Mbit/s (F629-01)."},
+  {"q": "Which AFDX physical topology does the standard use?", "options": ["A token ring", "A star of full-duplex switched links", "A shared coaxial bus", "A daisy chain of drops"], "answer": 1, "explain": "AFDX uses a star of full-duplex switched Ethernet links (F664-02)."},
+  {"q": "In a BNR word, which bit is the sign bit?", "options": ["Bit 29", "Bit 32", "Bit 11", "Bit 31"], "answer": 0, "explain": "Bit 29 is the sign of a BNR value, and 1 means negative (F429-12)."},
+  {"q": "What is the low speed range of ARINC 429?", "options": ["1.5 to 2 kbit/s", "12.0 to 14.5 kbit/s", "100 to 200 kbit/s", "1 to 10 Mbit/s"], "answer": 1, "explain": "The low speed range is 12.0 to 14.5 kbit/s (F429-17)."},
+  {"q": "For BNR data, what does SSM code 11 mean?", "options": ["Failure warning", "No computed data", "Functional test", "Normal operation"], "answer": 3, "explain": "For BNR data, code 11 means normal operation (F429-10)."},
+  {"q": "What is the largest classical CAN payload in ARINC 825?", "options": ["8 bytes", "16 bytes", "64 bytes", "256 bytes"], "answer": 0, "explain": "Classical CAN carries up to 8 bytes in ARINC 825 (F825-05)."},
+  {"q": "What protocol family is ARINC 818 based on?", "options": ["Ethernet", "Fibre Channel Audio Video", "CAN", "APEX"], "answer": 1, "explain": "ARINC 818 is based on Fibre Channel Audio Video, FC-AV (F818-03)."},
+  {"q": "Which body publishes the AEEC-developed ARINC standards today?", "options": ["SAE ITC", "EUROCAE", "The FAA", "RTCA"], "answer": 0, "explain": "SAE ITC publishes the AEEC-developed standards (FSTD-09)."}
+]
+</script>
+
+<div id="quiz"></div>
+<p>
+  <button type="button" id="quiz-check">Score quiz</button>
+  <button type="button" id="quiz-reset">Reset</button>
+</p>
+<p id="quiz-result" class="quiz-score" aria-live="polite"></p>
+</section>
+
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <p>Each answer cites its fact ID. The source URLs for each ID are on the topic pages and on the <a href="references.html">References</a> page.</p>
+</section>
+</main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

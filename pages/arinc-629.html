@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARINC 629 | ARINC Bus Study</title>
+<link rel="stylesheet" href="../css/style.css">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("arinc-theme");
+    var theme = (saved === "dark" || saved === "light") ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (err) {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-title" href="../index.html">ARINC Bus Study</a>
+  <div class="header-actions">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <button type="button" class="theme-toggle" id="theme-toggle">Dark theme</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidebar" id="site-nav" aria-label="Site sections">
+  <ul class="nav-list">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="arinc-429.html">ARINC 429</a></li>
+    <li><a href="arinc-629.html" class="active" aria-current="page">ARINC 629</a></li>
+    <li><a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a></li>
+    <li><a href="arinc-825-818.html">ARINC 825 and 818</a></li>
+    <li><a href="arinc-653-659.html">ARINC 653 and 659</a></li>
+    <li><a href="comparison.html">Comparison</a></li>
+    <li><a href="certification.html">Certification and standards</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li><a href="faq-quiz.html">FAQ and quiz</a></li>
+    <li><a href="references.html">References</a></li>
+  </ul>
+</nav>
+
+<main class="content" id="main">
+<h1>ARINC 629</h1>
+
+<div class="note status-note">
+<p><strong>Status and sources.</strong> ARINC specifications are paid documents. This page paraphrases public secondary and manufacturer sources and does not copy specification text. Values marked <span class="badge badge-verify">verify against the ARINC specification</span> are open. Sources are listed at the end of the page.</p>
+</div>
+
+<p>ARINC 629 is a multi-terminal data bus. Many terminals share one pair of wires, and each terminal can transmit when the bus is free. No bus controller schedules them. The bus runs at 2 Mbit/s (F629-01). Terminals access the bus with carrier sense multiple access with collision avoidance, CSMA/CA (F629-02).</p>
+
+<section>
+<h2>Overview and history</h2>
+<p>ARINC 629 was developed to replace ARINC 429 (F629-15). <span class="badge badge-verify">verify against the ARINC specification</span> (F629-15). The design is based on the Boeing DATAC bus (F629-15). <span class="badge badge-verify">verify against the ARINC specification</span> (F629-15). Public sources report use on the Boeing 777 and the Airbus A320 family (F629-14). <span class="badge badge-verify">verify against the ARINC specification</span> (F629-14).</p>
+</section>
+
+<section>
+<h2>Architecture</h2>
+<p>Several transmitters share one bus, and each message is broadcast to every terminal (F629-03). Each terminal has equal access, and the terminals arbitrate the bus among themselves (F629-02). The bus has no central bus controller. This is the key difference from MIL-STD-1553, which needs one bus controller to schedule the traffic (F1553-02). <span class="badge badge-verify">verify against the ARINC specification</span> (F1553-04).</p>
+<p>Up to 120 terminals can share one bus (F629-04). One lead on Wikipedia gives 128 terminals in another place. That figure conflicts with the 120 figure. <span class="badge badge-verify">verify against the ARINC specification</span> (F629-05).</p>
+</section>
+
+<section>
+<h2>Medium and couplers</h2>
+<p>The medium is unshielded twisted pair. The standard also allows an optical mode. <span class="badge badge-verify">verify against the ARINC specification</span> (F629-11). Terminals connect to the bus through inductive couplers. <span class="badge badge-verify">verify against the ARINC specification</span> (F629-12). The coupler arrangement and the cable length limits must come from the standard and the installation design.</p>
+</section>
+
+<section>
+<h2>Speed</h2>
+<p>The bit rate is 2 Mbit/s (F629-01). That is 20 times the 100 kbit/s high speed rate of ARINC 429 (F629-13, F429-18).</p>
+</section>
+
+<section>
+<h2>Messages and word strings</h2>
+<p>A terminal sends up to 31 word strings in one message (F629-06). A word string holds one 20-bit label word, followed by 0 to 256 data words of 16 bits each (F629-07).</p>
+<p>Each 20-bit word contains 3 sync bits, 16 data bits, and 1 parity bit. <span class="badge badge-verify">verify against the ARINC specification</span> (F629-08). Word strings are separated by a gap of 4 bit times (F629-09).</p>
+</section>
+
+<section>
+<h2>Access method: CSMA/CA</h2>
+<p>A terminal listens to the bus before it sends (carrier sense). If the bus is busy, the terminal waits. A terminal that senses another transmission defers, then sends after the gap. Collision avoidance by deferral replaces collision detection. The timing rules for each gap type, including the synchronisation gap, the transmission gap, and the response gap, are not confirmed by the sources used for this site. <span class="badge badge-verify">verify against the ARINC specification</span> (F629-10).</p>
+<figure>
+<img src="../assets/diagrams/csma-ca-concept.svg" alt="ARINC 629 CSMA/CA concept. Timeline lanes for the bus and three terminals. Terminal 1 sends first. Terminal 2 senses the busy bus and defers, then sends after the gap. Terminal 3 defers while the carrier is sensed, then sends last. Conceptual only.">
+<figcaption>Conceptual timeline only, not to scale. Sources: F629-02, F629-09, and F629-10 (<span class="badge badge-verify">verify against the ARINC specification</span>).</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>Comparison with ARINC 429 and MIL-STD-1553</h2>
+<div class="table-wrap">
+<table>
+<caption>ARINC 629 compared with ARINC 429 and MIL-STD-1553</caption>
+<thead><tr><th scope="col">Property</th><th scope="col">ARINC 429</th><th scope="col">ARINC 629</th><th scope="col">MIL-STD-1553</th></tr></thead>
+<tbody>
+<tr><td>Bit rate</td><td>12.0 to 14.5 kbit/s low, 100 kbit/s high (F429-17, F429-18)</td><td>2 Mbit/s (F629-01)</td><td>1 Mbit/s (F1553-02)</td></tr>
+<tr><td>Transmitters per bus</td><td>One per wire pair (F429-20)</td><td>Many, with broadcast delivery (F629-03)</td><td>One bus controller, with remote terminals (F1553-04). <span class="badge badge-verify">verify against the ARINC specification</span> (F1553-04).</td></tr>
+<tr><td>Who schedules the bus</td><td>No bus controller. The bus is simplex, with one transmitter per wire pair (F429-20, F429-21)</td><td>Terminals, using CSMA/CA (F629-02)</td><td>A bus controller, with a redundant master (F1553-02, F1553-04). <span class="badge badge-verify">verify against the ARINC specification</span> (F1553-04).</td></tr>
+<tr><td>Terminal count</td><td>Up to 20 receivers (F429-20)</td><td>Up to 120 terminals (F629-04). <span class="badge badge-verify">verify against the ARINC specification</span> (F629-05).</td><td>Up to 31 remote terminals. <span class="badge badge-verify">verify against the ARINC specification</span> (F1553-04).</td></tr>
+<tr><td>Medium</td><td>Shielded twisted pair (F429-30)</td><td>Unshielded twisted pair. <span class="badge badge-verify">verify against the ARINC specification</span> (F629-11).</td><td>Twinax cable. <span class="badge badge-verify">verify against the ARINC specification</span> (F1553-06).</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>Design and troubleshooting notes</h2>
+<ul>
+<li>Check the bus speed against 2 Mbit/s before you size the timing budget (F629-01).</li>
+<li>Count the terminals against the limit of 120 (F629-04). <span class="badge badge-verify">verify against the ARINC specification</span> (F629-05).</li>
+<li>Check the word string length: 1 label word plus up to 256 data words, and no more than 31 word strings per message (F629-06, F629-07).</li>
+<li>When two terminals collide or talk over each other, check that each terminal senses the carrier before it sends (F629-02). <span class="badge badge-verify">verify against the ARINC specification</span> (F629-10).</li>
+<li>Check the gap of 4 bit times between word strings (F629-09).</li>
+</ul>
+</section>
+
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <ul>
+    <li><a href="https://www.maxt.com/mxf/arinc_629_spec.html">MX Foundation, ARINC 629 specification summary</a>: F629-01, F629-06, F629-07, F629-09, F629-13. F629-08 and F629-10 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+    <li><a href="https://www.maxt.com/mxf/a629_intro.html">MX Foundation, ARINC 629 introduction</a>: F629-04.</li>
+    <li><a href="https://assets.sourcengine.com/datasheets/af4e0264-df7b-4333-9e29-f5fcba9f5e86.pdf">National Semiconductor ARINC 629 datasheet (PDF)</a>: F629-02, F629-03 (CSMA/CA access and equal terminal access).</li>
+    <li><a href="https://static6.arrow.com/aropdfconversion/890295f4c655968c8f5140afc7de185f4527fdb9/mnar629a-x.pdf">Texas Instruments MNAR629A terminal controller datasheet (PDF)</a>: F629-03.</li>
+    <li><a href="https://en.wikipedia.org/wiki/ARINC_629">Wikipedia, ARINC 629 (lead only)</a>: F629-05, F629-11, F629-12, F629-14, F629-15. <span class="badge badge-verify">verify against the ARINC specification</span></li>
+    <li><a href="https://kvaser.com/arinc/">Kvaser, ARINC overview</a>: F1553-02 (MIL-STD-1553 rate and scheduling).</li>
+    <li><a href="https://en.wikipedia.org/wiki/MIL-STD-1553">Wikipedia, MIL-STD-1553 (lead only)</a>: F1553-04, F1553-06. <span class="badge badge-verify">verify against the ARINC specification</span></li>
+  </ul>
+</section>
+</main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

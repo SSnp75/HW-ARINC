@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARINC 653 and 659 | ARINC Bus Study</title>
+<link rel="stylesheet" href="../css/style.css">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("arinc-theme");
+    var theme = (saved === "dark" || saved === "light") ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (err) {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-title" href="../index.html">ARINC Bus Study</a>
+  <div class="header-actions">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <button type="button" class="theme-toggle" id="theme-toggle">Dark theme</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidebar" id="site-nav" aria-label="Site sections">
+  <ul class="nav-list">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="arinc-429.html">ARINC 429</a></li>
+    <li><a href="arinc-629.html">ARINC 629</a></li>
+    <li><a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a></li>
+    <li><a href="arinc-825-818.html">ARINC 825 and 818</a></li>
+    <li><a href="arinc-653-659.html" class="active" aria-current="page">ARINC 653 and 659</a></li>
+    <li><a href="comparison.html">Comparison</a></li>
+    <li><a href="certification.html">Certification and standards</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li><a href="faq-quiz.html">FAQ and quiz</a></li>
+    <li><a href="references.html">References</a></li>
+  </ul>
+</nav>
+
+<main class="content" id="main">
+<h1>ARINC 653 and 659</h1>
+
+<div class="note status-note">
+<p><strong>Status and sources.</strong> ARINC specifications are paid documents. This page paraphrases public secondary and manufacturer sources and does not copy specification text. Values marked <span class="badge badge-verify">verify against the ARINC specification</span> are open. Sources are listed at the end of the page.</p>
+</div>
+
+<p>ARINC 659 and ARINC 653 sit in different parts of an avionics system. ARINC 659 is a backplane bus that connects the boards in an integrated cabinet. ARINC 653 is the software interface that splits one processor into partitions. Each partition runs its own applications, and the bus driver for a partition sits inside that partition. This page covers both, with the bus first.</p>
+
+<section>
+<h2>ARINC 659 (SAFEbus)</h2>
+<p>ARINC 659, called SAFEbus, is a backplane data bus for integrated modular avionics cabinets. It provides fail-operational and fail-safe fault tolerance (F659-01). NASA describes the design as having near-unity coverage of signal lines, terminations, interface electronics, clock sources, and power supplies (F659-02).</p>
+<p>The standard sets the protocol, timing, bit rate, and power requirements for the backplane. It also defines the physical medium, the physical layer, and part of the MAC sublayer (F659-03). SAFEbus is a Honeywell technology (F659-04). The bus is time-driven, using time-division control (F659-05).</p>
+<p>Public sources do not confirm the bit rate or the channel count, and the fault-tolerance mechanism per channel is not confirmed either. <span class="badge badge-verify">verify against the ARINC specification</span> (F659-06, F659-07).</p>
+</section>
+
+<section>
+<h2>ARINC 653 (APEX)</h2>
+<p>ARINC 653 defines the APEX interface between the operating system and the application software. It supports space partitioning and time partitioning in an avionics real-time operating system (F653-01). Each partition has its own memory space and a dedicated time slice (F653-02).</p>
+
+<h3>Scheduling and communication</h3>
+<p>Scheduling has two levels. A fixed, repeating major time frame holds the partition windows. Inside each window, a process scheduler runs preemptively. <span class="badge badge-verify">verify against the ARINC specification</span> (F653-03).</p>
+<p>Data moves between partitions through ports and channels. A sampling port holds the most recent value. A queuing port is first in, first out. <span class="badge badge-verify">verify against the ARINC specification</span> (F653-04).</p>
+
+<h3>Parts, return codes, and modes</h3>
+<p>The standard is organised in parts. Part 0 is the introduction. Part 1 covers required services, Part 2 covers extended services, Part 3 covers conformity tests, Part 4 covers a subset, and Part 5 covers core software. <span class="badge badge-verify">verify against the ARINC specification</span> (F653-08).</p>
+<p>APEX calls return codes such as NO_ERROR, INVALID_PARAM, INVALID_MODE, and TIMED_OUT. <span class="badge badge-verify">verify against the ARINC specification</span> (F653-09). Partitions move between modes named COLD_START, WARM_START, NORMAL, and IDLE. <span class="badge badge-verify">verify against the ARINC specification</span> (F653-10).</p>
+
+<h3>History and governance</h3>
+<p>The first release date is disputed. One source gives 10 October 1996, and an arXiv paper gives 1997. <span class="badge badge-verify">verify against the ARINC specification</span> (F653-05).</p>
+<p>The SAE ITC form for the APEX work lists Boeing and Airbus as originators, and it names the APEX Software Subcommittee (F653-06). SAE ITC published the ARINC 653 errata white paper, version 2.0, in November 2023 (F653-07).</p>
+<p>FAA AC 20-193 for multicore processors was published on 8 January 2024 (F653-11).</p>
+</section>
+
+<section>
+<h2>Where the bus meets the partition</h2>
+<p>A bus driver runs inside a partition, and it reads and writes its data through APEX ports (F653-04). <span class="badge badge-verify">verify against the ARINC specification</span> (F653-04). Because the partition runs only in its scheduled window, the arrival and read timing of bus data depends on the partition schedule. Check the port behaviour against that schedule and the bus rates together.</p>
+</section>
+
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <ul>
+    <li><a href="https://c3.nasa.gov/dashlink/static/media/dataset/SAFEbus_Description.pdf">NASA, SAFEbus description (PDF)</a>: F659-01, F659-02, and F659-07 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+    <li><a href="https://store.accuristech.com/standards/arinc-659?product_id=2736384">Accuris, ARINC 659 standards entry</a>: F659-03, and F659-06 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+    <li><a href="https://www.mdpi.com/2079-9292/8/4/435">MDPI, paper on an ARINC 659 bus controller</a>: F659-04.</li>
+    <li><a href="http://ieeexplore.ieee.org/document/6013870/">IEEE Xplore, paper on a backplane bus controller for hard real-time systems</a>: F659-05.</li>
+    <li><a href="https://arxiv.org/pdf/2206.14189">arXiv, formal specification of ARINC 653 (PDF)</a>: F653-01.</li>
+    <li><a href="https://www.researchgate.net/publication/228418337_Space_Time_Partitioning_with_ARINC_653_and_pragma_profile">ResearchGate, space and time partitioning with ARINC 653</a>: F653-02.</li>
+    <li><a href="https://en.wikipedia.org/wiki/ARINC_653">Wikipedia, ARINC 653 (lead only)</a>: F653-03, F653-04, F653-05, F653-08, F653-09, F653-10 (all <span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+    <li><a href="https://wcm14.sae.org/site/binaries/content/assets/itc/content/apim/apim-21-007.pdf">SAE ITC, APIM form for APEX work (PDF)</a>: F653-06.</li>
+    <li><a href="https://wcm14.sae.org/site/binaries/content/assets/itc/content/working-papers/arinc653erratawhitepaperversion2.0.pdf">SAE ITC, ARINC 653 errata white paper version 2.0 (PDF)</a>: F653-07.</li>
+    <li><a href="https://www.rtca.org/wp-content/uploads/2024/03/FAA_RTCA-Report_March-2024.pdf">RTCA, FAA report, March 2024 (PDF)</a>: F653-11.</li>
+  </ul>
+</section>
+</main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

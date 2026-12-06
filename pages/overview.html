@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview | ARINC Bus Study</title>
+<link rel="stylesheet" href="../css/style.css">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("arinc-theme");
+    var theme = (saved === "dark" || saved === "light") ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (err) {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-title" href="../index.html">ARINC Bus Study</a>
+  <div class="header-actions">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <button type="button" class="theme-toggle" id="theme-toggle">Dark theme</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidebar" id="site-nav" aria-label="Site sections">
+  <ul class="nav-list">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="overview.html" class="active" aria-current="page">Overview</a></li>
+    <li><a href="arinc-429.html">ARINC 429</a></li>
+    <li><a href="arinc-629.html">ARINC 629</a></li>
+    <li><a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a></li>
+    <li><a href="arinc-825-818.html">ARINC 825 and 818</a></li>
+    <li><a href="arinc-653-659.html">ARINC 653 and 659</a></li>
+    <li><a href="comparison.html">Comparison</a></li>
+    <li><a href="certification.html">Certification and standards</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li><a href="faq-quiz.html">FAQ and quiz</a></li>
+    <li><a href="references.html">References</a></li>
+  </ul>
+</nav>
+
+<main class="content" id="main">
+<h1>Overview</h1>
+
+<div class="note status-note">
+<p><strong>Status and sources.</strong> ARINC specifications are paid documents. This page paraphrases public secondary and manufacturer sources and does not copy specification text. Values marked <span class="badge badge-verify">verify against the ARINC specification</span> are open. Sources are listed at the end of the page.</p>
+</div>
+
+<section>
+<h2>What ARINC is</h2>
+<p>ARINC standards cover aircraft equipment and interfaces. The Airlines Electronic Engineering Committee (AEEC) develops them, and SAE ITC publishes the AEEC-developed standards (FSTD-09). Each standard is a numbered document, and a number such as 429 or 664 names one bus or one interface family.</p>
+<p>The standards are a common language for equipment makers. A box built to one ARINC interface can talk to another box built to the same interface, even when the two boxes come from different suppliers. Interoperability depends on the interface control document (ICD) for each project, not on the bus standard alone (F429-35).</p>
+</section>
+
+<section>
+<h2>Bus families at a glance</h2>
+<p>The table lists the buses covered on this site. Each cell names its source. Open values carry the verify phrase.</p>
+<div class="table-wrap">
+<table>
+<caption>Bus families at a glance</caption>
+<thead><tr><th scope="col">Bus</th><th scope="col">Key facts</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><td>ARINC 429</td><td>First published in 1977. One transmitter per wire pair, up to 20 receivers. Low speed 12.0 to 14.5 kbit/s, high speed 100 kbit/s.</td><td>F429-41, F429-20, F429-17, F429-18</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>ARINC 629</td><td>2 Mbit/s multi-terminal bus with CSMA/CA access and no central bus controller.</td><td>F629-01, F629-02</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>ARINC 664 Part 7 (AFDX)</td><td>Profiled IEEE 802.3 Ethernet. Star of full-duplex switched links at 100 Mbit/s.</td><td>F664-01, F664-02, F664-03</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>ARINC 825</td><td>CAN-based aircraft network, first version in 2007.</td><td>F825-01, F825-02</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>ARINC 818</td><td>Uncompressed avionics digital video. First release in January 2007, based on Fibre Channel Audio Video.</td><td>F818-01, F818-02, F818-03</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>ARINC 653 (APEX)</td><td>Software interface that partitions an avionics processor in space and time.</td><td>F653-01, F653-02</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>ARINC 659 (SAFEbus)</td><td>Backplane bus for integrated modular avionics cabinets, with fail-operational and fail-safe fault tolerance.</td><td>F659-01</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>MIL-STD-1553 (reference)</td><td>First published in 1973. Bus controller with remote terminals at 1 Mbit/s.</td><td>F1553-01, F1553-02</td><td><span class="badge badge-verified">Verified</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>The first publication year of ARINC 653 is disputed between sources (F653-05). <span class="badge badge-verify">verify against the ARINC specification</span> (F653-05).</p>
+</section>
+
+<section>
+<h2>Where to get the documents</h2>
+<p>Individual ARINC standards are sold as PDF or hardcopy. Intertek Inform is one publisher route, and ARINC runs its own store (FSTD-10). Buy the current revision of each standard, because the public secondary sources on this site may describe older revisions.</p>
+<p>The series numbers group the standards by subject. The 400 series covers design foundation and installation. The 500 series covers analog. The 600 series covers references for the 700 series. The 700 series covers digital form, fit, and function. The 800 series covers networked aircraft technologies. The 900 series covers integrated modular avionics (FSTD-12).</p>
+<p>The ownership history of the standards is not settled by the sources read. <span class="badge badge-verify">verify against the ARINC specification</span> (FSTD-11).</p>
+</section>
+
+<section>
+<h2>How this site is organised</h2>
+<ul>
+<li>Topic pages go in depth on one bus each: ARINC 429, 629, 664 Part 7, 825 and 818, and 653 and 659.</li>
+<li>The comparison page puts the buses side by side.</li>
+<li>The certification page covers DO-178C, DO-254, and where to get the standards.</li>
+<li>The glossary, FAQ and quiz, and references pages support the topic pages.</li>
+</ul>
+</section>
+
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <ul>
+    <li><a href="https://kvaser.com/arinc/">Kvaser, ARINC overview</a>: F1553-01, F1553-02, FSTD-09, FSTD-12.</li>
+    <li><a href="https://things-embedded.com/uk/faq/what-is-arinc-429/">Things Embedded, what is ARINC 429</a>: F429-35, FSTD-09.</li>
+    <li><a href="https://www.intertekinform.com/en-us/publishers/arinc/">Intertek Inform, ARINC publisher page</a>: FSTD-10.</li>
+    <li><a href="https://www.helitavia.com/avionics/TheAvionicsHandbook_Cap_2.pdf">Helitavia, The Avionics Handbook, chapter 2 (PDF)</a>: F429-41.</li>
+    <li><a href="https://www.altadt.com/new/">Alta technical summary</a>: F429-17, F429-18 (see the 429 page).</li>
+    <li><a href="https://en.wikipedia.org/wiki/ARINC_653">Wikipedia, ARINC 653 (lead only)</a>: F653-05 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+    <li><a href="https://www.arinc818.com/">ARINC 818 official site</a>: F818-01 (see the 825 and 818 page).</li>
+  </ul>
+</section>
+</main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
