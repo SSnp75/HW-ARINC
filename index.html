@@ -35,6 +35,10 @@
     <li><a href="pages/arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a></li>
     <li><a href="pages/arinc-825-818.html">ARINC 825 and 818</a></li>
     <li><a href="pages/arinc-653-659.html">ARINC 653 and 659</a></li>
+    <li><a href="pages/data-loading.html">Data loading and maintenance</a></li>
+    <li><a href="pages/other-arinc-systems.html">Other ARINC systems</a></li>
+    <li><a href="pages/integration-assurance.html">System integration and assurance</a></li>
+    <li><a href="pages/capstone-project.html">Capstone project</a></li>
     <li><a href="pages/comparison.html">Comparison</a></li>
     <li><a href="pages/certification.html">Certification and standards</a></li>
     <li><a href="pages/glossary.html">Glossary</a></li>
@@ -46,7 +50,7 @@
 <main class="content" id="main">
 <h1>ARINC Bus Study</h1>
 
-<p>This is a study reference for the ARINC avionics data buses. It covers ARINC 429, ARINC 629, ARINC 664 Part 7 (AFDX), ARINC 825, ARINC 818, ARINC 653, and ARINC 659, with MIL-STD-1553 as a reference point. It is written for readers with avionics or embedded background who need to design, debug, or certify against these buses.</p>
+<p>This is a study reference for the ARINC avionics data buses. It covers ARINC 429, ARINC 629, ARINC 664 Part 7 (AFDX), ARINC 825, ARINC 818, ARINC 653, and ARINC 659, with MIL-STD-1553 as a reference point. It also covers data loading and maintenance, other ARINC systems (ARINC 717, 629, and 661), system integration and assurance, and a capstone project. It is written for readers with avionics or embedded background who need to design, debug, or certify against these buses.</p>
 
 <div class="note">
 <p><strong>Status and sources.</strong> ARINC specifications are paid documents. This site paraphrases public secondary and manufacturer sources and does not copy specification text. Values that could not be confirmed are marked <span class="badge badge-verify">verify against the ARINC specification</span>. Sources are listed at the end of each page.</p>
@@ -71,13 +75,13 @@
   <li class="card" data-keywords="429 word label ssm sdi bcd bnr discrete parity bipolar rz return-to-zero low speed high speed 12.5 kbit 100 kbit tri-state topology receiver transmitter gap">
     <a href="pages/arinc-429.html">
       <h3>ARINC 429</h3>
-      <p>Single-transmitter serial bus: 32-bit words, data encodings, electrical layer, timing, and design checks.</p>
+      <p>Single-transmitter serial bus: 32-bit words (F429-01), data encodings, electrical layer, timing, and design checks.</p>
     </a>
   </li>
   <li class="card" data-keywords="629 csma ca csma/ca twisted pair 2 mbit terminal bus controller word string boeing 777 coupler">
     <a href="pages/arinc-629.html">
       <h3>ARINC 629</h3>
-      <p>Multi-terminal bus at 2 Mbit/s with CSMA/CA access and no central bus controller.</p>
+      <p>Multi-terminal bus at 2 Mbit/s (F629-01) with CSMA/CA access and no central bus controller.</p>
     </a>
   </li>
   <li class="card" data-keywords="664 afdx ethernet virtual link vl bag lmax sub-vl redundancy network a network b switch end system jitter determinism">
@@ -96,6 +100,30 @@
     <a href="pages/arinc-653-659.html">
       <h3>ARINC 653 and 659</h3>
       <p>SAFEbus backplane (659) and APEX partitioning (653): the bus and software context around avionics I/O.</p>
+    </a>
+  </li>
+  <li class="card" data-keywords="data loading maintenance 615a 665 load manifest part number checksum rollback loader configuration control audit secure update unauthorized load">
+    <a href="pages/data-loading.html">
+      <h3>Data loading and maintenance</h3>
+      <p>Loadable software parts, load manifests, checksums, rollback, configuration control, and secure updates.</p>
+    </a>
+  </li>
+  <li class="card" data-keywords="other systems 717 661 825 629 flight data recorder fdr cockpit display cdu can aircraft bus comparison">
+    <a href="pages/other-arinc-systems.html">
+      <h3>Other ARINC systems</h3>
+      <p>ARINC 717, 825, 629, and 661 compared by architecture, timing, fault handling, and typical aircraft use.</p>
+    </a>
+  </li>
+  <li class="card" data-keywords="integration assurance traceability interface control icd latency freshness budget redundancy partitioning degradation safety assessment common-cause do-178c do-254 do-160 arp4754a arp4761">
+    <a href="pages/integration-assurance.html">
+      <h3>System integration and assurance</h3>
+      <p>Requirements traceability, latency budgets, redundancy, safety assessment, and the DO and ARP assurance standards.</p>
+    </a>
+  </li>
+  <li class="card" data-keywords="capstone project design exercise data path decode 429 afdx virtual link partitioned applications timing failure requirements test invalid label stale data parity link loss overload recovery">
+    <a href="pages/capstone-project.html">
+      <h3>Capstone project</h3>
+      <p>A design exercise: decode simulated ARINC 429 data, route it over an AFDX-style link, and test failures.</p>
     </a>
   </li>
   <li class="card" data-keywords="comparison matrix speed topology medium determinism redundancy 1553 table bus families">

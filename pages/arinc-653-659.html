@@ -35,6 +35,10 @@
     <li><a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a></li>
     <li><a href="arinc-825-818.html">ARINC 825 and 818</a></li>
     <li><a href="arinc-653-659.html" class="active" aria-current="page">ARINC 653 and 659</a></li>
+    <li><a href="data-loading.html">Data loading and maintenance</a></li>
+    <li><a href="other-arinc-systems.html">Other ARINC systems</a></li>
+    <li><a href="integration-assurance.html">System integration and assurance</a></li>
+    <li><a href="capstone-project.html">Capstone project</a></li>
     <li><a href="comparison.html">Comparison</a></li>
     <li><a href="certification.html">Certification and standards</a></li>
     <li><a href="glossary.html">Glossary</a></li>
@@ -50,7 +54,7 @@
 <p><strong>Status and sources.</strong> ARINC specifications are paid documents. This page paraphrases public secondary and manufacturer sources and does not copy specification text. Values marked <span class="badge badge-verify">verify against the ARINC specification</span> are open. Sources are listed at the end of the page.</p>
 </div>
 
-<p>ARINC 659 and ARINC 653 sit in different parts of an avionics system. ARINC 659 is a backplane bus that connects the boards in an integrated cabinet. ARINC 653 is the software interface that splits one processor into partitions. Each partition runs its own applications, and the bus driver for a partition sits inside that partition. This page covers both, with the bus first.</p>
+<p>ARINC 659 and ARINC 653 sit in different parts of an avionics system. ARINC 659 is a backplane bus that connects the boards in an integrated cabinet (F659-01, F659-03). ARINC 653 is the software interface that splits one processor into partitions (F653-01). Each partition runs its own applications, and the bus driver for a partition sits inside that partition. <span class="badge badge-verify">verify against the ARINC specification</span> This page covers both, with the bus first.</p>
 
 <section>
 <h2>ARINC 659 (SAFEbus)</h2>
@@ -80,6 +84,72 @@
 <section>
 <h2>Where the bus meets the partition</h2>
 <p>A bus driver runs inside a partition, and it reads and writes its data through APEX ports (F653-04). <span class="badge badge-verify">verify against the ARINC specification</span> (F653-04). Because the partition runs only in its scheduled window, the arrival and read timing of bus data depends on the partition schedule. Check the port behaviour against that schedule and the bus rates together.</p>
+</section>
+
+<section>
+<h2>Integrated modular avionics (IMA)</h2>
+<p>Integrated modular avionics (IMA) is a design approach in which several aircraft functions share common computing modules in one cabinet, instead of each function having its own box. ARINC 653 is the software interface that makes this sharing workable. It defines the interface between the operating system and application software, and it keeps one application's software apart from another's (F653-01). The backplane that joins the boards in such a cabinet is the ARINC 659 bus (F659-01, F659-03).</p>
+</section>
+
+<section>
+<h2>Services for scheduling, communication, and status</h2>
+<p>ARINC 653 defines the services that application software calls through the APEX interface (F653-01). The services fall into three groups. Scheduling controls when each partition and process runs (F653-03). Communication moves data between partitions through ports (F653-04). Status reports the state of partitions and processes, and each call returns a code that the caller must check (F653-09). <span class="badge badge-verify">verify against the ARINC specification</span> The exact service names and parameters are in the standard.</p>
+</section>
+
+<section>
+<h2>Space and time partitioning</h2>
+<p>Space partitioning gives each partition its own memory space, so one partition does not use the memory of another (F653-02). Time partitioning gives each partition a dedicated time slice, so a partition that runs long does not take the processor from the others (F653-02). Together, these limit how far a fault in one application can reach. This is the design goal of partitioning.</p>
+</section>
+
+<section>
+<h2>Major and minor frame scheduling</h2>
+<p>The major time frame is a fixed, repeating cycle that holds the partition windows (F653-03). Each window gives one partition the processor for a set time. ARINC 653 uses the term minor frame for these windows. <span class="badge badge-verify">verify against the ARINC specification</span> (F653-03).</p>
+<p>Worked example, with illustrative numbers that are not taken from the standard; verify against the ARINC specification before use. A 100 ms major frame holds three windows:</p>
+<div class="table-wrap">
+<table>
+<caption>Example schedule for one 100 ms major frame (illustrative values; verify against the ARINC specification)</caption>
+<thead><tr><th scope="col">Window</th><th scope="col">Partition</th><th scope="col">Start</th><th scope="col">End</th><th scope="col">Length</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>A</td><td>0 ms</td><td>20 ms</td><td>20 ms</td></tr>
+<tr><td>2</td><td>B</td><td>20 ms</td><td>50 ms</td><td>30 ms</td></tr>
+<tr><td>3</td><td>C</td><td>50 ms</td><td>100 ms</td><td>50 ms</td></tr>
+</tbody>
+</table>
+</div>
+<p>The windows add up to exactly 100 ms, so the schedule repeats every 100 ms and each partition runs once per major frame. The window lengths are a design choice, set in the configuration, so verify against the ARINC specification before using them.</p>
+</section>
+
+<section>
+<h2>Sampling and queuing ports in detail</h2>
+<p>Partitions exchange data through ports (F653-04). A sampling port holds only the latest value. A reader gets the newest value each time it reads, and an older value is replaced when a new one arrives. A queuing port holds messages in first-in, first-out order, so each message is read in turn (F653-04). <span class="badge badge-verify">verify against the ARINC specification</span></p>
+<p>When a queue is full, the sender must wait or receive an error return code. APEX returns codes such as TIMED_OUT (F653-09). The exact behavior on a full queue is set by the standard. <span class="badge badge-verify">verify against the ARINC specification</span> (F653-04).</p>
+<p>As design practice, use a sampling port for state data that is always current, such as a sensor reading. Use a queuing port for commands or logs, where every message matters.</p>
+</section>
+
+<section>
+<h2>Inter-partition communication and health monitoring</h2>
+<p>Partitions communicate through the configured ports and channels (F653-04). Keep a list of every port, its type, and its message size in the configuration, so each data link can be checked before integration. <span class="badge badge-verify">verify against the ARINC specification</span></p>
+<p>APEX calls return codes that an application must check. Examples include TIMED_OUT and INVALID_MODE (F653-09). An application reacts to a bad code, and it does not assume the call worked. <span class="badge badge-verify">verify against the ARINC specification</span></p>
+<p>The standard also defines health-monitoring services that detect and report faults at the partition and module level. The service names, error levels, and recovery actions are not confirmed by any source read for this site. <span class="badge badge-verify">verify against the ARINC specification</span> (F653-09).</p>
+</section>
+
+<section>
+<h2>Partition configuration and resource allocation</h2>
+<p>Partitions have modes: COLD_START, WARM_START, NORMAL, and IDLE (F653-10). A partition starts in a start mode, runs in NORMAL, and can be set to IDLE. The exact transition rules are not confirmed here. <span class="badge badge-verify">verify against the ARINC specification</span> (F653-10).</p>
+<p>As design practice, the configuration for a module should:</p>
+<ul>
+<li>Give each partition a memory budget and a window length, based on the worst-case run time of its software.</li>
+<li>Define every port with its type and message size.</li>
+<li>Add up the windows and check that they fit the major frame.</li>
+<li>Check that the memory budgets of all partitions fit the module's memory.</li>
+</ul>
+</section>
+
+<section>
+<h2>Conformity testing and application independence</h2>
+<p>Part 3 of the standard covers conformity tests (F653-08). <span class="badge badge-verify">verify against the ARINC specification</span> Passing those tests is the basis for claiming conformity to the standard. <span class="badge badge-verify">verify against the ARINC specification</span> (F653-08).</p>
+<p>Application independence means that one application cannot change the timing or memory of another. Space and time partitioning enforce this (F653-02). As design practice, test each partition on its own, then test the partitions together. Check that a fault in one partition leaves the windows and ports of the others unchanged.</p>
+<p>Multicore processors add interference between partitions that share a core, a cache, or a bus. FAA AC 20-193 for multicore processors was published on 8 January 2024 (F653-11). The contents of AC 20-193 are outside this page.</p>
 </section>
 
 <section class="sources" aria-labelledby="sources-title">

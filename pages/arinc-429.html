@@ -35,6 +35,10 @@
     <li><a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a></li>
     <li><a href="arinc-825-818.html">ARINC 825 and 818</a></li>
     <li><a href="arinc-653-659.html">ARINC 653 and 659</a></li>
+    <li><a href="data-loading.html">Data loading and maintenance</a></li>
+    <li><a href="other-arinc-systems.html">Other ARINC systems</a></li>
+    <li><a href="integration-assurance.html">System integration and assurance</a></li>
+    <li><a href="capstone-project.html">Capstone project</a></li>
     <li><a href="comparison.html">Comparison</a></li>
     <li><a href="certification.html">Certification and standards</a></li>
     <li><a href="glossary.html">Glossary</a></li>
@@ -50,7 +54,7 @@
 <p><strong>Status and sources.</strong> ARINC specifications are paid documents. This page paraphrases public secondary and manufacturer sources and does not copy specification text. Values marked <span class="badge badge-verify">verify against the ARINC specification</span> are open. Sources are listed at the end of the page.</p>
 </div>
 
-<p>ARINC 429 is a one-way serial bus. One transmitter drives a pair of wires, and up to 20 receivers listen to it. The standard is also known as Mark 33 DITS. Each message is a 32-bit word. This page covers the word format, the data encodings, the sign and status codes, the electrical layer, timing, and a design and troubleshooting checklist. Three worked words show the bit arithmetic.</p>
+<p>ARINC 429 is a one-way serial bus. One transmitter drives a pair of wires, and up to 20 receivers listen to it. The standard is also known as Mark 33 DITS. Each message is a 32-bit word (F429-01). This page covers the word format, the data encodings, the sign and status codes, the electrical layer, timing, and a design and troubleshooting checklist. Three worked words show the bit arithmetic.</p>
 
 <section>
 <h2>Overview and history</h2>
@@ -76,7 +80,7 @@
 </figure>
 <div class="table-wrap">
 <table>
-<caption>Word fields</caption>
+<caption>Word fields (F429-01, F429-02)</caption>
 <thead><tr><th scope="col">Field</th><th scope="col">Bits</th><th scope="col">Width</th><th scope="col">Purpose</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead>
 <tbody>
 <tr><td>Label</td><td>1 to 8</td><td>8</td><td>Octal code that identifies the message (F429-03).</td><td>F429-01, F429-02, F429-03</td><td><span class="badge badge-verified">Verified</span></td></tr>
@@ -95,7 +99,7 @@
 <p>Labels are written in octal (F429-03). The bit table below shows label 203 octal, which is binary 10000011. Label 203 is pressure altitude in many systems (F429-36). The bits are numbered here with bit 1 as the most significant label bit. Whether the standard numbers the label bits this way is open. <span class="badge badge-verify">verify against the ARINC specification</span> (F429-06).</p>
 <div class="table-wrap">
 <table class="bitgrid">
-<caption>Label 203 octal, bit values in this page's numbering</caption>
+<caption>Label 203 octal, bit values in this page's numbering (F429-02, F429-03, F429-36)</caption>
 <thead><tr><th scope="row">Bit</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead>
 <tbody><tr><th scope="row">Value</th><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr></tbody>
 </table>
@@ -159,7 +163,7 @@
 <p>A bus runs at one of two speeds. The low speed range is 12.0 to 14.5 kbit/s, and the high speed rate is 100 kbit/s. Both carry a tolerance of plus or minus 1% (F429-17, F429-18). Holt and the HI-8590 datasheet use 12.5 kbit/s as the nominal low speed (F429-19).</p>
 <div class="table-wrap">
 <table>
-<caption>Bit time and word time by speed</caption>
+<caption>Bit time and word time by speed (F429-33)</caption>
 <thead><tr><th scope="col">Speed</th><th scope="col">Bit time</th><th scope="col">Word time (32 bits)</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead>
 <tbody>
 <tr><td>Low speed, 12.0 to 14.5 kbit/s</td><td>69 to 83 µs</td><td>2.21 to 2.67 ms</td><td>F429-17, F429-33</td><td><span class="badge badge-verified">Verified</span></td></tr>
@@ -174,7 +178,7 @@
 
 <section>
 <h2>Electrical layer</h2>
-<p>Signalling is bipolar return-to-zero (BPRZ). The clock is embedded in the data, so the receiver recovers timing from the signal transitions (F429-23). A logic one is sent as HI then NULL. A logic zero is sent as LO then NULL.</p>
+<p>Signalling is bipolar return-to-zero (BPRZ). The clock is embedded in the data, so the receiver recovers timing from the signal transitions (F429-23). A logic one is sent as HI then NULL. A logic zero is sent as LO then NULL. <span class="badge badge-verify">verify against the ARINC specification</span> (F429-23, F429-24).</p>
 <figure>
 <img src="../assets/diagrams/arinc429-rz-waveform.svg" alt="ARINC 429 bipolar return-to-zero waveform. Three bits at high speed: a logic 1 as HI then NULL, a logic 0 as LO then NULL, and a logic 1 as HI then NULL. A word gap of at least four bit times of NULL follows.">
 <figcaption>Bipolar return-to-zero waveform for three bits at high speed, followed by the word gap. Sources: F429-23, F429-24, F429-31, F429-33.</figcaption>
@@ -210,6 +214,13 @@
 </section>
 
 <section>
+<h2>Bit timing and word framing</h2>
+<p>The clock is not sent on its own line. The receiver recovers bit cells from the transitions in the return-to-zero signal (F429-23). A bit lasts 10 µs at 100 kbit/s, and 69 to 83 µs at low speed (F429-33). Receivers that sample near the middle of each bit cell tolerate timing error best. This sampling point is general practice, not an ARINC rule.</p>
+<p>Word boundaries come from the gaps between words. The transmitter sends either a word or the NULL state at all times (F429-49). Each word is followed by at least 4 bit times of NULL (F429-31). At 100 kbit/s, that gap is 40 µs, and a 32-bit word takes 320 µs (F429-31, F429-33). A receiver that sees a shorter gap can merge two words or split one, so it should check the gap length before it starts a new word.</p>
+<p>The bit rate must stay within ±1% of the nominal speed (F429-17, F429-18).</p>
+</section>
+
+<section>
 <h2>Transceiver chips</h2>
 <p>Holt makes a transmitter and dual receiver, the HI-3584, which supports programmable label recognition for 16 labels and 32-word FIFOs (F429-38). Holt line drivers include the HI-8570 and HI-8571, which give ±10 V outputs in an 8-pin package, the HI-8590 line driver with a dual receiver, and the HI-8596, a 3.3 V line driver with a voltage doubler (F429-39). Check the current datasheet before you select a part, because the devices and their packages change.</p>
 </section>
@@ -227,7 +238,7 @@
 </ul>
 <div class="table-wrap">
 <table class="bitgrid">
-<caption>Word A, bit values</caption>
+<caption>Word A, bit values (F429-09, F429-13, F429-14)</caption>
 <thead><tr><th scope="row">Bit</th><th scope="col">32</th><th scope="col">31</th><th scope="col">30</th><th scope="col">29</th><th scope="col">28</th><th scope="col">27</th><th scope="col">26</th><th scope="col">25</th><th scope="col">24</th><th scope="col">23</th><th scope="col">22</th><th scope="col">21</th><th scope="col">20</th><th scope="col">19</th><th scope="col">18</th><th scope="col">17</th><th scope="col">16</th><th scope="col">15</th><th scope="col">14</th><th scope="col">13</th><th scope="col">12</th><th scope="col">11</th><th scope="col">10</th><th scope="col">9</th><th scope="col">8</th><th scope="col">7</th><th scope="col">6</th><th scope="col">5</th><th scope="col">4</th><th scope="col">3</th><th scope="col">2</th><th scope="col">1</th></tr></thead>
 <tbody><tr><th scope="row">Value</th><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody>
 </table>
@@ -242,7 +253,7 @@
 </ul>
 <div class="table-wrap">
 <table class="bitgrid">
-<caption>Word B, bit values</caption>
+<caption>Word B, bit values (F429-10, F429-12)</caption>
 <thead><tr><th scope="row">Bit</th><th scope="col">32</th><th scope="col">31</th><th scope="col">30</th><th scope="col">29</th><th scope="col">28</th><th scope="col">27</th><th scope="col">26</th><th scope="col">25</th><th scope="col">24</th><th scope="col">23</th><th scope="col">22</th><th scope="col">21</th><th scope="col">20</th><th scope="col">19</th><th scope="col">18</th><th scope="col">17</th><th scope="col">16</th><th scope="col">15</th><th scope="col">14</th><th scope="col">13</th><th scope="col">12</th><th scope="col">11</th><th scope="col">10</th><th scope="col">9</th><th scope="col">8</th><th scope="col">7</th><th scope="col">6</th><th scope="col">5</th><th scope="col">4</th><th scope="col">3</th><th scope="col">2</th><th scope="col">1</th></tr></thead>
 <tbody><tr><th scope="row">Value</th><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody>
 </table>
@@ -251,14 +262,14 @@
 
 <h3>Word C: BNR value −1000, SSM 11 (normal operation)</h3>
 <ul>
-<li>The 19-bit data field holds the two's complement of −1000: 2^19 − 1000 = 523288. Bits 29 to 21 are all 1, and bits 15 and 14 are 1. The other data bits (20 to 16 and 13 to 11) are 0.</li>
+<li>The 19-bit data field holds the two's complement of −1000: 2^19 − 1000 = 523288. Bits 29 to 21 are all 1, and bits 15 and 14 are 1. The other data bits (20 to 16 and 13 to 11) are 0 (F429-02, F429-12).</li>
 <li>Outside the data field, the SSM bits 31 and 30 are 1 1 (normal operation), bits 8 and 7 are 1, and bit 1 is 1. The label and SDI pattern is the same as Word B.</li>
 <li>Bit 29 is the sign bit (1 means negative) (F429-12).</li>
 <li>Ones in the word, bits 1 to 31: 16. Bit 32 is therefore 1 to keep the total count odd (F429-15).</li>
 </ul>
 <div class="table-wrap">
 <table class="bitgrid">
-<caption>Word C, bit values</caption>
+<caption>Word C, bit values (F429-10, F429-12)</caption>
 <thead><tr><th scope="row">Bit</th><th scope="col">32</th><th scope="col">31</th><th scope="col">30</th><th scope="col">29</th><th scope="col">28</th><th scope="col">27</th><th scope="col">26</th><th scope="col">25</th><th scope="col">24</th><th scope="col">23</th><th scope="col">22</th><th scope="col">21</th><th scope="col">20</th><th scope="col">19</th><th scope="col">18</th><th scope="col">17</th><th scope="col">16</th><th scope="col">15</th><th scope="col">14</th><th scope="col">13</th><th scope="col">12</th><th scope="col">11</th><th scope="col">10</th><th scope="col">9</th><th scope="col">8</th><th scope="col">7</th><th scope="col">6</th><th scope="col">5</th><th scope="col">4</th><th scope="col">3</th><th scope="col">2</th><th scope="col">1</th></tr></thead>
 <tbody><tr><th scope="row">Value</th><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody>
 </table>
@@ -303,6 +314,69 @@
 <li>Differential level is too small: the swing should be about ±10 V (F429-24, F429-25).</li>
 <li>Bit timing is out of range: check the speed against ±1% of the nominal rate (F429-17, F429-18).</li>
 </ul>
+</section>
+
+<section>
+<h2>Bus loading</h2>
+<p>A bus has one transmitter per wire pair and up to 20 receivers (F429-20). Each receiver adds a load to the pair. Each receiver's minimum input impedance is 8 kΩ (F429-29). If all 20 receivers sit in parallel, the load is no lower than 400 Ω, which is 8 kΩ divided by 20 (F429-20, F429-29). That figure is an arithmetic floor. Check the real load with the receiver datasheets and the 75 Ω source impedance (F429-28).</p>
+<p>Keep the receiver count and the cable length within the limits in the ICD. Check the load on the bus again whenever a receiver is added. This is general bus practice.</p>
+</section>
+
+<section>
+<h2>Cabling, shielding, grounding, and EMC</h2>
+<p>The cable is shielded twisted pair with about 78 Ω characteristic impedance (F429-30). The two wires of a twisted pair sit close together, so outside noise tends to appear on both lines alike, and the receiver rejects it as common-mode noise. The shield adds further protection. These are general cabling principles.</p>
+<p>Match the cable and the terminations. A mismatch causes reflections, ringing, and bit errors (F429-44).</p>
+<p>Ground the shield at both ends and at any break in the cable (F429-43). <span class="badge badge-verify">verify against the ARINC specification</span></p>
+<p>Route the bus away from power wiring and high-current loads, and keep shield connections short and continuous. These steps are general EMC practice. The EMC limits and test methods for an installed bus are set by the aircraft certification basis and the ARINC specification. <span class="badge badge-verify">verify against the ARINC specification</span></p>
+</section>
+
+<section>
+<h2>Common decoder mistakes</h2>
+<ul>
+<li>Reading the label byte as plain octal without reversing its bits. The label is held reversed in the word (F429-04).</li>
+<li>Assuming label bit 1 leaves the transmitter first. One public source gives the wire order as bits 8 to 1, then bits 9 to 32 (F429-05). The bit numbering itself is open. <span class="badge badge-verify">verify against the ARINC specification</span> (F429-06).</li>
+<li>Reading bits 9 and 10 as SDI on every word. SDI is not used with ISO #5 words (F429-07, F429-47).</li>
+<li>Applying one SSM table to every data type. The BCD and BNR tables give different meanings for the same bit pattern (F429-09, F429-10). The discrete table is open. <span class="badge badge-verify">verify against the ARINC specification</span> (F429-11).</li>
+<li>Treating bit 29 as a magnitude bit in BNR words. It is the sign bit (F429-12).</li>
+<li>Giving the BCD leading digit four bits. Its bits are 29 to 27, so it holds values 0 to 7 (F429-13).</li>
+<li>Keeping words that fail the odd parity check (F429-15, F429-45).</li>
+<li>Using one scale for every label. The LSB and the number of significant bits come from each label definition. <span class="badge badge-verify">verify against the ARINC specification</span> (F429-37).</li>
+</ul>
+</section>
+
+<section>
+<h2>Update rates, stale data, and source validity</h2>
+<p>Each label has a refresh rate set in its ICD. No public source gave a numeric refresh rate for any label. <span class="badge badge-verify">verify against the ARINC specification</span> (F429-34).</p>
+<p>Stale-data detection is design practice. Start a timer when a label's word arrives, and restart it on every valid word for that label. If the timer runs past the interval in the ICD, mark the value stale and stop showing it as current. Take the interval from the ICD, because each label can differ.</p>
+<p>The SSM bits show whether the source marks the value as valid. A BNR word with SSM 00 carries a failure warning, and SSM 11 carries normal operation (F429-10). A BCD word with SSM 01 carries no computed data (F429-09). Do not show a value as valid when its SSM marks a failure warning, no computed data, or a functional test.</p>
+</section>
+
+<section>
+<h2>Fault behavior</h2>
+<ul>
+<li><strong>Parity error.</strong> The receiver discards the word (F429-45). Count the errors for each label. A steady stream of bad words points to wiring or a driver fault. A single bad word usually does not.</li>
+<li><strong>Missing words.</strong> The transmitter sends either a word or the NULL state at all times (F429-49). A line that shows neither a word nor a clean NULL state is faulty. Check the driver, the wiring, and the termination.</li>
+<li><strong>Invalid status.</strong> An SSM that marks a failure warning, no computed data, or a functional test makes the value invalid (F429-09, F429-10).</li>
+<li><strong>Bus failure.</strong> A bad termination causes reflections and ringing, which cause bit errors (F429-44). Check the shield and the ground connections (F429-43). <span class="badge badge-verify">verify against the ARINC specification</span></li>
+<li><strong>Short gaps.</strong> Words need at least 4 bit times of NULL between them (F429-31). A receiver may misread words that follow a shorter gap.</li>
+</ul>
+</section>
+
+<section>
+<h2>Plan: a label decoder tested against captured traffic</h2>
+<p>This is a plan of steps, not code and not a test suite. Each step names the facts it depends on.</p>
+<ol>
+<li>Capture traffic on each bus with a bus monitor. Record the bit rate. Low speed is 12.0 to 14.5 kbit/s and high speed is 100 kbit/s (F429-17, F429-18).</li>
+<li>Split the capture into words at the NULL gaps. Each gap is at least 4 bit times (F429-31).</li>
+<li>Take the label from bits 1 to 8 of each word and reverse its bits to match the octal form the ICD uses (F429-03, F429-04). Confirm the bit numbering against the ICD. <span class="badge badge-verify">verify against the ARINC specification</span> (F429-06).</li>
+<li>Read bits 9 and 10 as SDI, unless the label carries ISO #5 data, where SDI is not used (F429-07, F429-47).</li>
+<li>Take the data type for the label from the ICD, and apply the SSM table for that type: BCD (F429-09), BNR (F429-10), or discrete. <span class="badge badge-verify">verify against the ARINC specification</span> (F429-11).</li>
+<li>Check odd parity over bits 1 to 32. Reject each word that fails, and count the rejects by label (F429-15, F429-45).</li>
+<li>Decode the data field. For BCD, the leading digit uses 3 bits and each other digit uses 4 bits (F429-13). For BNR, read bit 29 as the sign and scale the value by the LSB from the ICD (F429-12). <span class="badge badge-verify">verify against the ARINC specification</span> (F429-37).</li>
+<li>Measure the interval between words for each label, and compare it with the refresh rate in the ICD. Mark the value stale when the interval is exceeded. <span class="badge badge-verify">verify against the ARINC specification</span> (F429-34).</li>
+<li>Check each label against the ICD list. Label 203 octal is pressure altitude in many systems (F429-36), so it can serve as one example label. The ICD still sets its scale.</li>
+<li>Compare the decoded values with reference values recorded for the same capture. Include the invalid labels, parity errors, stale periods, and short gaps found in steps 2 to 8.</li>
+</ol>
 </section>
 
 <section class="sources" aria-labelledby="sources-title">

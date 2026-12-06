@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Other ARINC systems | ARINC Bus Study</title>
+<link rel="stylesheet" href="../css/style.css">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("arinc-theme");
+    var theme = (saved === "dark" || saved === "light") ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (err) {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-title" href="../index.html">ARINC Bus Study</a>
+  <div class="header-actions">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <button type="button" class="theme-toggle" id="theme-toggle">Dark theme</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidebar" id="site-nav" aria-label="Site sections">
+  <ul class="nav-list">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="arinc-429.html">ARINC 429</a></li>
+    <li><a href="arinc-629.html">ARINC 629</a></li>
+    <li><a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a></li>
+    <li><a href="arinc-825-818.html">ARINC 825 and 818</a></li>
+    <li><a href="arinc-653-659.html">ARINC 653 and 659</a></li>
+    <li><a href="data-loading.html">Data loading and maintenance</a></li>
+    <li><a href="other-arinc-systems.html" class="active" aria-current="page">Other ARINC systems</a></li>
+    <li><a href="integration-assurance.html">System integration and assurance</a></li>
+    <li><a href="capstone-project.html">Capstone project</a></li>
+    <li><a href="comparison.html">Comparison</a></li>
+    <li><a href="certification.html">Certification and standards</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li><a href="faq-quiz.html">FAQ and quiz</a></li>
+    <li><a href="references.html">References</a></li>
+  </ul>
+</nav>
+
+<main class="content" id="main">
+<h1>Other ARINC systems</h1>
+
+<div class="note status-note">
+<p><strong>Status and sources.</strong> ARINC specifications are paid documents. This page paraphrases public secondary and manufacturer sources and does not copy specification text. Values marked <span class="badge badge-verify">verify against the ARINC specification</span> are open. Sources are listed at the end of the page.</p>
+</div>
+
+<section>
+<h2>Four systems to compare</h2>
+<p>This page covers four ARINC systems that the main topic pages do not cover in depth. ARINC 717 is a flight data recorder interface, and ARINC 661 covers cockpit display interface concepts. <span class="badge badge-verify">verify against the ARINC specification</span> ARINC 825 and ARINC 629 are aircraft buses (F825-01, F629-02), and each has its own page: <a href="arinc-825-818.html">ARINC 825 and 818</a> and <a href="arinc-629.html">ARINC 629</a>.</p>
+<p>Each system is compared on its architecture, message model, timing, fault handling, physical interface, and typical aircraft use.</p>
+</section>
+
+<section>
+<h2>Comparison table</h2>
+<p>Cells that have a verified fact ID cite it. Cells without one carry the verify phrase, because the source for that value or claim was not confirmed.</p>
+<div class="table-wrap">
+<table>
+<caption>Architecture, timing, faults, interface, and use of four ARINC systems</caption>
+<thead>
+<tr><th scope="col">Aspect</th><th scope="col">ARINC 717</th><th scope="col"><a href="arinc-825-818.html">ARINC 825</a></th><th scope="col"><a href="arinc-629.html">ARINC 629</a></th><th scope="col">ARINC 661</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Architecture</th>
+<td>A data acquisition unit collects aircraft parameters and sends them to the flight data recorder as one serial frame stream. <span class="badge badge-verify">verify against the ARINC specification</span></td>
+<td>A higher-layer protocol on top of CAN. It uses the ISO 11898 layers 1 and 2 and adds layers 3, 4, and 6 (F825-01).</td>
+<td>A multi-terminal bus with no central bus controller. Terminals access the bus themselves using CSMA/CA (F629-02). Several transmitters share one bus with broadcast delivery (F629-03).</td>
+<td>Defines how applications describe cockpit display content for the display system to draw. <span class="badge badge-verify">verify against the ARINC specification</span></td>
+</tr>
+<tr>
+<th scope="row">Message model</th>
+<td>Each frame holds fixed word positions, and each parameter sits at a set place in the frame. <span class="badge badge-verify">verify against the ARINC specification</span></td>
+<td>Only 29-bit extended identifiers are used (F825-04). Messages go one-to-many as broadcast, or peer-to-peer, over logical channels (F825-09).</td>
+<td>A message is a set of word strings. Each word string is one 20-bit label word followed by 0 to 256 16-bit data words (F629-07). A terminal sends up to 31 word strings per message (F629-06).</td>
+<td>Screen content is described as objects that the display system draws. <span class="badge badge-verify">verify against the ARINC specification</span></td>
+</tr>
+<tr>
+<th scope="row">Timing</th>
+<td>Frame rate and word positions are set by the interface definition. <span class="badge badge-verify">verify against the ARINC specification</span></td>
+<td>Time-triggered scheduling. Keep bus utilisation at or below 50% (F825-08). Classical CAN runs up to 1 Mbit/s (F825-06).</td>
+<td>Bit rate is 2 Mbit/s (F629-01). The gap between word strings is 4 bit times (F629-09). Other gap types and their timing: <span class="badge badge-verify">verify against the ARINC specification</span> (F629-10).</td>
+<td>Display update timing and response limits are defined in the standard. <span class="badge badge-verify">verify against the ARINC specification</span></td>
+</tr>
+<tr>
+<th scope="row">Fault handling</th>
+<td>Frame synchronisation and error handling are defined by the interface. <span class="badge badge-verify">verify against the ARINC specification</span></td>
+<td>Redundancy up to degree four, selected by the RCI field. <span class="badge badge-verify">verify against the ARINC specification</span> (F825-12).</td>
+<td>Response behaviour after a failed transmission is not confirmed. <span class="badge badge-verify">verify against the ARINC specification</span> (F629-10).</td>
+<td>How the display reports content that failed or cannot be shown is set in the standard. <span class="badge badge-verify">verify against the ARINC specification</span></td>
+</tr>
+<tr>
+<th scope="row">Physical interface</th>
+<td>A wired serial link from the acquisition unit to the recorder. Connector and signal levels are set in the standard. <span class="badge badge-verify">verify against the ARINC specification</span></td>
+<td>CAN physical layer (ISO 11898 layer 1). Classical CAN payload is up to 8 bytes, and CAN FD payload is up to 64 bytes (F825-05).</td>
+<td>Unshielded twisted pair, with an optical mode also defined, coupled through inductive couplers (F629-11, F629-12). <span class="badge badge-verify">verify against the ARINC specification</span></td>
+<td>The link depends on the display hardware, and the interface is about content, not wiring. <span class="badge badge-verify">verify against the ARINC specification</span></td>
+</tr>
+<tr>
+<th scope="row">Typical aircraft use</th>
+<td>Flight data recorder on transport aircraft. <span class="badge badge-verify">verify against the ARINC specification</span></td>
+<td>A complementary network to AFDX for sensors, actuators, and low to medium data volumes. It is not a replacement for MIL-STD-1553 flight-control buses (F825-10).</td>
+<td>Legacy multi-terminal bus on the Boeing 777 and the Airbus A320 family (F629-14). <span class="badge badge-verify">verify against the ARINC specification</span></td>
+<td>Cockpit display systems. <span class="badge badge-verify">verify against the ARINC specification</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>Reading the table</h2>
+<p>ARINC 825 and ARINC 629 both connect many units on one medium, but they are built differently. ARINC 825 runs on CAN and uses time-triggered scheduling (F825-01, F825-08). ARINC 629 has no central bus controller, and each terminal accesses the bus itself (F629-02). Read the detail pages before you choose one for a design.</p>
+<p>ARINC 717 and ARINC 661 have no verified facts on this site yet. Treat their rows as open until the ARINC documents are checked.</p>
+</section>
+
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <ul>
+    <li><a href="https://kvaser.com/arinc/">Kvaser, ARINC overview</a>: F825-01, F825-04, F825-05, F825-06, F825-08, F825-09, F825-10.</li>
+    <li><a href="https://www.wikiwand.com/de/ARINC_825">Wikiwand, ARINC 825 (German Wikipedia mirror, lead only)</a>: F825-12 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+    <li><a href="https://www.maxt.com/mxf/arinc_629_spec.html">MX Foundation, ARINC 629 specification summary</a>: F629-01, F629-06, F629-07, F629-09, F629-10. <span class="badge badge-verify">verify against the ARINC specification</span></li>
+    <li><a href="https://assets.sourcengine.com/datasheets/af4e0264-df7b-4333-9e29-f5fcba9f5e86.pdf">National Semiconductor, ARINC 629 datasheet (PDF)</a>: F629-02.</li>
+    <li><a href="https://static6.arrow.com/aropdfconversion/890295f4c655968c8f5140afc7de185f4527fdb9/mnar629a-x.pdf">Texas Instruments MNAR629A datasheet (PDF, via Arrow)</a>: F629-03.</li>
+    <li><a href="https://en.wikipedia.org/wiki/ARINC_629">Wikipedia, ARINC 629 (lead only)</a>: F629-11, F629-12, F629-14 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+  </ul>
+</section>
+</main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

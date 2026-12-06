@@ -35,6 +35,10 @@
     <li><a href="arinc-664-afdx.html" class="active" aria-current="page">ARINC 664 Part 7 (AFDX)</a></li>
     <li><a href="arinc-825-818.html">ARINC 825 and 818</a></li>
     <li><a href="arinc-653-659.html">ARINC 653 and 659</a></li>
+    <li><a href="data-loading.html">Data loading and maintenance</a></li>
+    <li><a href="other-arinc-systems.html">Other ARINC systems</a></li>
+    <li><a href="integration-assurance.html">System integration and assurance</a></li>
+    <li><a href="capstone-project.html">Capstone project</a></li>
     <li><a href="comparison.html">Comparison</a></li>
     <li><a href="certification.html">Certification and standards</a></li>
     <li><a href="glossary.html">Glossary</a></li>
@@ -129,6 +133,64 @@
 </ul>
 </section>
 
+<section>
+<h2>Ethernet profiled for avionics</h2>
+<p>AFDX is a profile of IEEE 802.3 Ethernet (F664-01). A profile fixes the parts of Ethernet that the aircraft needs and leaves out the rest. The network uses full-duplex switched links in a star (F664-02). Each link carries traffic between one sender and one receiver, so frames do not share a wire the way they do on a classic Ethernet segment.</p>
+<p>The traffic is fixed before the aircraft flies. Each switch runs a pre-configured table (F664-16). Adding or moving a unit means changing that table and the configuration that feeds it.</p>
+<p>AFDX traffic configuration and timing are engineered parts of the system. The designer chooses each virtual link, its BAG, its frame size, and its route. The network does not find these values at run time (F664-16, F664-21).</p>
+</section>
+
+<section>
+<h2>Traffic shaping and policing</h2>
+<p>The BAG is a power of two from 1 to 128 (F664-06). It sets the minimum spacing between frames of one virtual link, so the link's bandwidth is capped. The BAG unit is milliseconds in one source, and no second source confirms it. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-07).</p>
+<p>Shaping is design practice. The sending end system spreads one virtual link's frames across its BAG, so frames do not bunch up at the switch. Policing is also design practice. A switch or receiver checks each virtual link against its configured limits and drops or flags frames that break them. How the standard defines the shaping and policing rules is not confirmed by any public source read for this site. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-06).</p>
+</section>
+
+<section>
+<h2>Filtering and fault containment</h2>
+<p>A switch forwards only the virtual links that appear in its table (F664-16). A frame for a virtual link that the table does not list has no defined route, so the switch should drop it. This is design practice.</p>
+<p>Fault containment limits the damage one unit can do. A unit that sends too often is held to its BAG and its maximum frame size, so it cannot take all the bandwidth of a shared link. The exact containment rules in the standard are not confirmed here. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-08, F664-09).</p>
+<p>Redundancy also contains faults. A failure on network A does not stop the copy of each frame on network B (F664-10). <span class="badge badge-verify">verify against the ARINC specification</span></p>
+</section>
+
+<section>
+<h2>Redundant-frame handling and sequence numbers</h2>
+<p>Each frame of a virtual link goes out on network A and on network B, and both copies carry the same sequence number (F664-10, F664-12). The rules for accepting and dropping copies are not confirmed by any public source read for this site. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-11, F664-12).</p>
+<p>As design practice, a receiver for each virtual link should:</p>
+<ul>
+<li>Keep the first copy that passes its checks, and drop the later copy with the same sequence number.</li>
+<li>Accept the copy from the other network when one network loses a frame. Count the loss on the failed network so that it shows in monitoring.</li>
+<li>Report a gap in the sequence numbers when both copies are lost, because the application missed that sample.</li>
+<li>Track the sequence numbers for each virtual link separately, and report a jump that is larger than the receive window instead of accepting it.</li>
+</ul>
+</section>
+
+<section>
+<h2>Latency and worst-case traffic analysis</h2>
+<p>The link speed is 100 Mbit/s (F664-03). A frame takes its length in bits divided by that rate to leave the port. Add the 20 bytes of Ethernet overhead on the wire (F664-20). <span class="badge badge-verify">verify against the ARINC specification</span></p>
+<p>Worked example, with illustrative numbers: a 1518-byte frame plus 20 bytes of overhead is 1538 bytes, or 12 304 bits. At 100 Mbit/s, that frame takes 123.04 µs to send. The 1518-byte size comes from one source's example (F664-08), so treat the result as an illustration. <span class="badge badge-verify">verify against the ARINC specification</span></p>
+<p>Worst-case method, as design practice:</p>
+<ol>
+<li>For each output port, list every virtual link that uses it.</li>
+<li>Add up the maximum rate of those links, where each link's rate is its maximum frame size divided by its BAG (F664-09). <span class="badge badge-verify">verify against the ARINC specification</span></li>
+<li>If the sum is close to the link speed, frames wait in a queue and the worst-case wait grows. Estimate that wait for each virtual link.</li>
+<li>Add the wait and the frame time for each virtual link. Compare the total with the latency budget and with the jitter limit of 500 microseconds (F664-13). <span class="badge badge-verify">verify against the ARINC specification</span></li>
+</ol>
+</section>
+
+<section>
+<h2>Configuration verification and failure injection</h2>
+<p>The configuration is the set of virtual link definitions, routes, BAG values, and maximum frame sizes that the switches and end systems hold. Verify it before any test. Check that each virtual link's BAG and frame size match the design document, that each route reaches its destination on both networks (F664-10), and that no two virtual links share an identifier (F664-04). <span class="badge badge-verify">verify against the ARINC specification</span></p>
+<p>Failure injection tests the behavior of the running network, not only the design on paper. Typical cases:</p>
+<ul>
+<li>Drop every frame on network A. Check that network B still delivers each virtual link.</li>
+<li>Send a copy of one frame on both networks. Check that the application receives only the first valid copy (F664-11). <span class="badge badge-verify">verify against the ARINC specification</span></li>
+<li>Send one virtual link faster than its BAG allows. Check that the excess frames are limited as the design requires.</li>
+<li>Delay a frame past the jitter limit (F664-13). Check that the system reports it. <span class="badge badge-verify">verify against the ARINC specification</span></li>
+<li>Send a frame for a virtual link that is not in the table. Check that the switch drops it (F664-16).</li>
+</ul>
+</section>
+
 <section class="sources" aria-labelledby="sources-title">
   <h2 id="sources-title">Sources</h2>
   <ul>
@@ -137,7 +199,7 @@
     <li><a href="https://www.aim-online.com/wp-content/uploads/2019/06/aim-afdx-training-10-10-01-u.pdf">AIM, AFDX training slides (PDF)</a>: F664-03.</li>
     <li><a href="https://www.ieee802.org/1/files/public/docs2021/dp-Nelson-A664p7-Traffic-Shaping-0721-v01.pdf">IEEE 802.1, ARINC 664 Part 7 traffic shaping presentation (PDF)</a>: F664-01, F664-04.</li>
     <li><a href="http://www.artist-embedded.org/docs/Events/2011/Models_for_SA/08-AFDX-Javier_Gutierrez.pdf">ARTIST 2011, AFDX presentation (PDF)</a>: F664-06.</li>
-    <li><a href="https://www.kad8.com/network/afdx-arinc-664-part-7-deep-dive-determinism-redundancy-and-frame-architecture/">kad8, AFDX deep dive</a>: F664-09 (formula), F664-07, F664-08, F664-11, F664-12, F664-13, F664-20 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+    <li><a href="https://www.kad8.com/network/afdx-arinc-664-part-7-deep-dive-determinism-redundancy-and-frame-architecture/">kad8, AFDX deep dive</a>: F664-09 (formula), F664-07, F664-08, F664-11, F664-12, F664-13, F664-20, F664-21 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
     <li><a href="https://kvaser.com/arinc/">Kvaser, ARINC overview</a>: F664-16, F664-17 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
   </ul>
 </section>

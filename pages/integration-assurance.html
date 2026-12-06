@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System integration and assurance | ARINC Bus Study</title>
+<link rel="stylesheet" href="../css/style.css">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("arinc-theme");
+    var theme = (saved === "dark" || saved === "light") ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (err) {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-title" href="../index.html">ARINC Bus Study</a>
+  <div class="header-actions">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <button type="button" class="theme-toggle" id="theme-toggle">Dark theme</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidebar" id="site-nav" aria-label="Site sections">
+  <ul class="nav-list">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="arinc-429.html">ARINC 429</a></li>
+    <li><a href="arinc-629.html">ARINC 629</a></li>
+    <li><a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a></li>
+    <li><a href="arinc-825-818.html">ARINC 825 and 818</a></li>
+    <li><a href="arinc-653-659.html">ARINC 653 and 659</a></li>
+    <li><a href="data-loading.html">Data loading and maintenance</a></li>
+    <li><a href="other-arinc-systems.html">Other ARINC systems</a></li>
+    <li><a href="integration-assurance.html" class="active" aria-current="page">System integration and assurance</a></li>
+    <li><a href="capstone-project.html">Capstone project</a></li>
+    <li><a href="comparison.html">Comparison</a></li>
+    <li><a href="certification.html">Certification and standards</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li><a href="faq-quiz.html">FAQ and quiz</a></li>
+    <li><a href="references.html">References</a></li>
+  </ul>
+</nav>
+
+<main class="content" id="main">
+<h1>System integration and assurance</h1>
+
+<div class="note status-note">
+<p><strong>Status and sources.</strong> ARINC specifications are paid documents. This page paraphrases public secondary and manufacturer sources and does not copy specification text. Values marked <span class="badge badge-verify">verify against the ARINC specification</span> are open. Sources are listed at the end of the page.</p>
+</div>
+
+<p>DO-178C, DO-254, DO-160, ARP4754A and ARP4761 are related standards, not ARINC protocols. They govern how avionics are developed, tested, and certified. The bus designs on the other topic pages must fit inside that work. The table lists each related standard and what this site says about it.</p>
+
+<section>
+<h2>Related standards</h2>
+<div class="table-wrap">
+<table>
+<caption>Related standards, not ARINC protocols</caption>
+<thead><tr><th scope="col">Standard</th><th scope="col">What this site says</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><td>DO-178C</td><td>Software considerations in airborne systems and equipment certification (FSTD-02). The current version was published in 2011 (FSTD-01).</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>DO-254</td><td>Design assurance guidance for airborne electronic hardware. The FAA recognises it under AC 20-152A (FSTD-05).</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>DO-160</td><td>Environmental test categories for avionics equipment (FSTD-15). <span class="badge badge-verify">verify against the ARINC specification</span></td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>ARP4754A</td><td>System development process. No fact row on this site covers it. <span class="badge badge-verify">verify against the ARINC specification</span></td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>ARP4761</td><td>System safety assessment process. No fact row on this site covers it. <span class="badge badge-verify">verify against the ARINC specification</span></td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>For the detail on DO-178C, DO-254, and the FAA advisory circulars, see the <a href="certification.html">certification and standards</a> page.</p>
+</section>
+
+<section>
+<h2>Requirements traceability and interface control documents</h2>
+<p>Traceability links each requirement to the design element that meets it, and from there to the test that proves it. This is general engineering practice and is not attributed to an ARINC document.</p>
+<ul>
+<li>Label assignments and scaling come from the ARINC document plus each equipment's interface control document (ICD). Two boxes interoperate only if they follow the same definitions (F429-35).</li>
+<li>The refresh rate for each label is set in the label tables and the ICD. No public numeric refresh rate was confirmed (F429-34). <span class="badge badge-verify">verify against the ARINC specification</span> (F429-34).</li>
+</ul>
+</section>
+
+<section>
+<h2>End-to-end latency and freshness budgets</h2>
+<p>A latency budget adds the worst-case time of every hop from source to consumer. A freshness budget sets how old a value may be before the consumer treats it as invalid. Both are project choices written from the system needs. This is general engineering practice.</p>
+<ul>
+<li>On ARINC 429 at 100 kbit/s, one 32-bit word takes 320 µs (F429-33). This is the smallest time step in a 429 path.</li>
+<li>Each hop needs its own worst-case figure. The budget fails if the sum of the hops is larger than the function allows.</li>
+<li>A consumer that finds a value older than its freshness budget should flag the value and fall back to a defined mode. The capstone project uses a 150 ms stale timeout as a project target, not as an ARINC value; verify against the ARINC specification (see the <a href="capstone-project.html">capstone project</a>).</li>
+</ul>
+</section>
+
+<section>
+<h2>Redundancy, partitioning, failure containment, and graceful degradation</h2>
+<ul>
+<li>ARINC 653 partitions each have their own memory space and a dedicated time slice (F653-02).</li>
+<li>ARINC 653 schedules partitions in a fixed, repeating major frame of windows, with preemptive scheduling inside each window (F653-03). <span class="badge badge-verify">verify against the ARINC specification</span> (F653-03).</li>
+<li>ARINC 653 sampling ports hold the latest value, and queuing ports are first-in, first-out (F653-04). <span class="badge badge-verify">verify against the ARINC specification</span> (F653-04).</li>
+<li>ARINC 659 (SAFEbus) is a backplane bus for integrated modular avionics cabinets. It gives fail-operational and fail-safe fault tolerance (F659-01). For the bus itself, see the <a href="arinc-653-659.html">ARINC 653 and 659</a> page.</li>
+<li>AFDX uses fixed virtual links, bandwidth allocation gaps, traffic shaping, and redundancy to behave deterministically (F664-21). Switches run a pre-configured table, so traffic is defined before flight (F664-16).</li>
+<li>AFDX has two redundant networks, A and B, with the same frame sent on both (F664-10). <span class="badge badge-verify">verify against the ARINC specification</span> (F664-10). For the network itself, see the <a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a> page.</li>
+<li>Graceful degradation is general practice: when one source or path fails, the system keeps its remaining functions and reports the loss. It is not an ARINC rule.</li>
+<li>DO-297 gives development guidance for integrated modular avionics (FSTD-08).</li>
+</ul>
+</section>
+
+<section>
+<h2>System safety assessment and common-cause failure analysis</h2>
+<p>A safety assessment finds how failures can lead to hazards, and how likely each path is. Common-cause failure analysis looks for one event that defeats two or more channels that were assumed to be independent. Examples are shared power, a shared clock, a shared software build, or a shared cable route. This is general engineering practice.</p>
+<p>In a dual-network design, two networks that share a switch configuration or a cable route are not fully independent. A common-cause review checks those shared items. ARP4761 describes the safety assessment process. <span class="badge badge-verify">verify against the ARINC specification</span></p>
+</section>
+
+<section>
+<h2>Software and hardware assurance</h2>
+<p>DO-178C covers airborne software (FSTD-01, FSTD-02). DO-254 covers airborne electronic hardware (FSTD-05). A bus line driver or receiver chip falls under the hardware guidance. Partition code falls under the software guidance.</p>
+</section>
+
+<section>
+<h2>Environmental qualification: DO-160</h2>
+<p>DO-160 covers environmental test categories for avionics equipment (FSTD-15). <span class="badge badge-verify">verify against the ARINC specification</span> (FSTD-15).</p>
+</section>
+
+<section>
+<h2>Practice: how the pieces meet</h2>
+<p>Pick the function first. Trace its requirements to the ICD label or virtual link that carries the data. Set the latency and freshness budgets. Check that a single fault in one path cannot remove the function. Then test each fault case. The <a href="capstone-project.html">capstone project</a> applies these steps to a small data path from an ARINC 429 source to partitioned applications.</p>
+</section>
+
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <ul>
+    <li><a href="https://www.rtca.org/do-178/">RTCA, DO-178 page</a>: FSTD-01, FSTD-02, FSTD-05, FSTD-08.</li>
+    <li><a href="https://en.wikipedia.org/wiki/ARINC_429">Wikipedia, ARINC 429 (lead only)</a>: FSTD-15 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+    <li><a href="https://www.altadt.com/new/">Alta technical summary</a>: F429-33.</li>
+    <li><a href="https://things-embedded.com/uk/faq/what-is-arinc-429/">Things Embedded, what is ARINC 429</a>: F429-34 (<span class="badge badge-verify">verify against the ARINC specification</span>), F429-35.</li>
+    <li><a href="https://www.researchgate.net/publication/228418337_Space_Time_Partitioning_with_ARINC_653_and_pragma_profile">Research paper, space and time partitioning with ARINC 653</a>: F653-02.</li>
+    <li><a href="https://en.wikipedia.org/wiki/ARINC_653">Wikipedia, ARINC 653 (lead only)</a>: F653-03 and F653-04 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+    <li><a href="https://c3.nasa.gov/dashlink/static/media/dataset/SAFEbus_Description.pdf">NASA, SAFEbus description (PDF)</a>: F659-01.</li>
+    <li><a href="https://kvaser.com/arinc/">Kvaser, ARINC overview</a>: F664-16.</li>
+    <li><a href="https://www.kad8.com/network/afdx-arinc-664-part-7-deep-dive-determinism-redundancy-and-frame-architecture/">kad8, AFDX deep dive</a>: F664-21.</li>
+    <li><a href="https://en.wikipedia.org/wiki/AFDX">Wikipedia, AFDX (lead only)</a>: F664-10 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+  </ul>
+</section>
+</main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

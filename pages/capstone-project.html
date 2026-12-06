@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capstone project | ARINC Bus Study</title>
+<link rel="stylesheet" href="../css/style.css">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("arinc-theme");
+    var theme = (saved === "dark" || saved === "light") ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (err) {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-title" href="../index.html">ARINC Bus Study</a>
+  <div class="header-actions">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <button type="button" class="theme-toggle" id="theme-toggle">Dark theme</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidebar" id="site-nav" aria-label="Site sections">
+  <ul class="nav-list">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="arinc-429.html">ARINC 429</a></li>
+    <li><a href="arinc-629.html">ARINC 629</a></li>
+    <li><a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a></li>
+    <li><a href="arinc-825-818.html">ARINC 825 and 818</a></li>
+    <li><a href="arinc-653-659.html">ARINC 653 and 659</a></li>
+    <li><a href="data-loading.html">Data loading and maintenance</a></li>
+    <li><a href="other-arinc-systems.html">Other ARINC systems</a></li>
+    <li><a href="integration-assurance.html">System integration and assurance</a></li>
+    <li><a href="capstone-project.html" class="active" aria-current="page">Capstone project</a></li>
+    <li><a href="comparison.html">Comparison</a></li>
+    <li><a href="certification.html">Certification and standards</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li><a href="faq-quiz.html">FAQ and quiz</a></li>
+    <li><a href="references.html">References</a></li>
+  </ul>
+</nav>
+
+<main class="content" id="main">
+<h1>Capstone project</h1>
+
+<div class="note status-note">
+<p><strong>Status and sources.</strong> ARINC specifications are paid documents. This page paraphrases public secondary and manufacturer sources and does not copy specification text. Values marked <span class="badge badge-verify">verify against the ARINC specification</span> are open. Sources are listed at the end of the page.</p>
+</div>
+
+<p>The project builds a small avionics data path. A simulated ARINC 429 source sends words. A decoder reads them and routes selected parameters over an AFDX-style virtual link to partitioned applications. You then set timing and failure requirements and test the path against faults. The background is on the <a href="arinc-429.html">ARINC 429</a>, <a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a>, and <a href="arinc-653-659.html">ARINC 653 and 659</a> pages.</p>
+<p>Timing values marked <strong>project target</strong> are chosen for this project. They are not ARINC values. The values that come from the sources carry their fact IDs.</p>
+
+<section>
+<h2>Data path</h2>
+<ol>
+<li><strong>Simulated ARINC 429 source.</strong> The source sends 32-bit words at the high-speed rate of 100 kbit/s (F429-18). One word takes 320 µs (F429-33). The transmitter sends words or the NULL state at all times (F429-49). The bus is simplex, so the source and the decoder need a second bus to talk back (F429-21).</li>
+<li><strong>Decode.</strong> Split each word into label, SDI, data, SSM, and parity (F429-02). Labels are written in octal (F429-03), and their bits sit reversed inside the word, so the decoder must reverse the label before lookup (F429-04). Check odd parity (F429-15). Read the data field using the data type set for that label in the interface control document (F429-35).</li>
+<li><strong>Select.</strong> Keep only the labels listed in the project routing table. Drop all other words.</li>
+<li><strong>Route.</strong> Put each selected parameter on a virtual link (VL). A VL is a logical, one-way path from one source end system to one or more destinations (F664-04). The AFDX link runs at 100 Mbit/s (F664-03). Switch tables are set in advance (F664-16).</li>
+<li><strong>Deliver.</strong> Each destination partition reads its inputs through an ARINC 653 port. Partitions have their own memory space and a dedicated time slice (F653-02). Sampling ports hold the latest value (F653-04). <span class="badge badge-verify">verify against the ARINC specification</span> (F653-04).</li>
+</ol>
+</section>
+
+<section>
+<h2>Timing requirements</h2>
+<div class="table-wrap">
+<table>
+<caption>Timing requirements for the capstone path</caption>
+<thead><tr><th scope="col">Requirement</th><th scope="col">Value</th><th scope="col">Basis</th></tr></thead>
+<tbody>
+<tr><td>Word time on the 429 bus</td><td>320 µs per word at 100 kbit/s</td><td>F429-18, F429-33</td></tr>
+<tr><td>Decode time for one word</td><td>No more than one word time (320 µs) after the last bit arrives</td><td>Project target. <span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>Label refresh period for the simulated source</td><td>50 ms per label</td><td>Project target. Public ARINC refresh rates were not confirmed (F429-34). <span class="badge badge-verify">verify against the ARINC specification</span> (F429-34).</td></tr>
+<tr><td>Stale timeout</td><td>150 ms, which is 3 refresh periods</td><td>Project target. <span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>VL bandwidth allocation gap (BAG) setting</td><td>4</td><td>Project target. BAG values are powers of two from 1 to 128 (F664-06). The unit is not confirmed. <span class="badge badge-verify">verify against the ARINC specification</span> (F664-07).</td></tr>
+<tr><td>Source word to partition input</td><td>10 ms end to end</td><td>Project target. <span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>Recovery after a fault clears</td><td>Valid again within 100 ms of the first fresh word</td><td>Project target. <span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>Failure requirements</h2>
+<ul>
+<li><strong>Invalid label:</strong> the word is dropped and counted. It never reaches a partition.</li>
+<li><strong>Parity error:</strong> the word is discarded (F429-45). The last good value stays in use until the stale timeout expires.</li>
+<li><strong>Stale data:</strong> a parameter with no valid update for 150 ms (project target; verify against the ARINC specification) is flagged stale. A stale value is never shown as valid.</li>
+<li><strong>Link loss:</strong> every parameter on the lost VL is flagged stale within 150 ms (project target; verify against the ARINC specification). Other VLs keep delivering.</li>
+<li><strong>Overload:</strong> the sender does not send frames on a VL faster than its configured BAG allows. Excess words are dropped at the sender and counted. Other VLs keep their timing.</li>
+<li><strong>Recovery:</strong> after the fault clears, values become valid again when fresh words arrive. The system does not need a restart.</li>
+</ul>
+</section>
+
+<section>
+<h2>Test table</h2>
+<p>Run each test on the full data path. Record the counters and the timestamps for each test.</p>
+<div class="table-wrap">
+<table>
+<caption>Fault tests for the capstone data path</caption>
+<thead><tr><th scope="col">Test</th><th scope="col">Injected condition</th><th scope="col">Expected behaviour</th><th scope="col">Pass criterion</th></tr></thead>
+<tbody>
+<tr><td>Invalid labels</td><td>Send words with correct parity but with labels that are not in the project label list from the ICD (F429-35).</td><td>Each word is dropped and counted. No value from these words reaches a partition.</td><td>No invalid-label word is routed. The drop counter equals the number of injected words.</td></tr>
+<tr><td>Stale data</td><td>Stop updates for one label for 1 s while the other labels keep updating.</td><td>The stopped label is flagged stale within 150 ms (project target). <span class="badge badge-verify">verify against the ARINC specification</span> The other labels stay valid.</td><td>The stale flag is set within 150 ms of the last update (project target). <span class="badge badge-verify">verify against the ARINC specification</span> Other labels show no change in validity.</td></tr>
+<tr><td>Parity errors</td><td>Flip one data bit in every 100th word so the odd parity check fails (F429-15).</td><td>The receiver discards each bad word (F429-45). The last good value stays until the stale timeout.</td><td>No partition receives a value from a bad word. The parity-error counter equals the number of flipped words.</td></tr>
+<tr><td>Link loss</td><td>Disable the VL that carries the selected parameters for 2 s.</td><td>Parameters on that VL are flagged stale within 150 ms (project target). <span class="badge badge-verify">verify against the ARINC specification</span> Parameters on other VLs keep updating. If a second network is in the rig, its path is tested too (F664-10). <span class="badge badge-verify">verify against the ARINC specification</span> (F664-10).</td><td>All parameters on the lost VL are flagged stale within 150 ms (project target). <span class="badge badge-verify">verify against the ARINC specification</span> No other VL shows a gap.</td></tr>
+<tr><td>Overload</td><td>Send the selected labels at twice the rate the VL is set up for.</td><td>The sender drops the excess words and counts them. The VL keeps its configured BAG setting. Other VLs keep their timing.</td><td>Frame spacing on the VL never drops below the BAG setting. The end-to-end time for other VLs stays within 10 ms (project target). <span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>Recovery</td><td>Restore the VL and resume the source after the link-loss or overload test.</td><td>Values return to valid when fresh words arrive. No restart is needed.</td><td>All flags return to valid within 100 ms of the first fresh word (project target). <span class="badge badge-verify">verify against the ARINC specification</span> No stale value is shown as valid after recovery.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>Related pages</h2>
+<p>The <a href="integration-assurance.html">system integration and assurance</a> page covers the related standards, latency budgets, and failure containment that this project applies.</p>
+</section>
+
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <ul>
+    <li><a href="https://www.maxt.com/mxf/arinc_429_spec.html">MX Foundation, ARINC 429 page</a>: F429-02, F429-03, F429-49.</li>
+    <li><a href="https://www.altadt.com/new/">Alta technical summary</a>: F429-18, F429-33.</li>
+    <li><a href="https://www.altadt.com/knowledgebase/how-is-an-arinc-429-label-handled-in-the-alta-api-with-regards-to-lsbmsb/">Alta knowledge base, label handling</a>: F429-04.</li>
+    <li><a href="https://things-embedded.com/uk/faq/what-is-arinc-429/">Things Embedded, what is ARINC 429</a>: F429-15, F429-21, F429-34 (<span class="badge badge-verify">verify against the ARINC specification</span>), F429-35, F429-45.</li>
+    <li><a href="https://www.aim-online.com/wp-content/uploads/2019/06/aim-afdx-training-10-10-01-u.pdf">AIM, AFDX training slides (PDF)</a>: F664-03.</li>
+    <li><a href="https://www.ieee802.org/1/files/public/docs2021/dp-Nelson-A664p7-Traffic-Shaping-0721-v01.pdf">IEEE 802.1, A664 Part 7 traffic shaping (PDF)</a>: F664-04.</li>
+    <li><a href="http://www.artist-embedded.org/docs/Events/2011/Models_for_SA/08-AFDX-Javier_Gutierrez.pdf">ARTIST, AFDX presentation (PDF)</a>: F664-06.</li>
+    <li><a href="https://www.kad8.com/network/afdx-arinc-664-part-7-deep-dive-determinism-redundancy-and-frame-architecture/">kad8, AFDX deep dive</a>: F664-07 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+    <li><a href="https://kvaser.com/arinc/">Kvaser, ARINC overview</a>: F664-16.</li>
+    <li><a href="https://en.wikipedia.org/wiki/AFDX">Wikipedia, AFDX (lead only)</a>: F664-10 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+    <li><a href="https://www.researchgate.net/publication/228418337_Space_Time_Partitioning_with_ARINC_653_and_pragma_profile">Research paper, space and time partitioning with ARINC 653</a>: F653-02.</li>
+    <li><a href="https://en.wikipedia.org/wiki/ARINC_653">Wikipedia, ARINC 653 (lead only)</a>: F653-04 (<span class="badge badge-verify">verify against the ARINC specification</span>).</li>
+  </ul>
+</section>
+</main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

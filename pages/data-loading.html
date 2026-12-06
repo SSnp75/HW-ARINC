@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data loading and maintenance | ARINC Bus Study</title>
+<link rel="stylesheet" href="../css/style.css">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("arinc-theme");
+    var theme = (saved === "dark" || saved === "light") ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (err) {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-title" href="../index.html">ARINC Bus Study</a>
+  <div class="header-actions">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <button type="button" class="theme-toggle" id="theme-toggle">Dark theme</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidebar" id="site-nav" aria-label="Site sections">
+  <ul class="nav-list">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="arinc-429.html">ARINC 429</a></li>
+    <li><a href="arinc-629.html">ARINC 629</a></li>
+    <li><a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a></li>
+    <li><a href="arinc-825-818.html">ARINC 825 and 818</a></li>
+    <li><a href="arinc-653-659.html">ARINC 653 and 659</a></li>
+    <li><a href="data-loading.html" class="active" aria-current="page">Data loading and maintenance</a></li>
+    <li><a href="other-arinc-systems.html">Other ARINC systems</a></li>
+    <li><a href="integration-assurance.html">System integration and assurance</a></li>
+    <li><a href="capstone-project.html">Capstone project</a></li>
+    <li><a href="comparison.html">Comparison</a></li>
+    <li><a href="certification.html">Certification and standards</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li><a href="faq-quiz.html">FAQ and quiz</a></li>
+    <li><a href="references.html">References</a></li>
+  </ul>
+</nav>
+
+<main class="content" id="main">
+<h1>Data loading and maintenance</h1>
+
+<div class="note status-note">
+<p><strong>Status and sources.</strong> ARINC specifications are paid documents. This page paraphrases public secondary and manufacturer sources and does not copy specification text. Values marked <span class="badge badge-verify">verify against the ARINC specification</span> are open. Sources are listed at the end of the page.</p>
+</div>
+
+<section>
+<h2>What data loading is</h2>
+<p>Data loading puts new software or data parts onto an aircraft unit. A maintenance technician or a ground system does the work, usually from a portable loader or a media card. The same steps apply whether the part is a new program, a database, or a configuration file.</p>
+<p>The ARINC standards for loading are ARINC 615A and ARINC 665. ARINC 615A describes the loading process and the transport links that a loader can use. ARINC 665 describes loadable software parts and the media that carry them. <span class="badge badge-verify">verify against the ARINC specification</span></p>
+<p>ARINC standards are paid documents. The SAE ITC publishes the AEEC-developed standards (FSTD-09), and the ARINC store and Intertek Inform sell them (FSTD-10). Read the current revision of ARINC 615A and ARINC 665 before you design a loader. <span class="badge badge-verify">verify against the ARINC specification</span></p>
+</section>
+
+<section>
+<h2>Load manifests and part identification</h2>
+<p>A load manifest is a list of everything in one load set. Each entry gives the part name, part number, version, checksum, and the unit or hardware it applies to. The loader reads the manifest first and checks it before it writes anything.</p>
+<p>A compatibility check compares each part with the target unit. The check covers hardware identifier, current software version, and the installed configuration. If one part does not match, the loader stops before the first write. This is general engineering practice, not a rule taken from an ARINC document.</p>
+<p>Part numbers and their rules for compatibility come from each equipment interface control document. The ARINC standard defines the format for part identification. <span class="badge badge-verify">verify against the ARINC specification</span></p>
+</section>
+
+<section>
+<h2>Checksums and integrity checks</h2>
+<p>A checksum or hash is computed over each part when it is built. The loader computes it again on the received part and compares the two values. A mismatch means the part was corrupted in transfer or on the media, and the loader rejects it.</p>
+<p>A simple checksum or CRC finds accidental errors. It does not stop a deliberate change, because an attacker can compute a new checksum. For that reason, pair the check with a cryptographic hash or a digital signature. Section "Secure update" below covers this.</p>
+<p>Run the check on the whole part, and run it again after the write. Check the stored copy before the unit starts it. This is general engineering practice.</p>
+</section>
+
+<section>
+<h2>Interrupted loads, recovery, and rollback</h2>
+<p>Power loss, a cable pull, or a media error can stop a load halfway. A safe design writes the new part to a separate area, which is often called an inactive bank. The current part stays in place until the new part passes its checks.</p>
+<p>After a good write, the unit switches to the new part in one step. If the switch fails or the new part does not start, the unit boots the previous part. This rollback path must work with no help from the loader, because the loader may not be connected at the time. This is general engineering practice.</p>
+<p>The loader should resume or restart from a known point. It must not leave a unit with a mix of old and new parts. The ARINC 615A recovery steps are defined in that standard. <span class="badge badge-verify">verify against the ARINC specification</span></p>
+</section>
+
+<section>
+<h2>Configuration control, maintenance records, and auditability</h2>
+<p>Configuration control keeps a record of the approved set of parts for each aircraft and each unit. Every load changes that record, so the record always matches what is installed.</p>
+<p>A maintenance record for each load should show the aircraft, the unit, the old and new part numbers, the person or tool that made the change, the time, and the result. Records should be time-stamped and kept in a form that cannot be quietly edited. This is general engineering practice.</p>
+<p>Auditability means a reviewer can follow any installed part back to its approved build, its load manifest, and the record of who loaded it. Software certification guidance for airborne systems is in DO-178C (FSTD-02). Configuration records are one way to show that the approved software is the software on the aircraft.</p>
+</section>
+
+<section>
+<h2>Secure update and protection against unauthorized loads</h2>
+<p>A loader should accept only parts that come from an approved source. Sign each part with a private key held by the software owner. The unit or loader checks the signature with the matching public key before it installs the part. This is general engineering practice.</p>
+<p>Limit who can load software. Use access control on the loader, on the maintenance port, and on the unit itself. Give each role only the loads it needs. Require a login or a key for maintenance actions and log every attempt, including failed ones.</p>
+<p>Block downgrades unless a maintenance procedure allows them. A signed but older part can reopen a known fault. The rule for which versions a unit accepts is part of the configuration control plan. ARINC 665 defines how the media and parts are identified, and its security requirements are set in the standard itself. <span class="badge badge-verify">verify against the ARINC specification</span></p>
+</section>
+
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <ul>
+    <li><a href="https://kvaser.com/arinc/">Kvaser, ARINC overview</a>: FSTD-09.</li>
+    <li><a href="https://www.intertekinform.com/en-us/publishers/arinc/">Intertek Inform, ARINC publisher page</a>: FSTD-10.</li>
+    <li><a href="https://www.rtca.org/do-178/">RTCA, DO-178 page</a>: FSTD-02.</li>
+  </ul>
+</section>
+</main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
