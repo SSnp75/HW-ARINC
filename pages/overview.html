@@ -31,13 +31,18 @@
     <li><a href="../index.html">Home</a></li>
     <li><a href="overview.html" class="active" aria-current="page">Overview</a></li>
     <li><a href="arinc-429.html">ARINC 429</a></li>
+    <li><a href="arinc-429-integration.html">ARINC 429 performance and integration</a></li>
     <li><a href="arinc-629.html">ARINC 629</a></li>
     <li><a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a></li>
     <li><a href="arinc-825-818.html">ARINC 825 and 818</a></li>
     <li><a href="arinc-653-659.html">ARINC 653 and 659</a></li>
     <li><a href="data-loading.html">Data loading and maintenance</a></li>
     <li><a href="other-arinc-systems.html">Other ARINC systems</a></li>
+    <li><a href="acars-arinc-618.html">ACARS and ARINC 618</a></li>
+    <li><a href="displays-video-661-818.html">Displays and video (661 and 818)</a></li>
     <li><a href="integration-assurance.html">System integration and assurance</a></li>
+    <li><a href="cybersecurity.html">Cybersecurity</a></li>
+    <li><a href="verification-certification.html">Verification and certification</a></li>
     <li><a href="capstone-project.html">Capstone project</a></li>
     <li><a href="comparison.html">Comparison</a></li>
     <li><a href="certification.html">Certification and standards</a></li>
@@ -85,8 +90,22 @@
 <section>
 <h2>Where to get the documents</h2>
 <p>Individual ARINC standards are sold as PDF or hardcopy. Intertek Inform is one publisher route, and ARINC runs its own store (FSTD-10). Buy the current revision of each standard, because the public secondary sources on this site may describe older revisions.</p>
-<p>The series numbers group the standards by subject. The 400 series covers design foundation and installation. The 500 series covers analog. The 600 series covers references for the 700 series. The 700 series covers digital form, fit, and function. The 800 series covers networked aircraft technologies. The 900 series covers integrated modular avionics (FSTD-12).</p>
 <p>The ownership history of the standards is not settled by the sources read. <span class="badge badge-verify">verify against the ARINC specification</span> (FSTD-11).</p>
+</section>
+
+<section>
+<h2>How the ARINC standards relate</h2>
+<p>Each ARINC standard is a numbered document. The number names one interface family or one characteristic. Equipment makers and airframe projects use these documents together with each project's interface control document (ICD), which sets the values a given installation uses (F429-35). <span class="badge badge-verify">verify against the ARINC specification</span> (the sources read for this page do not define the difference between a characteristic and a specification).</p>
+<p>The series numbers group the standards by class. The 400 series covers design foundation and installation. The 500 series covers analog. The 600 series covers references for the 700 series. The 700 series covers digital form, fit, and function. The 800 series covers networked aircraft technologies. The 900 series covers integrated modular avionics (FSTD-12). These class names come from one secondary source, so treat them as a starting point.</p>
+<p>Other descriptions of the series differ from FSTD-12. Each difference below is open.</p>
+<ul>
+<li>One description places the 400 series with line-replaceable units and the ARINC 429 era. FSTD-12 gives design foundation and installation instead. <span class="badge badge-verify">verify against the ARINC specification</span></li>
+<li>One description places the 600 series in digital avionics. FSTD-12 gives references for the 700 series, and this page uses that meaning. The role of the 600 series needs checking. <span class="badge badge-verify">verify against the ARINC specification</span></li>
+<li>One description places the 700 series in newer architectures. FSTD-12 gives digital form, fit, and function. <span class="badge badge-verify">verify against the ARINC specification</span></li>
+<li>ARINC 653 is sometimes placed in the 600 series. The sources disagree on this (FSTD-14). <span class="badge badge-verify">verify against the ARINC specification</span></li>
+</ul>
+<p>Some standards are split into parts. ARINC 429 Part 1 covers the functional description, electrical interface, labels, and word formats. Part 2 is a separate document (F429-40). ARINC 429 was first published in 1977 (F429-41).</p>
+<p>A bus standard describes an interface. It does not design, verify, or certify an aircraft system built on that interface. Those activities are covered on the <a href="verification-certification.html">verification and certification</a> page.</p>
 </section>
 
 <section>

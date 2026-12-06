@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACARS and ARINC 618 | ARINC Bus Study</title>
+<link rel="stylesheet" href="../css/style.css">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("arinc-theme");
+    var theme = (saved === "dark" || saved === "light") ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (err) {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-title" href="../index.html">ARINC Bus Study</a>
+  <div class="header-actions">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <button type="button" class="theme-toggle" id="theme-toggle">Dark theme</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidebar" id="site-nav" aria-label="Site sections">
+  <ul class="nav-list">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="arinc-429.html">ARINC 429</a></li>
+    <li><a href="arinc-429-integration.html">ARINC 429 performance and integration</a></li>
+    <li><a href="arinc-629.html">ARINC 629</a></li>
+    <li><a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a></li>
+    <li><a href="arinc-825-818.html">ARINC 825 and 818</a></li>
+    <li><a href="arinc-653-659.html">ARINC 653 and 659</a></li>
+    <li><a href="data-loading.html">Data loading and maintenance</a></li>
+    <li><a href="other-arinc-systems.html">Other ARINC systems</a></li>
+    <li><a href="acars-arinc-618.html" class="active" aria-current="page">ACARS and ARINC 618</a></li>
+    <li><a href="displays-video-661-818.html">Displays and video (661 and 818)</a></li>
+    <li><a href="integration-assurance.html">System integration and assurance</a></li>
+    <li><a href="cybersecurity.html">Cybersecurity</a></li>
+    <li><a href="verification-certification.html">Verification and certification</a></li>
+    <li><a href="capstone-project.html">Capstone project</a></li>
+    <li><a href="comparison.html">Comparison</a></li>
+    <li><a href="certification.html">Certification and standards</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li><a href="faq-quiz.html">FAQ and quiz</a></li>
+    <li><a href="references.html">References</a></li>
+  </ul>
+</nav>
+
+<main class="content" id="main">
+<h1>ACARS and ARINC 618</h1>
+
+<div class="note status-note">
+<p><strong>Status and sources.</strong> ARINC specifications are paid documents. This page paraphrases public secondary and manufacturer sources and does not copy specification text. No source read for this site covers ACARS or ARINC 618, so every technical statement on this page is open. Each one carries the <span class="badge badge-verify">verify against the ARINC specification</span> phrase. Sources are listed at the end of the page.</p>
+</div>
+
+<p>The pages so far cover the buses inside the aircraft. ACARS covers the link between the aircraft and the ground. This page is a study map of that link. It does not give message formats, timing, or byte values.</p>
+
+<section>
+<h2>What ACARS is</h2>
+<p>ACARS is a digital data link for short messages between aircraft systems and ground systems. Its messages carry operational and maintenance information. <span class="badge badge-verify">verify against the ARINC specification</span></p>
+</section>
+
+<section>
+<h2>Air and ground protocol stack</h2>
+<p>Treat the stack as a set of layers to study. The layer names below are a study map, not a protocol table. Each layer is open. <span class="badge badge-verify">verify against the ARINC specification</span></p>
+<div class="table-wrap">
+<table>
+<caption>Study map of the ACARS air and ground stack (not verified in facts.md)</caption>
+<thead><tr><th scope="col">Layer</th><th scope="col">What to study</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><td>Radio link</td><td>The VHF radio path between the aircraft and ground stations.</td><td>Not verified in facts.md. <span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>ACARS message and link layer</td><td>How a message is framed, addressed, and acknowledged on the radio link.</td><td>Not verified in facts.md. <span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>ARINC 618 air/ground application protocol</td><td>The application-level exchange between the airborne and ground ends, which this standard defines.</td><td>Not verified in facts.md. <span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>Ground network</td><td>The ground systems and networks that carry messages to airline operations.</td><td>Not verified in facts.md. <span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>Related ARINC documents 619 and 620 cover parts of this area. Their exact scope is open. <span class="badge badge-verify">verify against the ARINC specification</span></p>
+</section>
+
+<section>
+<h2>Messages and labels</h2>
+<p>ACARS messages carry a label field that identifies the message type. The label set and its meanings are defined in the standard. <span class="badge badge-verify">verify against the ARINC specification</span> Do not assume that the ACARS label follows the ARINC 429 label rules.</p>
+</section>
+
+<section>
+<h2>Where ARINC 429 fits</h2>
+<p>Airborne systems commonly feed the ACARS management unit over ARINC 429 buses. Each 429 bus is simplex, so each direction of exchange needs its own bus (F429-21). The label and word rules on the <a href="arinc-429.html">ARINC 429</a> page apply to those buses. The aircraft architecture that connects a given system to the management unit is set by the aircraft and the project. <span class="badge badge-verify">verify against the ARINC specification</span></p>
+</section>
+
+<section>
+<h2>Security relevance</h2>
+<p>A ground link brings the aircraft network into contact with systems outside the aircraft. The threats and trust boundaries for that link are covered on the <a href="cybersecurity.html">cybersecurity</a> page. No source read for this site gives ACARS-specific security controls. <span class="badge badge-verify">verify against the ARINC specification</span></p>
+</section>
+
+<section>
+<h2>Beyond the standard: design, verification and certification</h2>
+<p>A communications box is a system, not only a protocol. Where a project requires it, the box software is developed to DO-178C (FSTD-01, FSTD-02), and the electronic hardware is developed to DO-254 (FSTD-05). The facts only describe those standards. No source read for this site shows how the ACARS equipment itself is certified. <span class="badge badge-verify">verify against the ARINC specification</span> Testing, traceability, and configuration evidence for the link are covered on the <a href="verification-certification.html">verification and certification</a> page.</p>
+</section>
+
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <ul>
+    <li><a href="https://saemobilus.sae.org/standards">SAE standards store, ARINC 618 description (draft link, not verified in facts.md)</a>: reference only. No value on this page is taken from it.</li>
+    <li>Certification sources for DO-178C and DO-254: FSTD-01, FSTD-02, FSTD-05 (see the <a href="certification.html">certification and standards</a> page).</li>
+    <li>ARINC 429 facts: F429-21 (see the <a href="arinc-429.html">ARINC 429</a> page).</li>
+  </ul>
+</section>
+</main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

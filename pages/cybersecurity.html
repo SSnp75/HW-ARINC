@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cybersecurity | ARINC Bus Study</title>
+<link rel="stylesheet" href="../css/style.css">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("arinc-theme");
+    var theme = (saved === "dark" || saved === "light") ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (err) {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-title" href="../index.html">ARINC Bus Study</a>
+  <div class="header-actions">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <button type="button" class="theme-toggle" id="theme-toggle">Dark theme</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidebar" id="site-nav" aria-label="Site sections">
+  <ul class="nav-list">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="arinc-429.html">ARINC 429</a></li>
+    <li><a href="arinc-429-integration.html">ARINC 429 performance and integration</a></li>
+    <li><a href="arinc-629.html">ARINC 629</a></li>
+    <li><a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a></li>
+    <li><a href="arinc-825-818.html">ARINC 825 and 818</a></li>
+    <li><a href="arinc-653-659.html">ARINC 653 and 659</a></li>
+    <li><a href="data-loading.html">Data loading and maintenance</a></li>
+    <li><a href="other-arinc-systems.html">Other ARINC systems</a></li>
+    <li><a href="acars-arinc-618.html">ACARS and ARINC 618</a></li>
+    <li><a href="displays-video-661-818.html">Displays and video (661 and 818)</a></li>
+    <li><a href="integration-assurance.html">System integration and assurance</a></li>
+    <li><a href="cybersecurity.html" class="active" aria-current="page">Cybersecurity</a></li>
+    <li><a href="verification-certification.html">Verification and certification</a></li>
+    <li><a href="capstone-project.html">Capstone project</a></li>
+    <li><a href="comparison.html">Comparison</a></li>
+    <li><a href="certification.html">Certification and standards</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li><a href="faq-quiz.html">FAQ and quiz</a></li>
+    <li><a href="references.html">References</a></li>
+  </ul>
+</nav>
+
+<main class="content" id="main">
+<h1>Cybersecurity for avionics data</h1>
+
+<div class="note status-note">
+<p><strong>Status and sources.</strong> ARINC specifications are paid documents. This page paraphrases public secondary and manufacturer sources and does not copy specification text. Few sources read for this site cover avionics security. Where a claim is general engineering practice rather than a sourced fact, the page says so. Values marked <span class="badge badge-verify">verify against the ARINC specification</span> are open. Sources are listed at the end of the page.</p>
+</div>
+
+<p>Many avionics buses rely on physical isolation and fixed traffic, and their designs did not start from an open network. Security on an aircraft is therefore a design question: which paths carry data, who may write to them, and what the receiver can check. Security controls are design features. They need verification evidence and a certification basis, the same as any other function.</p>
+
+<section>
+<h2>Threats to avionics data links</h2>
+<p>The threats below are general engineering practice. No fact row on this site supports them as aircraft-specific findings.</p>
+<ul>
+<li>Message injection and spoofing: a source that is not authorised sends a value that a receiver accepts as genuine.</li>
+<li>Replay: an old valid message is sent again and accepted as current.</li>
+<li>Tampering in transit: a value is changed between the sender and the receiver.</li>
+<li>Unauthorised maintenance or load: software or data is written to a unit by a party that should not have access.</li>
+<li>Misconfiguration: a table, label map, or network setting is changed so that traffic reaches the wrong place or is dropped.</li>
+</ul>
+<p>A 429 word has an odd parity bit, which detects a single-bit error and does not correct it (F429-45). Parity is an error check, not an authentication method. A 429 word therefore carries no proof of its sender. This follows from the parity rule and is general practice, not a finding from a standard.</p>
+</section>
+
+<section>
+<h2>Trust boundaries</h2>
+<p>A trust boundary is a point where data passes from a source the system cannot fully trust into a part it must protect. Each boundary below needs a rule for what crosses it and how the receiver checks it.</p>
+<ul>
+<li><strong>Ground link into the aircraft network.</strong> Data from outside the aircraft enters here. See the <a href="acars-arinc-618.html">ACARS and ARINC 618</a> page.</li>
+<li><strong>Gateway between ARINC 429 and AFDX.</strong> Stale or invalid values must keep their status across this boundary. See the <a href="arinc-429-integration.html">ARINC 429 performance and integration</a> page.</li>
+<li><strong>Partition boundary.</strong> Each ARINC 653 partition has its own memory space and a dedicated time slice (F653-02). A fault or an attack in one partition should not reach another partition's memory. This is the isolation the design is meant to give. The strength of that isolation for a given system is open. <span class="badge badge-verify">verify against the ARINC specification</span></li>
+<li><strong>Maintenance and loading port.</strong> Access for loads and diagnostics. See the <a href="data-loading.html">data loading and maintenance</a> page.</li>
+</ul>
+<p>AFDX switches run a pre-configured table, so the traffic that a switch accepts is defined in advance (F664-16). This limits unplanned traffic. It is a design benefit, not a security guarantee. <span class="badge badge-verify">verify against the ARINC specification</span></p>
+</section>
+
+<section>
+<h2>Secure data loading</h2>
+<p>A load that changes software or data must be checked before it is installed, and an interrupted load must not leave a unit in an unknown state. The loading process, load manifests, compatibility checks, and rollback are on the <a href="data-loading.html">data loading and maintenance</a> page. Security controls for a load, such as signing and access control, depend on the project's approved process and on the ARINC specification. No method is given here. <span class="badge badge-verify">verify against the ARINC specification</span> and the project's approved process.</p>
+</section>
+
+<section>
+<h2>Security assurance</h2>
+<p>General practice treats security as a property that is assessed alongside safety. The threats are listed, the controls are chosen for each boundary, and the evidence that a control works is kept with the safety and certification evidence. The sources read for this site do not cover the aviation security standards. Two names are listed here for study. Neither is verified in facts.md.</p>
+<ul>
+<li>DO-326A: an airworthiness security process standard. Not verified in facts.md. <span class="badge badge-verify">verify against the ARINC specification</span></li>
+<li>ED-202A: the EUROCAE counterpart of DO-326A. Not verified in facts.md. <span class="badge badge-verify">verify against the ARINC specification</span></li>
+</ul>
+<p>How the security evidence fits the certification basis is covered on the <a href="verification-certification.html">verification and certification</a> page.</p>
+</section>
+
+<section>
+<h2>Beyond the standard: design, verification and certification</h2>
+<p>The main point of this page is that a security control is a design feature. It needs test evidence that it works, and the certification basis must accept that evidence. A control with no test evidence cannot be claimed in a safety case. The practices that connect these steps are on the <a href="verification-certification.html">verification and certification</a> page. The system-level view of assurance is on the <a href="integration-assurance.html">system integration and assurance</a> page.</p>
+</section>
+
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <ul>
+    <li>ARINC 429 facts: F429-21 (simplex bus), F429-45 (parity). See the <a href="arinc-429.html">ARINC 429</a> page.</li>
+    <li>ARINC 653 facts: F653-02 (partition memory and time). See the <a href="arinc-653-659.html">ARINC 653 and 659</a> page.</li>
+    <li>AFDX facts: F664-16 (pre-configured switch tables). See the <a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a> page.</li>
+    <li>No new external source. DO-326A and ED-202A are named without a source read for this site.</li>
+  </ul>
+</section>
+</main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

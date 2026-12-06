@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verification and certification | ARINC Bus Study</title>
+<link rel="stylesheet" href="../css/style.css">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("arinc-theme");
+    var theme = (saved === "dark" || saved === "light") ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (err) {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-title" href="../index.html">ARINC Bus Study</a>
+  <div class="header-actions">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <button type="button" class="theme-toggle" id="theme-toggle">Dark theme</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidebar" id="site-nav" aria-label="Site sections">
+  <ul class="nav-list">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="arinc-429.html">ARINC 429</a></li>
+    <li><a href="arinc-429-integration.html">ARINC 429 performance and integration</a></li>
+    <li><a href="arinc-629.html">ARINC 629</a></li>
+    <li><a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a></li>
+    <li><a href="arinc-825-818.html">ARINC 825 and 818</a></li>
+    <li><a href="arinc-653-659.html">ARINC 653 and 659</a></li>
+    <li><a href="data-loading.html">Data loading and maintenance</a></li>
+    <li><a href="other-arinc-systems.html">Other ARINC systems</a></li>
+    <li><a href="acars-arinc-618.html">ACARS and ARINC 618</a></li>
+    <li><a href="displays-video-661-818.html">Displays and video (661 and 818)</a></li>
+    <li><a href="integration-assurance.html">System integration and assurance</a></li>
+    <li><a href="cybersecurity.html">Cybersecurity</a></li>
+    <li><a href="verification-certification.html" class="active" aria-current="page">Verification and certification</a></li>
+    <li><a href="capstone-project.html">Capstone project</a></li>
+    <li><a href="comparison.html">Comparison</a></li>
+    <li><a href="certification.html">Certification and standards</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li><a href="faq-quiz.html">FAQ and quiz</a></li>
+    <li><a href="references.html">References</a></li>
+  </ul>
+</nav>
+
+<main class="content" id="main">
+<h1>Verification and certification practice</h1>
+
+<div class="note status-note">
+<p><strong>Status and sources.</strong> ARINC specifications are paid documents. This page paraphrases public secondary and manufacturer sources and does not copy specification text. Values marked <span class="badge badge-verify">verify against the ARINC specification</span> are open. Sources are listed at the end of the page.</p>
+</div>
+
+<p>The earlier pages teach individual standards: a bus, a network, a partitioning interface, or a loading process. This page covers how those pieces are designed, verified, and certified together. These practices go beyond individual standards into how avionics systems are designed, verified, and certified. A bus standard, on its own, does not show that a system is safe or certified.</p>
+
+<section>
+<h2>The systems view</h2>
+<p>The work runs as one chain. Each bus page covers one link in it.</p>
+<ol>
+<li>Requirements: what the function must do, and how fresh and how accurate its data must be.</li>
+<li>Interface definitions: the interface control documents (ICDs) that set label meanings, formats, and timing (F429-35, F818-11). The F818-11 video format rule: verify against the ARINC specification.</li>
+<li>Design: the buses, networks, partitions, and gateways that carry the data.</li>
+<li>Implementation: the code, the configuration tables, and the hardware.</li>
+<li>Verification: tests on the installed configuration, including fault injection.</li>
+<li>Certification evidence: the records that show the system meets its requirements, for the certification basis of the project.</li>
+</ol>
+<p>The standards table and the latency and freshness budgets are on the <a href="integration-assurance.html">system integration and assurance</a> page. The worked test table for a small data path is on the <a href="capstone-project.html">capstone project</a> page.</p>
+</section>
+
+<section>
+<h2>Requirements traceability</h2>
+<p>Each requirement should trace forward to the design element that meets it and to the test that shows it. It should also trace back to the function or hazard that needs it. For the data buses, the ICD is the place where a label or a video format is defined. An ICD line with no requirement behind it is a question to resolve, not a free design choice.</p>
+<p>For software, the trace is what DO-178C asks for (FSTD-01, FSTD-02). Label definitions and video formats are checked against the ICD. The ICD is the source for a 429 label (F429-35) and for an 818 video format (F818-11). <span class="badge badge-verify">verify against the ARINC specification</span></p>
+</section>
+
+<section>
+<h2>Interoperability testing</h2>
+<p>Two units interoperate only when they follow the same definitions (F429-35). A label that one box reads as a different scale from the one the other box sends gives a value that looks valid and is wrong. Interoperability tests therefore check the decoded values against the ICD, not only the presence of traffic. The same rule applies to ARINC 818 links, which work only between equipment built to the same ICD (F818-11). <span class="badge badge-verify">verify against the ARINC specification</span></p>
+<p>Use captured bus traffic where possible. The test plan on the <a href="arinc-429.html">ARINC 429</a> page describes a decoder tested against captured traffic. Record the ICD version with each test result, so that a later change to the ICD does not reuse an old result.</p>
+</section>
+
+<section>
+<h2>Fault injection</h2>
+<p>Fault injection means a deliberate fault is introduced and the system is checked for the expected response. The capstone test table lists the faults to inject: invalid labels, stale data, parity errors, link loss, overload, and recovery. The expected responses come from the requirements, not from the test rig.</p>
+<ul>
+<li>Parity error: the receiver discards the word (F429-45).</li>
+<li>Overload: an AFDX source is expected to keep to its virtual link's BAG (F664-06). The BAG unit is open (F664-07). <span class="badge badge-verify">verify against the ARINC specification</span></li>
+<li>Stale data: the consumer must mark the value stale after the ICD timeout, and must not show it as valid (see the <a href="arinc-429.html">ARINC 429</a> page).</li>
+<li>Link loss and recovery: the system must show the loss, and must recover to a known state when the link returns. This is general practice for the test design.</li>
+</ul>
+<p>Inject each fault at the point where it would occur in the installed system, such as at the wire, at the switch, or in the source. Record the observed response for each one.</p>
+</section>
+
+<section>
+<h2>Configuration control</h2>
+<p>An AFDX network runs from a configuration table that is fixed in advance (F664-16). Any change to that table, to a label map, or to an ICD is a configuration change. Each change needs its own test evidence, and the configuration record must show which version was tested. The loading and maintenance records are covered on the <a href="data-loading.html">data loading and maintenance</a> page. The practice described here is general engineering practice.</p>
+</section>
+
+<section>
+<h2>How certification evidence applies across the system</h2>
+<p>Certification evidence is tied to a certification basis. Each part of the system contributes its own evidence, and the system claim combines them.</p>
+<div class="table-wrap">
+<table>
+<caption>Certification references by part of the system</caption>
+<thead><tr><th scope="col">Part of the system</th><th scope="col">Reference</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><td>Software</td><td>DO-178C, Software Considerations in Airborne Systems and Equipment Certification</td><td>FSTD-01, FSTD-02</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>Software supplements</td><td>DO-330 (tool qualification), DO-331, DO-332, DO-333</td><td>FSTD-07</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>Electronic hardware</td><td>DO-254, Design Assurance Guidance for Airborne Electronic Hardware</td><td>FSTD-05</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>DO-254 year of publication</td><td>Commonly given as 2000</td><td>FSTD-06</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>Integrated modular avionics</td><td>DO-297, IMA development guidance</td><td>FSTD-08</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>Environmental qualification</td><td>DO-160, environmental test categories</td><td>FSTD-15</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>System development and safety assessment</td><td>ARP4754A and ARP4761</td><td>No source read for this site</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>Multicore processors</td><td>FAA AC 20-193, published 8 January 2024</td><td>F653-11</td><td><span class="badge badge-verified">Verified</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>The certification basis for a given project, which sets the standards and methods a project must meet, is open. <span class="badge badge-verify">verify against the ARINC specification</span></p>
+<p>A bus test supports a system claim only when the configuration and the ICD in the test match the installed system. A test on one configuration does not prove another configuration.</p>
+</section>
+
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <ul>
+    <li><a href="https://www.rtca.org/do-178/">RTCA, DO-178 page</a>: FSTD-01, FSTD-02, FSTD-05, FSTD-07, FSTD-08. FSTD-06 is open: verify against the ARINC specification.</li>
+    <li><a href="https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_20-115D.pdf">FAA AC 20-115D (PDF)</a>: FSTD-03.</li>
+    <li><a href="https://www.rtca.org/wp-content/uploads/2024/03/FAA_RTCA-Report_March-2024.pdf">RTCA-FAA report, March 2024 (PDF)</a>: F653-11.</li>
+    <li><a href="integration-assurance.html">System integration and assurance</a>, <a href="capstone-project.html">capstone project</a>, <a href="data-loading.html">data loading and maintenance</a> (site pages).</li>
+  </ul>
+</section>
+</main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

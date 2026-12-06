@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Displays and video (ARINC 661 and 818) | ARINC Bus Study</title>
+<link rel="stylesheet" href="../css/style.css">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("arinc-theme");
+    var theme = (saved === "dark" || saved === "light") ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (err) {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-title" href="../index.html">ARINC Bus Study</a>
+  <div class="header-actions">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <button type="button" class="theme-toggle" id="theme-toggle">Dark theme</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidebar" id="site-nav" aria-label="Site sections">
+  <ul class="nav-list">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="arinc-429.html">ARINC 429</a></li>
+    <li><a href="arinc-429-integration.html">ARINC 429 performance and integration</a></li>
+    <li><a href="arinc-629.html">ARINC 629</a></li>
+    <li><a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a></li>
+    <li><a href="arinc-825-818.html">ARINC 825 and 818</a></li>
+    <li><a href="arinc-653-659.html">ARINC 653 and 659</a></li>
+    <li><a href="data-loading.html">Data loading and maintenance</a></li>
+    <li><a href="other-arinc-systems.html">Other ARINC systems</a></li>
+    <li><a href="acars-arinc-618.html">ACARS and ARINC 618</a></li>
+    <li><a href="displays-video-661-818.html" class="active" aria-current="page">Displays and video (661 and 818)</a></li>
+    <li><a href="integration-assurance.html">System integration and assurance</a></li>
+    <li><a href="cybersecurity.html">Cybersecurity</a></li>
+    <li><a href="verification-certification.html">Verification and certification</a></li>
+    <li><a href="capstone-project.html">Capstone project</a></li>
+    <li><a href="comparison.html">Comparison</a></li>
+    <li><a href="certification.html">Certification and standards</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li><a href="faq-quiz.html">FAQ and quiz</a></li>
+    <li><a href="references.html">References</a></li>
+  </ul>
+</nav>
+
+<main class="content" id="main">
+<h1>Displays and video (ARINC 661 and 818)</h1>
+
+<div class="note status-note">
+<p><strong>Status and sources.</strong> ARINC specifications are paid documents. This page paraphrases public secondary and manufacturer sources and does not copy specification text. Values marked <span class="badge badge-verify">verify against the ARINC specification</span> are open. Sources are listed at the end of the page.</p>
+</div>
+
+<p>Cockpit displays and their video links are a separate design area from the data buses. This page covers the ARINC 661 display interface in concept terms, and the ARINC 818 digital video bus with the values in the facts table. The 818 frame structure is on the <a href="arinc-825-818.html">ARINC 825 and 818</a> page.</p>
+
+<section>
+<h2>Cockpit display interfaces (ARINC 661)</h2>
+<p>ARINC 661 defines an interface between a cockpit display system and the applications that drive it. Study it as three roles: the display system that draws the screen, the applications that decide what to show, and the interface that carries the requests and events between them. No source read for this site gives the message formats, counts, or versions of this interface. The terms below are study terms. <span class="badge badge-verify">verify against the ARINC specification</span></p>
+<ul>
+<li>Display server: the part that draws the screen and handles input. Not verified in facts.md.</li>
+<li>User application: the part that sends the display content and reacts to input. Not verified in facts.md.</li>
+<li>Widgets: the screen elements an application places and updates. Not verified in facts.md.</li>
+<li>Definition files: the files that describe the layout and behaviour of the display. Not verified in facts.md.</li>
+</ul>
+<p>The <a href="other-arinc-systems.html">other ARINC systems</a> page lists ARINC 661 for study. It also states that no verified facts are available for it. The same holds on this page.</p>
+</section>
+
+<section>
+<h2>Digital video (ARINC 818)</h2>
+<p>ARINC 818 is a video interface and protocol for high-bandwidth, low-latency, uncompressed digital video (F818-01). ARINC 818-1 was released in January 2007 (F818-02). The protocol is based on Fibre Channel Audio Video, FC-AV (F818-03).</p>
+<div class="table-wrap">
+<table>
+<caption>ARINC 818 values used on this page</caption>
+<thead><tr><th scope="col">Topic</th><th scope="col">Value or point</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><td>Highest link rate</td><td>28.05 Gbit/s (FC-32X)</td><td>F818-05</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>Lowest link rate and speed count</td><td>1.0625 Gbit/s, with 15 defined speeds in total</td><td>F818-06</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>Line coding</td><td>8b/10b at lower rates, 64b/66b at higher rates</td><td>F818-04</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>Revision 818-2</td><td>Ratified December 2013. Added link rates, channel bonding, switching, data-only links, and bi-directional control.</td><td>F818-07</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>Revision 818-3</td><td>Released in 2018. Clarified the encoding rates and added 64b/66b encoding.</td><td>F818-08</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>Fibre reach</td><td>About 500 m on 850 nm multimode, and about 10 km on 1310 nm singlemode</td><td>F818-09</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>Direction and handshaking</td><td>Unidirectional, with no handshaking</td><td>F818-12</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>Interface control</td><td>Each project's ICD sets the video format, timing, and encoding. Equipment interoperates only when built to the same ICD.</td><td>F818-11</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>Certification</td><td>Suitable for mission-critical use up to DAL A</td><td>F818-13</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>Implementer's guide</td><td>Great River Technology, ARINC 818 introduction, updated July 2018, covering the 2013 update</td><td>F818-15</td><td><span class="badge badge-verified">Verified</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>The 818 values above come from secondary and vendor sources. The text of the standard is not in the sources read.</p>
+</section>
+
+<section>
+<h2>Display system design points</h2>
+<p>These points are general design practice. They are not ARINC requirements.</p>
+<ul>
+<li>Budget the video latency from the source to the display, and test it on the installed link.</li>
+<li>Decide what the display shows when video is lost. Show a clear failure indication, and never keep a frozen frame as if it were live.</li>
+<li>Carry the source's own fault flags across the link, so the display can tell a failed source from a quiet one.</li>
+</ul>
+</section>
+
+<section>
+<h2>Standards references</h2>
+<p>Two SAE standards pages are listed for the ARINC 661 and ARINC 818 documents. Both links are drafts. Neither page is verified in facts.md, and the exact ARINC 661 page URL was not supplied. See the <a href="references.html">references</a> page for the draft rows.</p>
+</section>
+
+<section>
+<h2>Beyond the standard: design, verification and certification</h2>
+<p>A display system is certified as software and as hardware. Display software is covered by DO-178C (FSTD-01, FSTD-02), and video electronics by DO-254 (FSTD-05). The DAL that an 818 link can reach is open (F818-13). <span class="badge badge-verify">verify against the ARINC specification</span> The verification and certification practices that tie these together are on the <a href="verification-certification.html">verification and certification</a> page.</p>
+</section>
+
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <ul>
+    <li><a href="https://www.arinc818.com/">ARINC 818 official site</a>: F818-01.</li>
+    <li><a href="http://www.arinc-818.eu/wp-content/uploads/2017/04/what-is-arinc-818.pdf">arinc-818.eu, what is ARINC 818 (PDF)</a>: F818-02.</li>
+    <li><a href="https://www.arinc-818.de/entdecke-das-protokoll/">arinc-818.de, protocol overview</a>: F818-03.</li>
+    <li><a href="https://newwavedesign.com/blog/arinc-818-3-for-high-def-cockpit-displays/">New Wave Design, ARINC 818-3 blog</a>: F818-05, F818-08 (verify against the ARINC specification).</li>
+    <li><a href="https://docs.wixstatic.com/ugd/aefb08_37d298772ed9485f97af8f2954270e38.pdf">Great River Technology, ARINC 818 introduction (PDF)</a>: F818-15.</li>
+    <li><a href="https://en.wikipedia.org/wiki/ARINC_818">Wikipedia, ARINC 818 (lead only)</a>: F818-04, F818-06, F818-07, F818-11, F818-12, F818-13 (verify against the ARINC specification).</li>
+    <li><a href="https://www.arinc-818.fr/decouvrir-le-protocole-arinc-818/">arinc-818.fr, protocol overview</a>: F818-09 (verify against the ARINC specification).</li>
+    <li><a href="https://saemobilus.sae.org/standards">SAE standards store, ARINC 661 and ARINC 818 (draft links, not verified in facts.md)</a>.</li>
+  </ul>
+</section>
+</main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

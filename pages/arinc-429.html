@@ -31,13 +31,18 @@
     <li><a href="../index.html">Home</a></li>
     <li><a href="overview.html">Overview</a></li>
     <li><a href="arinc-429.html" class="active" aria-current="page">ARINC 429</a></li>
+    <li><a href="arinc-429-integration.html">ARINC 429 performance and integration</a></li>
     <li><a href="arinc-629.html">ARINC 629</a></li>
     <li><a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a></li>
     <li><a href="arinc-825-818.html">ARINC 825 and 818</a></li>
     <li><a href="arinc-653-659.html">ARINC 653 and 659</a></li>
     <li><a href="data-loading.html">Data loading and maintenance</a></li>
     <li><a href="other-arinc-systems.html">Other ARINC systems</a></li>
+    <li><a href="acars-arinc-618.html">ACARS and ARINC 618</a></li>
+    <li><a href="displays-video-661-818.html">Displays and video (661 and 818)</a></li>
     <li><a href="integration-assurance.html">System integration and assurance</a></li>
+    <li><a href="cybersecurity.html">Cybersecurity</a></li>
+    <li><a href="verification-certification.html">Verification and certification</a></li>
     <li><a href="capstone-project.html">Capstone project</a></li>
     <li><a href="comparison.html">Comparison</a></li>
     <li><a href="certification.html">Certification and standards</a></li>
@@ -130,6 +135,14 @@
 </section>
 
 <section>
+<h2>BNR scaling and resolution</h2>
+<p>A BNR value is the signed data multiplied by the least significant bit (LSB) of its label. Bit 29 is the sign bit, and the remaining data bits hold a two's complement value (F429-12). The LSB and the number of significant bits come from the label definition, so the same bit pattern means different values on different labels (F429-37). <span class="badge badge-verify">verify against the ARINC specification</span></p>
+<p>Resolution is the smallest change a label can show. On a BNR label, the resolution equals the LSB (F429-37). <span class="badge badge-verify">verify against the ARINC specification</span></p>
+<p>The example below is illustrative and is not an ARINC value. Suppose a label has an LSB of 0.25. A data field of 4 then decodes to 1.0, and the smallest step between two values is 0.25. <span class="badge badge-verify">verify against the ARINC specification</span></p>
+<p>The range of a label depends on its LSB and on its number of significant bits (F429-37). Read the range from the label definition in the ICD. Do not assume a range from another label. <span class="badge badge-verify">verify against the ARINC specification</span></p>
+</section>
+
+<section>
 <h2>Sign and status matrix (SSM)</h2>
 <p>The SSM is a two-bit code. Its meaning depends on the data type.</p>
 <div class="table-wrap">
@@ -156,6 +169,29 @@
 <h2>Labels and interface control documents</h2>
 <p>Label assignments and their scaling come from the standard and from each equipment's interface control document (ICD). Two boxes interoperate only when they use the same label definitions (F429-35). The label tables are not public in the sources used for this site, so a label's meaning must come from the ARINC specification or the ICD.</p>
 <p>Refresh rates are set per label. No public source gave a numeric refresh rate for any label. <span class="badge badge-verify">verify against the ARINC specification</span> (F429-34).</p>
+</section>
+
+<section>
+<h2>Label database and label-specific formats</h2>
+<p>A label database is the table in an interface control document (ICD) that defines each label on one bus. It says what each label means, how its data is encoded, and how fresh it must be. Two boxes on the same bus interoperate only when they use the same table (F429-35). The table below lists common fields. The exact fields are set by each ICD. <span class="badge badge-verify">verify against the ARINC specification</span></p>
+<div class="table-wrap">
+<table>
+<caption>Common label database fields (verify against the ARINC specification)</caption>
+<thead><tr><th scope="col">Field</th><th scope="col">What it holds</th></tr></thead>
+<tbody>
+<tr><td>Label</td><td>Octal label value (F429-03)</td></tr>
+<tr><td>Name</td><td>Parameter name used by the project</td></tr>
+<tr><td>Data type</td><td>BCD, BNR, discrete, or ISO #5 (F429-48, F429-46, F429-47)</td></tr>
+<tr><td>Range</td><td>Minimum and maximum value, set by the label definition (F429-37)</td></tr>
+<tr><td>Resolution</td><td>Smallest step, equal to the LSB for BNR labels (F429-37)</td></tr>
+<tr><td>SSM use</td><td>Which SSM codes the source sends and how the consumer reads them (F429-08)</td></tr>
+<tr><td>Refresh interval</td><td>How often the label is sent (F429-34)</td></tr>
+<tr><td>Source equipment</td><td>The box that transmits the label</td></tr>
+</tbody>
+</table>
+</div>
+<p>Each data type has its own rules. BCD words hold decimal digits, and their bit positions are set out above (F429-13, F429-14). BNR words use a sign bit and two's complement (F429-12). Discrete words hold bit fields, not a signed value (F429-48). ISO #5 words carry no SDI (F429-47, F429-07). Some equipment uses a 25-bit variant with a different field layout (F429-16).</p>
+<p>Label assignments come from the standard and from each ICD (F429-35). The label tables are not public in the sources used for this site. For example, label 203 octal is pressure altitude in many systems (F429-36). The scale and the meaning of that label still come from the ICD of the project.</p>
 </section>
 
 <section>
@@ -319,7 +355,7 @@
 <section>
 <h2>Bus loading</h2>
 <p>A bus has one transmitter per wire pair and up to 20 receivers (F429-20). Each receiver adds a load to the pair. Each receiver's minimum input impedance is 8 kΩ (F429-29). If all 20 receivers sit in parallel, the load is no lower than 400 Ω, which is 8 kΩ divided by 20 (F429-20, F429-29). That figure is an arithmetic floor. Check the real load with the receiver datasheets and the 75 Ω source impedance (F429-28).</p>
-<p>Keep the receiver count and the cable length within the limits in the ICD. Check the load on the bus again whenever a receiver is added. This is general bus practice.</p>
+<p>Keep the receiver count and the cable length within the limits in the ICD. Check the load on the bus again whenever a receiver is added. This is general bus practice. Word time, bus utilisation, and latency budgets are covered on the <a href="arinc-429-integration.html">ARINC 429 performance and integration</a> page.</p>
 </section>
 
 <section>
@@ -349,6 +385,24 @@
 <p>Each label has a refresh rate set in its ICD. No public source gave a numeric refresh rate for any label. <span class="badge badge-verify">verify against the ARINC specification</span> (F429-34).</p>
 <p>Stale-data detection is design practice. Start a timer when a label's word arrives, and restart it on every valid word for that label. If the timer runs past the interval in the ICD, mark the value stale and stop showing it as current. Take the interval from the ICD, because each label can differ.</p>
 <p>The SSM bits show whether the source marks the value as valid. A BNR word with SSM 00 carries a failure warning, and SSM 11 carries normal operation (F429-10). A BCD word with SSM 01 carries no computed data (F429-09). Do not show a value as valid when its SSM marks a failure warning, no computed data, or a functional test.</p>
+<div class="table-wrap">
+<table>
+<caption>SSM outcome for a consumer (the consumer action column is design practice, not an ARINC value)</caption>
+<thead><tr><th scope="col">Data type and SSM</th><th scope="col">Meaning</th><th scope="col">Source</th><th scope="col">Consumer action (design practice)</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><td>BNR 00</td><td>Failure warning</td><td>F429-10</td><td>Show as invalid.</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>BNR 01</td><td>No computed data (NCD)</td><td>F429-10</td><td>Show as invalid.</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>BNR 10</td><td>Functional test (FT)</td><td>F429-10</td><td>Show as invalid.</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>BNR 11</td><td>Normal operation</td><td>F429-10</td><td>Use the value, subject to the stale-data timer.</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>BCD 00</td><td>Plus, North, East, Right, To, Above</td><td>F429-09</td><td>Use the value, subject to the stale-data timer.</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>BCD 01</td><td>No computed data (NCD)</td><td>F429-09</td><td>Show as invalid.</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>BCD 10</td><td>Functional test (FT)</td><td>F429-09</td><td>Show as invalid.</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>BCD 11</td><td>Minus, South, West, Left, From, Below</td><td>F429-09</td><td>Use the value, subject to the stale-data timer.</td><td><span class="badge badge-verified">Verified</span></td></tr>
+<tr><td>Discrete</td><td>Separate SSM table, read bit by bit</td><td>F429-11</td><td>Follow the bit definition in the ICD.</td><td><span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>Holding the last value is a project decision, not an ARINC rule. Hold a value only inside the stale-data timeout set by the ICD. After that timeout, show the value as invalid.</p>
 </section>
 
 <section>

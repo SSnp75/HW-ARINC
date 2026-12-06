@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARINC 429 performance and integration | ARINC Bus Study</title>
+<link rel="stylesheet" href="../css/style.css">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("arinc-theme");
+    var theme = (saved === "dark" || saved === "light") ? saved
+      : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (err) {}
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-title" href="../index.html">ARINC Bus Study</a>
+  <div class="header-actions">
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <button type="button" class="theme-toggle" id="theme-toggle">Dark theme</button>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="sidebar" id="site-nav" aria-label="Site sections">
+  <ul class="nav-list">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="arinc-429.html">ARINC 429</a></li>
+    <li><a href="arinc-429-integration.html" class="active" aria-current="page">ARINC 429 performance and integration</a></li>
+    <li><a href="arinc-629.html">ARINC 629</a></li>
+    <li><a href="arinc-664-afdx.html">ARINC 664 Part 7 (AFDX)</a></li>
+    <li><a href="arinc-825-818.html">ARINC 825 and 818</a></li>
+    <li><a href="arinc-653-659.html">ARINC 653 and 659</a></li>
+    <li><a href="data-loading.html">Data loading and maintenance</a></li>
+    <li><a href="other-arinc-systems.html">Other ARINC systems</a></li>
+    <li><a href="acars-arinc-618.html">ACARS and ARINC 618</a></li>
+    <li><a href="displays-video-661-818.html">Displays and video (661 and 818)</a></li>
+    <li><a href="integration-assurance.html">System integration and assurance</a></li>
+    <li><a href="cybersecurity.html">Cybersecurity</a></li>
+    <li><a href="verification-certification.html">Verification and certification</a></li>
+    <li><a href="capstone-project.html">Capstone project</a></li>
+    <li><a href="comparison.html">Comparison</a></li>
+    <li><a href="certification.html">Certification and standards</a></li>
+    <li><a href="glossary.html">Glossary</a></li>
+    <li><a href="faq-quiz.html">FAQ and quiz</a></li>
+    <li><a href="references.html">References</a></li>
+  </ul>
+</nav>
+
+<main class="content" id="main">
+<h1>ARINC 429 performance and integration</h1>
+
+<div class="note status-note">
+<p><strong>Status and sources.</strong> ARINC specifications are paid documents. This page paraphrases public secondary and manufacturer sources and does not copy specification text. Values marked <span class="badge badge-verify">verify against the ARINC specification</span> are open. Sources are listed at the end of the page.</p>
+</div>
+
+<p>ARINC 429 is slow next to newer networks, so its timing sets what a system can deliver. This page covers word time, bus loading, latency and freshness budgets, data concentrators, and gateways to newer networks. The word layout and the label rules are on the <a href="arinc-429.html">ARINC 429</a> page.</p>
+
+<section>
+<h2>Word time and bus rate</h2>
+<p>A high-speed bus runs at 100 kbit/s, so one 32-bit word takes 320 µs (F429-18, F429-33). A low-speed bus runs at 12.0 to 14.5 kbit/s, so one word takes 2.21 to 2.67 ms (F429-17, F429-33). The common nominal low speed is 12.5 kbit/s (F429-19).</p>
+<p>Each word is followed by a gap of at least 4 bit times of NULL (F429-31). One word plus its minimum gap is 36 bit times, which is 360 µs at 100 kbit/s. A bus that sends words back to back at high speed therefore cannot exceed about 2,780 words per second (1 ÷ 360 µs). This ceiling is derived from the values above. Real traffic is lower, because a transmitter does not send words back to back all the time.</p>
+<p>No public source confirmed the gap for low speed. Any word-plus-gap figure at low speed needs the verify phrase. <span class="badge badge-verify">verify against the ARINC specification</span> (F429-32).</p>
+<div class="table-wrap">
+<table>
+<caption>Word time with the minimum gap</caption>
+<thead><tr><th scope="col">Speed</th><th scope="col">Word time (32 bits)</th><th scope="col">Word plus minimum gap</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><td>High speed, 100 kbit/s</td><td>320 µs</td><td>360 µs (36 bit times)</td><td>F429-18, F429-31, F429-33</td><td><span class="badge badge-verified">Verified</span> (the 360 µs sum is derived)</td></tr>
+<tr><td>Low speed, 12.0 to 14.5 kbit/s</td><td>2.21 to 2.67 ms</td><td><span class="badge badge-verify">verify against the ARINC specification</span> (F429-32)</td><td>F429-17, F429-33</td><td><span class="badge badge-verified">Verified</span> for word time only</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>Bus loading</h2>
+<p>Each ARINC 429 bus has one transmitter per wire pair and up to 20 receivers (F429-20). The bus is simplex, so a reply path needs a second bus (F429-21). Each receiver has a minimum input impedance of 8 kΩ (F429-29), and a transmitter has a source impedance of 75 Ω (F429-28). The effect of receiver count on the load is covered on the <a href="arinc-429.html">ARINC 429</a> page.</p>
+<p>Bus utilisation is the number of words per second multiplied by the word time with its gap. At 100 kbit/s, each word occupies 360 µs (derived above). For example, a bus that carries 500 words per second is busy for 500 × 360 µs, which is 180 ms in each second, or 18%. The 500 words per second rate is a project target, not an ARINC value. <span class="badge badge-verify">verify against the ARINC specification</span> (F429-34 covers the refresh rates, which are open).</p>
+<p>Several transmitters on one wire need tri-state outputs. Without them, the drivers collide (F429-22).</p>
+</section>
+
+<section>
+<h2>Timing and latency budgets</h2>
+<p>A latency budget adds the delay at each stage between a source reading and the moment a consumer uses it. The budget must fit inside the freshness requirement of the function that uses the value. The numbers in a budget are project targets. Every number needs the verify phrase until the project sets it from the ICD and the test results.</p>
+<div class="table-wrap">
+<table>
+<caption>Stages in a 429-to-AFDX latency budget</caption>
+<thead><tr><th scope="col">Stage</th><th scope="col">What adds delay</th><th scope="col">Basis</th></tr></thead>
+<tbody>
+<tr><td>Source output</td><td>Refresh period of the label</td><td>Set per label in the ICD (F429-34). <span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>Wire time</td><td>Word time and gap on each 429 bus</td><td>Verified word times (F429-33). Project target for the budget. <span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>Receiver and decoder</td><td>Detecting the word, checking parity, and decoding the value</td><td>Project target. <span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>Gateway</td><td>Time in the gateway queue and the translation step</td><td>Project target. <span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>AFDX hop</td><td>Frame transmission on a 100 Mbit/s link (F664-03), and the BAG of the virtual link, which limits how often that virtual link can send (F664-06)</td><td>Project target. The BAG unit is open (F664-07). <span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+<tr><td>Consumer</td><td>Time from the last update to the read by the application</td><td>Project target. <span class="badge badge-verify">verify against the ARINC specification</span></td></tr>
+</tbody>
+</table>
+</div>
+<p>Freshness depends on the refresh interval of each label. A slowly refreshed label is older when it arrives, even when the bus works as designed. Start each label's freshness budget from its refresh interval in the ICD. <span class="badge badge-verify">verify against the ARINC specification</span> (F429-34).</p>
+</section>
+
+<section>
+<h2>Data concentrators</h2>
+<p>A data concentrator collects labels from several ARINC 429 buses and forwards the selected labels to another network or another unit. The behaviour below is general design practice. No source read for this site defines it.</p>
+<ul>
+<li>Keep the SSM and the stale state with each forwarded value. A value that loses its status looks valid to the consumer.</li>
+<li>Forward only the labels that the ICD lists. Count the labels that are dropped.</li>
+<li>When an input bus fails, report every label it carried as stale.</li>
+</ul>
+<p>Some receivers filter labels in hardware. The Holt HI-3584 recognises 16 programmable labels and has 32-word FIFOs (F429-38). Check the label count and FIFO depth in the datasheet of the part you use.</p>
+</section>
+
+<section>
+<h2>Gateways between 429 and newer networks</h2>
+<h3>Gateway to AFDX</h3>
+<p>An AFDX link runs at 100 Mbit/s (F664-03). The switches run a pre-configured table, so the traffic is defined in advance, and adding a unit means reconfiguring the switch (F664-16). A gateway maps each selected 429 label to a virtual link (F664-04). Each virtual link has a BAG, which is a power of two from 1 to 128 (F664-06). The BAG unit is open (F664-07). <span class="badge badge-verify">verify against the ARINC specification</span></p>
+<p>Each Ethernet frame carries 20 bytes of overhead: the inter-frame gap, the preamble, and the start frame delimiter (F664-20). <span class="badge badge-verify">verify against the ARINC specification</span></p>
+
+<h3>Gateway to ARINC 825</h3>
+<p>ARINC 825 is a complementary network for sensors and actuators with low to medium data volumes. It is not a replacement for MIL-STD-1553 flight-control buses (F825-10). Its guidance is to keep bus utilisation at or below 50% (F825-08). The mapping rules for a gateway to ARINC 825 follow the same pattern as the AFDX gateway.</p>
+
+<h3>Gateway rules (design practice)</h3>
+<ul>
+<li>Never convert a stale or invalid value into a valid one.</li>
+<li>Keep the meaning of the SSM across the gateway. A failure warning must leave the gateway as a failure warning or as an invalid value.</li>
+<li>Drop unmapped labels and count them. Do not pass them on as zero.</li>
+</ul>
+</section>
+
+<section>
+<h2>Beyond the standard: design, verification and certification</h2>
+<p>A latency budget is a claim about the whole system, not about one bus. The claim needs test evidence from the installed configuration and a certification basis that accepts that evidence. Those practices are covered on the <a href="verification-certification.html">verification and certification</a> page. The end-to-end latency and freshness budgets, and the redundancy and failure containment they rely on, are covered on the <a href="integration-assurance.html">system integration and assurance</a> page.</p>
+</section>
+
+<section class="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Sources</h2>
+  <ul>
+    <li><a href="https://www.altadt.com/new/">Alta technical summary</a>: F429-17, F429-18, F429-33.</li>
+    <li><a href="https://holtic.com/arinc-429-faqs">Holt, ARINC 429 FAQs</a>: F429-19, F429-20, F429-22, F429-28, F429-29.</li>
+    <li><a href="https://sitaltech.com/wp-content/uploads/2020/09/ARINC-429-IP-v11.pdf">SITAL ARINC 429 IP core (PDF)</a>: F429-31, F429-32. The F429-32 gap value: verify against the ARINC specification.</li>
+    <li><a href="https://things-embedded.com/uk/faq/what-is-arinc-429/">Things Embedded, what is ARINC 429</a>: F429-21, F429-34, F429-35. The F429-34 refresh rates: verify against the ARINC specification.</li>
+    <li><a href="https://holtic.com/arinc-429-serial-transmitter-and-dual-receiver">Holt HI-3584 product page</a>: F429-38.</li>
+    <li><a href="https://www.aim-online.com/wp-content/uploads/2019/06/aim-afdx-training-10-10-01-u.pdf">AIM, AFDX training slides (PDF)</a>: F664-03.</li>
+    <li><a href="https://www.ieee802.org/1/files/public/docs2021/dp-Nelson-A664p7-Traffic-Shaping-0721-v01.pdf">IEEE 802.1 presentation on ARINC 664 Part 7 (PDF)</a>: F664-04.</li>
+    <li><a href="http://www.artist-embedded.org/docs/Events/2011/Models_for_SA/08-AFDX-Javier_Gutierrez.pdf">ARTIST 2011, AFDX presentation (PDF)</a>: F664-06.</li>
+    <li><a href="https://www.kad8.com/network/afdx-arinc-664-part-7-deep-dive-determinism-redundancy-and-frame-architecture/">kad8, AFDX deep dive</a>: F664-07, F664-20. The F664-07 BAG unit and F664-20 overhead: verify against the ARINC specification.</li>
+    <li><a href="https://kvaser.com/arinc/">Kvaser, ARINC overview</a>: F664-16, F825-08, F825-10.</li>
+  </ul>
+</section>
+</main>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
